@@ -57,6 +57,48 @@ stock slot A normally. Slot B still holds the (dormant) modified image + verific
   a root shell. One BROM session: `boot_b` ← recovery-adb image, `misc` ← re-enable B + boot-recovery
   (B reverted). `vbmeta_b` verification-off stays.
 
+## Retry with stock-USB recovery image — USB works, but no device gadget
+Approved (card "Yes, retry now"). One BROM session wrote `boot_b` ← **`boot_b-recovery-adb.img`**
+(SHA `e0eda031…0184`, stock DTB + ADB ramdisk) and `misc` ← `misc-bootB-recovery.bin`. `vbmeta_b` stayed
+verification-off. No-button boot.
+
+**Result:** screen dark/backlit again. During early boot the PC briefly saw **"MT65xx"** — that is the
+**MediaTek preloader's** own USB device (normal on every boot), *not* our recovery ADB. After the kernel
+took over: **no USB device from the clock at all** — no ADB (VID 18D1:D001 per the recovery init), and
+**no unknown/failed device either**. Keyboard/mouse stayed up (no back-feed). Not looping (preloader seen
+once).
+
+### Ramdisk analysis (read-only, `boot_b-recovery-adb.img`)
+The recovery `init.rc` *does* wire up ADB — legacy `android_usb` gadget:
+- `on fs`: `functions adb`, `idVendor 18D1 / idProduct D001`, functionfs at `/dev/usb-ffs/adb`, `enable 0`.
+- `service adbd /sbin/adbd … --device_banner=recovery` (disabled by default).
+- `on property:ro.debuggable=1`: `write …/android0/enable 1; start adbd`. **We set `ro.debuggable=1`**, so
+  this fires. (`prop.default` also has `persist.sys.usb.config=none`, but this legacy path hardcodes
+  `functions adb` and doesn't gate on `sys.usb.config`, so that's not the blocker.)
+
+So the ADB software path exists and is triggered. Yet **nothing enumerates** — not even a broken
+descriptor (which an `enable`-before-`adbd` ordering bug would produce). No device on the bus means the
+kernel's **USB controller never attaches to the bus as a peripheral**.
+
+### Root cause (same as the back-feed)
+Under the running kernel this **USB-A port comes up host-oriented**, not as a USB *device*, so the
+`android_usb` gadget's `enable 1` has no device-mode UDC session to bind → no enumeration → no ADB. The
+preloader enumerates because BROM/preloader use their **own** USB-device stack, independent of the kernel
+`musb` driver. Forcing peripheral by deleting `mediatek,otg-enable` (step above) disabled USB entirely;
+the *correct* knob (musb role / VBUS-session handling) can't be found blind over slow BROM cycles.
+
+### Conclusion / next step: UART console
+The deterministic path is a **UART serial console** — a text console over 3 wires that works regardless
+of USB role, shows live `dmesg` (so we can see the `musb` role transitions and fix device-mode
+properly), and is the right tool for the Linux bring-up anyway. **Requires a 1.8 V-capable USB-to-TTL
+adapter** — Eric's USB-to-**RS485** adapter is unsuitable (differential bus, wrong levels, risky on 1.8 V
+pins). Common FT232/CP2102 are 3.3/5 V only; need one with 1.8 V VCCIO (e.g. FT232H-based).
+
+All built images are kept for re-use: `boot_b-recovery-adb.img`, `boot_b-devmode-adb.img`,
+`vbmeta_b-noverify.bin`, `misc-bootB-recovery.bin`.
+
 ## Undo (full restore to pre-session)
 `mtk.py w boot_b,vbmeta_b,misc <stock boot_b.bin>,<vbmeta_b.bin>,<misc.bin>` then `--set-active=a`.
-Stock copies of all three are in the backup (also on D: and USB). Slot A was never touched.
+Stock copies of all three are in the backup (also on D: and USB). Slot A was never touched. (Restoring
+just stock `misc` + `--set-active=a` also yields a normal clock, leaving slot B's dormant image in place
+to resume from.)

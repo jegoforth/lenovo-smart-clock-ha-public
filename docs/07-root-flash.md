@@ -23,6 +23,11 @@ Eric power-cycled (power adapter, no buttons). The clock **booted fully and norm
   device). So the USB gadget never switched to ADB — adbd/our overlay never ran on this boot.
 
 ## Why: Android 8.1 is pre-2SI, so the boot ramdisk only runs in recovery
+
+> **CORRECTION (see [10-recovery-adb.md](10-recovery-adb.md)):** the clock later turned out to have
+> **fallen back to stock slot A** (slot B marked unbootable). So this "booted fine, no ADB" test
+> most likely showed **stock slot A**, not our modified slot B. The pre-2SI reasoning below is
+> **unconfirmed** by this test; treat it as a hypothesis, not a result.
 The Magisk method works on the Xiaomi X04G because that clock is **Android 10**, which uses
 **two-stage init (2SI)**: the boot image's ramdisk runs `magiskinit` on *every* boot, so the ADB
 overlay fires on a normal boot.

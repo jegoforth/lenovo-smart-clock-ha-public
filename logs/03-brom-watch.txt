@@ -1,0 +1,4 @@
+watch start 2026-12-09T12:23:30.7707692-05:00
+12:23:31.419 OK Android Bootloader Interface USB\VID_0BB4&PID_0C01\<serial>
+12:25:42.827 OK USB Serial Device (COM8) USB\VID_0E8D&PID_0003\5&D7495D6&0&5
+watch end

@@ -49,10 +49,21 @@ Eric booted it normally on the power adapter:
 - It showed **"Link account – Open the Google Home app and link your account"**. The Google account
   link was dropped, consistent with a user-data/account reset on the lock-state change.
 
-## Confirmation (pending)
-To do: a Vol+ boot to LK fastboot, then the read-only `fastboot getvar unlocked`, `getvar secure`
-and `getvar all`, compared with [02-fastboot-getvar.md](02-fastboot-getvar.md), which showed
-locked / secure.
+## Confirmation: fastboot (read-only), 15:17 ET
+Eric did a Vol+ boot over USB and LK fastboot came up (serial `<serial>`). Compared with
+[02-fastboot-getvar.md](02-fastboot-getvar.md), only three lines changed:
+
+| var | before | after |
+|---|---|---|
+| `unlocked` | no | **yes** |
+| `secure` | yes | **no** |
+| `warranty` | yes | **no** |
+
+Everything else matches: slots, partition table, `version-bootloader: 28a9690f0a13`, current slot b.
+Full output: [`logs/07-getvar-all-unlocked.txt`](../logs/07-getvar-all-unlocked.txt)
+
+LK now reports unlocked, so from here `fastboot flash` / `fastboot boot` should be accepted.
+None has been run.
 
 ## Undo
 Restore the stock seccfg from the backup (any of the three verified copies: C:, D:, USB stick E:):

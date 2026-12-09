@@ -24,7 +24,7 @@ and [techo5-dot](https://github.com/HuskerMinion/techo5-dot), which did the same
 | 2 | 2026-12-09 | Bind the fastboot driver, run `getvar all`: locked, secure, A/B, product mt8167s | [docs/02-fastboot-getvar.md](docs/02-fastboot-getvar.md) |
 | 3 | 2026-12-09 | Research: MT8167 unlock path via mtkclient (as on the Xiaomi X04G) | [docs/03-research-unlock-path.md](docs/03-research-unlock-path.md) |
 | 4 | 2026-12-09 | Full read-only backup (29 partitions, 2.28 GB, --noreconnect); SBC bypassed in RAM | [docs/04-backup.md](docs/04-backup.md) |
-| 5 | 2026-12-09 | Bootloader unlocked: mtkclient wrote seccfg only (lock_state 1→3); account link dropped | [docs/05-unlock.md](docs/05-unlock.md) |
+| 5 | 2026-12-09 | Bootloader unlocked: mtkclient wrote seccfg only (lock_state 1→3); fastboot: unlocked yes / secure no; account link dropped | [docs/05-unlock.md](docs/05-unlock.md) |
 
 ## Safety rules for this project
 

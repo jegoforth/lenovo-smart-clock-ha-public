@@ -1,0 +1,5 @@
+
+ro.vendor.build.date=Tue Oct 5 18:28:57 UTC 2021
+ro.vendor.build.date.utc=1633458537
+ro.vendor.build.fingerprint=Things/iot_mt8167s_som/mt8167s_som:8.1.0/OIMK.211005.001/7795499:user/release-keys
+

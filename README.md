@@ -26,6 +26,7 @@ and [techo5-dot](https://github.com/HuskerMinion/techo5-dot), which did the same
 | 4 | 2026-12-09 | Full read-only backup (29 partitions, 2.28 GB, --noreconnect); SBC bypassed in RAM | [docs/04-backup.md](docs/04-backup.md) |
 | 5 | 2026-12-09 | Bootloader unlocked: mtkclient wrote seccfg only (lock_state 1→3); fastboot: unlocked yes / secure no; account link dropped | [docs/05-unlock.md](docs/05-unlock.md) |
 | 6 | 2026-12-09 | Root prep: analyzed boot_b/DTB, built Magisk v26.1 patched boot_b (USB-adb, no net shell); LK has no `fastboot boot` | [docs/06-root-prep.md](docs/06-root-prep.md) |
+| 7 | 2026-12-09 | Flashed Magisk boot_b: boots fine but no ADB — 8.1 is pre-2SI, boot ramdisk runs only in recovery | [docs/07-root-flash.md](docs/07-root-flash.md) |
 
 ## Safety rules for this project
 

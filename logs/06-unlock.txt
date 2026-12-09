@@ -1,0 +1,13 @@
+DeviceClass - Trying fallback backend
+DeviceClass - Access denied with default backend, connected via fallback backend.
+Main - Handling da commands ...
+XFlashExt - Detected V4 Lockstate
+Sej - AES128 CBC - HACC init
+Sej - AES128 CBC - HACC run
+Sej - AES128 CBC - HACC terminate
+SecCfgV4 - hwtype found: V3
+Sej - AES128 CBC - HACC init
+Sej - AES128 CBC - HACC run
+Sej - AES128 CBC - HACC terminate
+Done |██████████| 100.0% Write: (0x200/0x200),0.00 MB/s
+DaHandler - Successfully wrote seccfg.

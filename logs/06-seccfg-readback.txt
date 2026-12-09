@@ -1,0 +1,7 @@
+DeviceClass - Trying fallback backend
+DeviceClass - Access denied with default backend, connected via fallback backend.
+Main - Handling da commands ...
+DaHandler - Requesting available partitions ....
+DaHandler - Dumping partition "seccfg"
+Done |██--------| 25.0% Read: (0x10000/0x40000),0.00 MB/s
+DaHandler - Dumped sector 26664 with sector count 512 as C:\Users\<user>\Claude projects\lenovo-smart-clock-backup\seccfg-unlocked.bin.

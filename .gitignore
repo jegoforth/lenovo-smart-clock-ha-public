@@ -1,0 +1,5 @@
+# raw device dumps — never commit
+/backup/
+lenovo-smart-clock-backup/
+*.bin
+*.img

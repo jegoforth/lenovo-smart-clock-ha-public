@@ -21,6 +21,7 @@ and [techo5-dot](https://github.com/HuskerMinion/techo5-dot), which did the same
 |---|---|---|---|
 | 0 | 2026-12-09 | Hardware notes from FCC internal photos | [docs/00-hardware.md](docs/00-hardware.md) |
 | 1 | 2026-12-09 | Boot to fastboot with Vol+ and identify the USB mode | [docs/01-identification.md](docs/01-identification.md) |
+| 2 | 2026-12-09 | Bind the fastboot driver, run `getvar all`: locked, secure, A/B, product mt8167s | [docs/02-fastboot-getvar.md](docs/02-fastboot-getvar.md) |
 
 ## Safety rules for this project
 

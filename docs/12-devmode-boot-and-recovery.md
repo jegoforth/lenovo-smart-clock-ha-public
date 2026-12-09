@@ -80,12 +80,20 @@ So the ADB software path exists and is triggered. Yet **nothing enumerates** —
 descriptor (which an `enable`-before-`adbd` ordering bug would produce). No device on the bus means the
 kernel's **USB controller never attaches to the bus as a peripheral**.
 
-### Root cause (same as the back-feed)
-Under the running kernel this **USB-A port comes up host-oriented**, not as a USB *device*, so the
-`android_usb` gadget's `enable 1` has no device-mode UDC session to bind → no enumeration → no ADB. The
-preloader enumerates because BROM/preloader use their **own** USB-device stack, independent of the kernel
-`musb` driver. Forcing peripheral by deleting `mediatek,otg-enable` (step above) disabled USB entirely;
-the *correct* knob (musb role / VBUS-session handling) can't be found blind over slow BROM cycles.
+### Leading hypothesis — UNCONFIRMED
+The best current explanation (NOT yet verified — we have no live `dmesg`): under the running kernel this
+**USB-A port may come up host-oriented** rather than as a USB *device*, so the `android_usb` gadget's
+`enable 1` would have no device-mode UDC session to bind → no enumeration → no ADB. The preloader
+enumerates because BROM/preloader use their **own** USB-device stack, independent of the kernel `musb`
+driver. Forcing peripheral by deleting `mediatek,otg-enable` (step above) disabled USB entirely; the
+*correct* knob (musb role / VBUS-session handling) can't be found blind over slow BROM cycles.
+
+**Alternatives not ruled out:** recovery init may stall before the `ro.debuggable=1` trigger (fstab mount
+failure); an `enable`-before-`adbd` ordering issue (though that would usually leave a *failed* descriptor
+device on the bus, and we saw none); or recovery resetting/rebooting shortly after start. Distinguishing
+these needs a **UART console** to read the live boot log — that is the next step, and it also sidesteps
+USB entirely for the eventual Linux work. Requires a **1.8 V-capable USB-to-TTL** adapter (the USB-to-RS485
+Eric has is unsuitable).
 
 ### Conclusion / next step: UART console
 The deterministic path is a **UART serial console** — a text console over 3 wires that works regardless
@@ -97,8 +105,52 @@ pins). Common FT232/CP2102 are 3.3/5 V only; need one with 1.8 V VCCIO (e.g. FT2
 All built images are kept for re-use: `boot_b-recovery-adb.img`, `boot_b-devmode-adb.img`,
 `vbmeta_b-noverify.bin`, `misc-bootB-recovery.bin`.
 
-## Undo (full restore to pre-session)
-`mtk.py w boot_b,vbmeta_b,misc <stock boot_b.bin>,<vbmeta_b.bin>,<misc.bin>` then `--set-active=a`.
-Stock copies of all three are in the backup (also on D: and USB). Slot A was never touched. (Restoring
-just stock `misc` + `--set-active=a` also yields a normal clock, leaving slot B's dormant image in place
-to resume from.)
+## Exact on-device state right now (Eric chose "Leave it as is", 6:49 PM ET — nothing restored)
+
+| Partition | Slot A | Slot B |
+|-----------|--------|--------|
+| boot      | **stock** (untouched all session) | **`boot_b-recovery-adb.img`** (stock DTB + ADB ramdisk) |
+| vbmeta    | **stock** (verify ON) | **verify OFF** (`flags=2`) |
+| system    | stock (the running OS this morning) | factory/OTA state — we never touched it |
+| dtbo/vendor etc. | untouched | untouched |
+
+`misc` (as last written = `misc-bootB-recovery.bin`):
+- **AvbABData @0x800:** A = prio 14 / tries 0 / succ 1 (bootable, *not* active); **B = prio 15 / tries 0 /
+  succ 1 (bootable, ACTIVE).** → **the boot target is slot B**, not A.
+- **BCB command @0x0:** we wrote `boot-recovery`. Its *live* value is **unknown** — stock recovery normally
+  clears the BCB after reading it, and we can't tell whether recovery got far enough to do so without
+  re-reading `misc` over BROM (a Vol+ replug).
+
+> ⚠️ **Correction to the decision-card wording.** The "Leave it as is" card said the clock "stays on stock
+> slot A for normal boots." That is **not** what the current `misc` says — the retry write set **slot B
+> active (prio 15 > A's 14)**, and slot B is the modified slot. The clock is pointed at slot B.
+
+### What the next power cycle will do (best inference, unconfirmed)
+LK picks the highest-priority bootable slot = **B**. vbmeta_b verify is OFF, so the modified `boot_b`
+loads. Then:
+- **If the live BCB still says `boot-recovery`** → recovery boot of B → the dark/backlit, no-ADB state we
+  observed (may sit or loop).
+- **If recovery already cleared the BCB** → *normal* boot of `boot_b`; on this pre-2SI device
+  `skip_initramfs` ignores the recovery ramdisk and mounts **system_b** as root. system_b is untouched
+  factory/OTA — it may reach the clock UI or may hang. Untested.
+
+Either way it will **not** boot stock slot A on its own and will **not** auto-fall-back to A (slot B is
+valid: succ=1, verify off). A clean stock clock needs a deliberate restore (below).
+
+## Undo / restore to the known-good morning state
+All three stock images are in the backup (also on D: and the USB stick). Slot A was never touched.
+
+1. **BROM session** (arm mtkclient, then Vol+ replug), from `lenovo-smart-clock-tools/mtkclient`:
+   ```
+   MSYS_NO_PATHCONV=1 ../venv/Scripts/python.exe -u mtk.py w boot_b,vbmeta_b,misc \
+     "<backup>/boot_b.bin,<backup>/vbmeta_b.bin,<backup>/misc.bin" --noreconnect
+   ```
+   The backup `misc.bin` is the **morning** slot table (all stock, **B active**, BCB empty). Writing all
+   three returns the device **exactly** to this morning's known-good state — the clock booted fine that way
+   — so **no `--set-active` is needed**.
+2. *(Optional, only if slot A is preferred as the boot target)* LK fastboot (Vol+ replug to fastboot):
+   `fastboot --set-active=a`. Both slots are stock after step 1, so either slot boots a normal clock.
+
+To **resume** the experiment later instead of restoring, leave everything as-is (or re-flash the kept
+images `boot_b-recovery-adb.img` / `vbmeta_b-noverify.bin` / `misc-bootB-recovery.bin`) and proceed via the
+UART console.

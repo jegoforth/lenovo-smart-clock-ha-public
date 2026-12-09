@@ -1,0 +1,118 @@
+DeviceClass - Trying fallback backend
+DeviceClass - Access denied with default backend, connected via fallback backend.
+DaHandler
+DaHandler - [LIB]: [33mTarget config is still unset after the initial connection attempt; retrying preloader initialization.[0m
+Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m

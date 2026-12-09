@@ -1,0 +1,6 @@
+DeviceClass - Trying fallback backend
+DeviceClass - Access denied with default backend, connected via fallback backend.
+Main - Handling da commands ...
+Dumping sector 0/addr 0x0 with flash size 0x1d2000000 as C:\Users\<user>\Claude projects\lenovo-smart-clock-backup\boot2.bin.
+Done |----------| 1.6% Read: (0x10000/0x400000),0.00 MB/s
+Dumped sector 0/addr 0x0 with flash size 0x1d2000000 as C:\Users\<user>\Claude projects\lenovo-smart-clock-backup\boot2.bin.

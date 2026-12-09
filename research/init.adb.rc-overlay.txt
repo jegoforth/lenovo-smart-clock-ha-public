@@ -1,0 +1,14 @@
+on boot
+    exec u:r:magisk:s0 -- /system/bin/setenforce 0
+    exec u:r:magisk:s0 -- /sbin/resetprop ro.secure 0
+    exec u:r:magisk:s0 -- /sbin/resetprop ro.adb.secure 0
+    exec u:r:magisk:s0 -- /sbin/resetprop ro.debuggable 1
+
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
+
+    stop adbd
+    start adbd
+
+on property:sys.usb.config=adb && property:sys.usb.configfs=1
+    restart adbd

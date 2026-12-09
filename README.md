@@ -28,6 +28,7 @@ and [techo5-dot](https://github.com/HuskerMinion/techo5-dot), which did the same
 | 6 | 2026-12-09 | Root prep: analyzed boot_b/DTB, built Magisk v26.1 patched boot_b (USB-adb, no net shell); LK has no `fastboot boot` | [docs/06-root-prep.md](docs/06-root-prep.md) |
 | 7 | 2026-12-09 | Flashed Magisk boot_b: boots fine but no ADB — 8.1 is pre-2SI, boot ramdisk runs only in recovery | [docs/07-root-flash.md](docs/07-root-flash.md) |
 | 8 | 2026-12-09 | Offline firmware analysis + Linux-port plan: MT8167, FT6336U touch, TAS5782M, MT7668 wifi; TECHO5 echod reuse | [docs/08-firmware-analysis.md](docs/08-firmware-analysis.md) |
+| 12 | 2026-12-09 | AVB-disable worked; device-mode DTB edit (removed otg-enable) killed the USB port; recovered to stock slot A; retry with stock-USB recovery image | [docs/12-devmode-boot-and-recovery.md](docs/12-devmode-boot-and-recovery.md) |
 | 11 | 2026-12-09 | USB port drives VBUS in host mode (the back-feed) + slot B unbootable = AVB failure; unified DTB-peripheral + vbmeta-disable plan | [docs/11-usb-mode-and-slotb.md](docs/11-usb-mode-and-slotb.md) |
 | 10 | 2026-12-09 | Recovery-ADB test blocked: slot B marked unbootable (fell back to A); **USB VBUS back-feed hazard** w/ adapter+A-to-A cable | [docs/10-recovery-adb.md](docs/10-recovery-adb.md) |
 | 9 | 2026-12-09 | Phase 1 plan: recovery-mode adb shell over USB (stock kernel); test image built, not flashed | [docs/09-phase1-plan.md](docs/09-phase1-plan.md) |

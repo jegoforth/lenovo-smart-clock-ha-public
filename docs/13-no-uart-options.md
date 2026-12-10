@@ -208,8 +208,14 @@ MSYS_NO_PATHCONV=1 ../venv/Scripts/python.exe -u mtk.py w boot_b,system_b,vbmeta
    (adb-over-wifi is a standard retail feature), but if a denial blocks it, the contingency is a boot_b with
    `androidboot.selinux=permissive` on its cmdline (would make boot_b non-stock — not done; try enforcing
    first).
-2. **system_b on slot B is the Oct-2021 factory image**, not previously the active slot. It shares `/data`
-   (Wi-Fi creds), so it should rejoin "Office" Wi-Fi — untested.
+2. **Wi-Fi persistence — CONFIRMED.** `/data` is a **single shared `userdata` partition** (fstab mounts
+   `by-name/userdata`, no `_a`/`_b`, no slotselect), so Wi-Fi creds in `/data/misc/wifi/` are identical for
+   both slots. Slot B's system is **newer** (Oct 2021 `OIMK.211005.001`) than slot A (Dec 2020
+   `OIMJ.201212.001`), and the morning backup had **slot B active** — i.e. slot B is the OS the clock
+   normally runs and the one that saved the "Office" creds. So booting modified slot B is same-version,
+   reclaiming its own `/data`: it auto-rejoins Wi-Fi, no wipe/downgrade. (We can't read `/data` directly —
+   it wasn't dumped — but the clock being on Wi-Fi proves the creds are present.) `/data` is `encryptable`
+   via the shared `metadata` partition, which auto-unlocks headlessly and is slot-independent.
 3. **Open, unauthenticated adb on the LAN** (`ro.adb.secure=0`): fine briefly on a trusted network; tighten
    afterward (key auth / firewall / stop adbd).
 

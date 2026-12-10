@@ -141,3 +141,82 @@ is stock AOSP behavior and the adbd binary on the device confirms it):**
 - adb over network, `adb connect <ip>:5555` — https://developer.android.com/tools/adb
 - `setprop service.adb.tcp.port 5555; stop adbd; start adbd` (and `-1` to revert) —
   https://docs.digi.com/resources/documentation/digidocs/embedded/android/oreo/cc6/android_t_faq-connect-adb
+
+---
+
+## STAGED (built + verified offline 2026-12-09 ~19:20 ET — nothing written to the clock)
+
+Two images were built on the PC from the backups and fully verified. **No device was touched.** Awaiting
+Eric's explicit go-ahead (decision card) before any flash.
+
+### Artifacts (in `lenovo-smart-clock-backup/`, mirrored D: + USB)
+| File | SHA-256 | Size |
+|------|---------|------|
+| `system_b-netadb.bin` | `437b74a7d939741f21deaec1fd34b5d5a7c08392f172f07e17e51978af48cc78` | 512 MiB |
+| `misc-netadb-slotB.bin` | `78dc582a99a55236d479b070db1919448a6d375bc7400f1851a26c3d6e3d5ef1` | 1 MiB |
+
+### Exactly what changed (and nothing else — `e2fsck -fy` clean, all other inodes untouched)
+**`system_b-netadb.bin`** = copy of stock `system_b.bin` with two edits, made with `debugfs` (no mount/sudo),
+SELinux labels set with `ea_set` and confirmed with `ea_list`:
+1. **`/default.prop`** (mode 0600, `u:object_r:rootfs:s0` — both preserved): exactly three lines flipped,
+   every other line byte-identical:
+   - `ro.secure=1` → **`ro.secure=0`**
+   - `ro.adb.secure=1` → **`ro.adb.secure=0`**  (lets `adb connect` work with no screen to tap "Allow")
+   - `ro.debuggable=0` → **`ro.debuggable=1`**  (enables `adb root`)
+2. **`/system/etc/init/zz-netadb.rc`** — NEW file, 86 bytes, mode 0644, `u:object_r:system_file:s0`
+   (identical label to the sibling `installd.rc`):
+   ```
+   on property:sys.boot_completed=1
+       setprop service.adb.tcp.port 5555
+       start adbd
+   ```
+
+**`misc-netadb-slotB.bin`** = copy of stock `misc.bin`, **6 bytes changed** (CRC algorithm validated: the
+recomputed CRC of the stock table matched the stored `0x119c9cae` before editing):
+- `AvbABData` slot **B**: `(priority 15, tries 0, successful 1)` → **`(priority 15, tries 7, successful 0)`**
+  (offsets `0x80d`,`0x80e`), CRC32 at `0x81c–0x81f` → `0x179272c2`.
+- Slot **A** unchanged `(14, 0, 1)`; **BCB command @0x0 stays empty** (normal boot, NOT recovery).
+
+### The single device session (one BROM write, no UART, no disassembly) — *pending Eric's OK*
+Arm mtkclient, Vol+ replug, then from `lenovo-smart-clock-tools/mtkclient` (all four in one session; slot A
+never addressed). `vbmeta_b-noverify.bin` is included to make the session self-contained even though the
+device already has verification off:
+```
+MSYS_NO_PATHCONV=1 ../venv/Scripts/python.exe -u mtk.py w boot_b,system_b,vbmeta_b,misc \
+  "<bk>/boot_b.bin,<bk>/system_b-netadb.bin,<bk>/vbmeta_b-noverify.bin,<bk>/misc-netadb-slotB.bin" \
+  --noreconnect
+```
+- `boot_b` ← **stock** (normal boot is system-as-root; the recovery ramdisk is irrelevant).
+- `system_b` ← **modified** (net-adb).  `vbmeta_b` ← **verify OFF** (required so modified system_b boots).
+- `misc` ← slot B active, 7 tries, no recovery.  No separate `set_active` needed.
+- system_b is 512 MiB → the write takes a few minutes. Then a no-button replug boots slot B normally.
+
+**Reach it:** get the clock's LAN IP (router DHCP — "Office clock"/Lenovo; or Home Assistant), then:
+`adb connect <ip>:5555` → `adb root` → `adb connect <ip>:5555` → `adb shell` (root).
+
+### Fallback / safety
+- **If modified system_b bootloops:** slot B's `tries` decrements each boot attempt → after 7 it is marked
+  unbootable → bootloader falls back to **stock slot A** on its own. (Relies on the LK decrementing tries at
+  boot — standard AVB-A/B. **Guaranteed backstop regardless:** slot A is pristine, so Vol+ → fastboot →
+  `fastboot --set-active=a` restores a normal clock, exactly as we did after the earlier attempt.)
+- **If it boots fine:** connect adb immediately. Because `update_verifier`/`bootctl` aren't present, the slot
+  won't auto-mark "successful"; make B permanent over adb (or re-flash a misc with B `successful=1`). A
+  powered clock rarely reboots 7× before we do this.
+
+### Open risks to watch on first boot
+1. **SELinux (enforcing, user build):** `adbd` binding TCP 5555 is normally permitted by the `adbd` policy
+   (adb-over-wifi is a standard retail feature), but if a denial blocks it, the contingency is a boot_b with
+   `androidboot.selinux=permissive` on its cmdline (would make boot_b non-stock — not done; try enforcing
+   first).
+2. **system_b on slot B is the Oct-2021 factory image**, not previously the active slot. It shares `/data`
+   (Wi-Fi creds), so it should rejoin "Office" Wi-Fi — untested.
+3. **Open, unauthenticated adb on the LAN** (`ro.adb.secure=0`): fine briefly on a trusted network; tighten
+   afterward (key auth / firewall / stop adbd).
+
+### Undo (full restore to the morning known-good state)
+```
+MSYS_NO_PATHCONV=1 ../venv/Scripts/python.exe -u mtk.py w boot_b,system_b,vbmeta_b,misc \
+  "<bk>/boot_b.bin,<bk>/system_b.bin,<bk>/vbmeta_b.bin,<bk>/misc.bin" --noreconnect
+```
+All four stock images are in the backup (×3 drives). This restores verify-ON `vbmeta_b`, stock `system_b`,
+stock `boot_b`, and the stock `misc` (slot B active, successful) — i.e. exactly this morning's state.

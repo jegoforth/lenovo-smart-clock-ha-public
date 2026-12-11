@@ -1,0 +1,10 @@
+0-0038
+2-0036
+i2c-0
+i2c-1
+i2c-2
+/sys/bus/i2c/devices/0-0038 FT6336
+/sys/bus/i2c/devices/2-0036 sgm37603a-led
+/sys/bus/i2c/devices/i2c-0 i2c-mt65xx
+/sys/bus/i2c/devices/i2c-1 i2c-mt65xx
+/sys/bus/i2c/devices/i2c-2 i2c-mt65xx

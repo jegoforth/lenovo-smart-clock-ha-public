@@ -1,0 +1,23 @@
+mt8167-codec
+snd-soc-dummy
+HW_GAIN1
+TDM_IN_IO
+HDMIO
+DL Input
+PCM0
+VIRTURL_MRG
+MRG BT
+INT ADDA
+2ND I2S
+I2S
+TDM_IN
+HDMI
+DAI
+AWB
+DL2
+VUL
+DL1
+mt8167-codec-dai
+snd-soc-dummy-dai
+11140000.audio-controller
+snd-soc-dummy

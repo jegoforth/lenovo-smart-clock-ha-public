@@ -1,0 +1,109 @@
+== t=10 /proc/asound/card0/pcm4p/sub0
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 2016
+buffer_size: 4032
+state: RUNNING
+owner_pid   : 1793
+trigger_time: 2009.451302579
+tstamp      : 2009.669500733
+delay       : 3668
+avail       : 364
+avail_max   : 588
+-----
+hw_ptr      : 10524
+appl_ptr    : 14192
+== t=11 /proc/asound/card0/pcm4p/sub0
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 2016
+buffer_size: 4032
+state: RUNNING
+owner_pid   : 1793
+trigger_time: 2009.451302579
+tstamp      : 2010.293602810
+delay       : 3872
+avail       : 160
+avail_max   : 848
+-----
+hw_ptr      : 40480
+appl_ptr    : 44352
+== t=12 /proc/asound/card0/pcm4p/sub0
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 2016
+buffer_size: 4032
+state: RUNNING
+owner_pid   : 1793
+trigger_time: 2009.451302579
+tstamp      : 2010.915914656
+delay       : 3308
+avail       : 724
+avail_max   : 1084
+-----
+hw_ptr      : 70352
+appl_ptr    : 73660
+== t=13 /proc/asound/card0/pcm4p/sub0
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 2016
+buffer_size: 4032
+state: RUNNING
+owner_pid   : 1793
+trigger_time: 2009.451302579
+tstamp      : 2011.539404733
+delay       : 3628
+avail       : 404
+avail_max   : 1088
+-----
+hw_ptr      : 100276
+appl_ptr    : 103904
+== t=14 /proc/asound/card0/pcm4p/sub0
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 2016
+buffer_size: 4032
+state: RUNNING
+owner_pid   : 1793
+trigger_time: 2009.451302579
+tstamp      : 2012.164480733
+delay       : 3856
+avail       : 176
+avail_max   : 1080
+-----
+hw_ptr      : 130280
+appl_ptr    : 134136
+== t=15 /proc/asound/card0/pcm4p/sub0
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 2016
+buffer_size: 4032
+state: RUNNING
+owner_pid   : 1793
+trigger_time: 2009.451302579
+tstamp      : 2012.798611118
+delay       : 3660
+avail       : 372
+avail_max   : 1084
+-----
+hw_ptr      : 160720
+appl_ptr    : 164380
+done

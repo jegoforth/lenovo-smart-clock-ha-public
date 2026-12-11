@@ -1,0 +1,312 @@
+AudioPolicyManager: 0xf0a42200
+Command Thread: 0xf0a2eae0
+Tones Thread: 0xf0a2ea80
+AudioCommandThread 0xf0a2eae0 Dump
+- Commands:
+   Command Time        Wait pParam
+  Last Command
+   07      001051.706  0    0xeff5ac00
+AudioCommandThread 0xf0a2ea80 Dump
+- Commands:
+   Command Time        Wait pParam
+  Last Command
+     none
+
+AudioPolicyManager Dump: 0xf0a42200
+ Primary Output: 13
+ Phone state: AUDIO_MODE_NORMAL
+ Force use for communications 0
+ Force use for media 10
+ Force use for record 0
+ Force use for dock 8
+ Force use for system 0
+ Force use for hdmi system audio 0
+ Force use for encoded surround output 0
+ TTS output not available
+ Master mono: off
+- Available output devices:
+  Device 1:
+  - id:  1
+  - tag name: Speaker
+  - type: AUDIO_DEVICE_OUT_SPEAKER                        
+  - Profiles:
+      Profile 0:
+          - format: AUDIO_FORMAT_PCM_16_BIT
+          - sampling rates:48000
+          - channel masks:0x0003
+- Available input devices:
+  Device 1:
+  - id:  3
+  - tag name: Built-In Mic
+  - type: AUDIO_DEVICE_IN_BUILTIN_MIC                     
+  - Profiles:
+      Profile 0:
+          - format: AUDIO_FORMAT_PCM_32_BIT
+          - sampling rates:48000
+          - channel masks:0x000c
+  Device 2:
+  - id:  4
+  - tag name: Loopback
+  - type: AUDIO_DEVICE_IN_LOOPBACK                        
+  - Profiles:
+      Profile 0:
+          - format: AUDIO_FORMAT_PCM_16_BIT
+          - sampling rates:8000, 16000, 32000, 44100, 48000
+          - channel masks:0x000c, 0x0010
+      Profile 1:
+          - format: AUDIO_FORMAT_PCM_16_BIT
+          - sampling rates:8000, 16000, 32000, 44100, 48000
+          - channel masks:0x000c
+
+HW Modules dump:
+- HW Module 1:
+  - name: primary
+  - handle: 10
+  - version: 2.0
+  - outputs:
+    output 0:
+    - name: primary output
+    - Profiles:
+        Profile 0:
+            - format: AUDIO_FORMAT_PCM_16_BIT
+            - sampling rates:48000
+            - channel masks:0x0003
+    - flags: 0x0002 (AUDIO_OUTPUT_FLAG_PRIMARY)
+    - Supported devices:
+      Device 1:
+      - id:  1
+      - tag name: Speaker
+      - type: AUDIO_DEVICE_OUT_SPEAKER                        
+  - inputs:
+    input 0:
+    - name: primary input
+    - Profiles:
+        Profile 0:
+            - format: AUDIO_FORMAT_PCM_32_BIT
+            - sampling rates:48000
+            - channel masks:0x000c
+    - flags: 0x0000 (AUDIO_INPUT_FLAG_NONE)
+    - Supported devices:
+      Device 1:
+      - id:  3
+      - tag name: Built-In Mic
+      - type: AUDIO_DEVICE_IN_BUILTIN_MIC                     
+    input 1:
+    - name: loopback
+    - Profiles:
+        Profile 0:
+            - format: AUDIO_FORMAT_PCM_16_BIT
+            - sampling rates:8000, 16000, 32000, 44100, 48000
+            - channel masks:0x000c
+    - flags: 0x0000 (AUDIO_INPUT_FLAG_NONE)
+    - Supported devices:
+      Device 1:
+      - id:  4
+      - tag name: Loopback
+      - type: AUDIO_DEVICE_IN_LOOPBACK                        
+  - Declared devices:
+    Device 1:
+    - id:  1
+    - tag name: Speaker
+    - type: AUDIO_DEVICE_OUT_SPEAKER                        
+    - Profiles:
+        Profile 0:
+            - format: AUDIO_FORMAT_PCM_16_BIT
+            - sampling rates:48000
+            - channel masks:0x0003
+    Device 2:
+    - id:  3
+    - tag name: Built-In Mic
+    - type: AUDIO_DEVICE_IN_BUILTIN_MIC                     
+    - Profiles:
+        Profile 0:
+            - format: AUDIO_FORMAT_PCM_32_BIT
+            - sampling rates:48000
+            - channel masks:0x000c
+    Device 3:
+    - id:  4
+    - tag name: Loopback
+    - type: AUDIO_DEVICE_IN_LOOPBACK                        
+    - Profiles:
+        Profile 0:
+            - format: AUDIO_FORMAT_PCM_16_BIT
+            - sampling rates:8000, 16000, 32000, 44100, 48000
+            - channel masks:0x000c, 0x0010
+        Profile 1:
+            - format: AUDIO_FORMAT_PCM_16_BIT
+            - sampling rates:8000, 16000, 32000, 44100, 48000
+            - channel masks:0x000c
+
+  Audio Routes (3):
+  - Route 1:
+    - Type: Mix
+    - Sink: Speaker
+    - Sources: 
+        primary output 
+
+  - Route 2:
+    - Type: Mix
+    - Sink: primary input
+    - Sources: 
+        Built-In Mic 
+
+  - Route 3:
+    - Type: Mix
+    - Sink: loopback
+    - Sources: 
+        Loopback 
+
+
+Outputs dump:
+- Output 13 dump:
+ Latency: 84
+ Flags 00000002
+ ID: 2
+ Sampling rate: 48000
+ Format: 00000001
+ Channels: 00000003
+ Devices 00000002
+ Stream volume refCount muteCount
+ 00     -96.000     00       00
+ 01     -96.000     00       00
+ 02     -96.000     00       00
+ 03     -21.000     00       00
+ 04     -96.000     00       00
+ 05     -96.000     00       00
+ 06     -1.000     00       00
+ 07     -96.000     00       00
+ 08     -96.000     00       00
+ 09     -96.000     00       01
+ 10     -96.000     00       00
+ 11     -96.000     00       00
+ 12     -1.000     00       00
+
+Inputs dump:
+- Input 30 dump:
+ ID: 7
+ Sampling rate: 48000
+ Format: 3
+ Channels: 0000000c
+ Devices 80000004
+ Audio Sessions:
+   Audio session 1:
+   - session: 25
+   - owner uid: 10035
+   - input source: 6
+   - format: 00000001
+   - sample: 16000
+   - channel mask: 00000010
+   - is soundtrigger: false
+   - open count: 1
+   - active count: 1
+
+Streams dump:
+ Stream  Can be muted  Index Min  Index Max  Index Cur [device : index]...
+ 00      true          01         05         0002 : 05, 40000000 : 04, 
+ 01      true          00         100         0002 : 71, 40000000 : 71, 
+ 02      true          00         07         0002 : 05, 40000000 : 05, 
+ 03      true          00         100         0002 : 70, 40000000 : 50, 
+ 04      true          00         100         0002 : 80, 40000000 : 70, 
+ 05      true          00         07         0002 : 05, 40000000 : 05, 
+ 06      true          00         15         40000000 : 07, 
+ 07      true          00         07         0002 : 05, 40000000 : 05, 
+ 08      true          00         15         0002 : 11, 40000000 : 11, 
+ 09      true          00         15         0002 : 11, 40000000 : 08, 
+ 10      true          00         15         0002 : 11, 40000000 : 08, 
+ 11      true          00         01         40000000 : 00, 
+ 12      true          00         01         40000000 : 00, 
+
+Volume Curves for Use Cases (aka Stream types) dump:
+ AUDIO_STREAM_VOICE_CALL (00): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_SYSTEM (01): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_RING (02): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_MUSIC (03): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_ALARM (04): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_NOTIFICATION (05): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_BLUETOOTH_SCO (06): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_ENFORCED_AUDIBLE (07): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_DTMF (08): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_TTS (09): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_ACCESSIBILITY (10): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_REROUTING (11): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+ AUDIO_STREAM_PATCH (12): Curve points for device category (index, attenuation in millibel)
+   DEVICE_CATEGORY_HEADSET : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_SPEAKER : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EARPIECE : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+   DEVICE_CATEGORY_EXT_MEDIA : {(  0, -9600), (  1, -6000), ( 10, -5200), ( 20, -4700), ( 30, -4100), ( 40, -3900), ( 50, -3400), ( 60, -2800), ( 70, -2100), ( 80, -1300), ( 90,  -600), (100,     0) }
+
+
+Total Effects CPU: 0.000000 MIPS, Total Effects memory: 0 KB, Max memory used: 0 KB
+Registered effects:
+
+Audio Patches:
+  Audio patch 1:
+  - handle:  1
+  - audio flinger handle: 12
+  - owner uid: 1041
+  - 1 sources:
+    - Mix ID 2 I/O handle 13
+  - 1 sinks:
+    - Device ID 1 AUDIO_DEVICE_OUT_SPEAKER
+
+Audio Policy Mix:

@@ -1,0 +1,123 @@
+Libraries NOT loaded:
+Libraries loaded:
+ Library visualizer
+  path: /vendor/lib/soundfx/libvisualizer.so
+  Visualizer / The Android Open Source Project
+    UUID: d069d9e0-8329-11df-9168-0002a5d5c51b
+    TYPE: e46b26a0-dddd-11db-8afd-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000008
+ Library proxy
+  path: /vendor/lib/soundfx/libeffectproxy.so
+  (no effects)
+ Library bundle
+  path: /vendor/lib/soundfx/libbundlewrapper.so
+  Volume / NXP Software Ltd.
+    UUID: 119341a0-8469-11df-81f9-0002a5d5c51b
+    TYPE: 09e8ede0-ddde-11db-b4f6-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000050
+  Equalizer / NXP Software Ltd.
+    UUID: ce772f20-847d-11df-bb17-0002a5d5c51b
+    TYPE: 0bed4300-ddd6-11db-8f34-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000048
+ Library libusereffects
+  path: /system/lib/soundfx/libusereffects.so
+  (no effects)
+XML effect configuration failed to load.
+Clients:
+  pid: 3185
+Notification Clients:
+  pid: 1174
+  pid: 1176
+  pid: 1233
+  pid: 1593
+  pid: 1692
+  pid: 3185
+Global session refs:
+  session   pid count
+       25  3185     1
+Hardware status: 0
+Standby Time mSec: 3000
+
+Output thread 0xefb038c0, name AudioOut_D, tid 1215, type 0 (MIXER):
+  I/O handle: 13
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 2016
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 8064 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output device: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (default)
+  Normal frame count: 2016
+  Last write occurred (msecs): 26979
+  Total writes: 598
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Sink buffer : 0xefb54000
+  Mixer buffer: 0xefb68000
+  Effect buffer: 0xefb6d000
+  Fast track availMask=0xfe
+  Standby delay ns=3000000000
+  AudioStreamOut: 0xf0a380d8 flags 0x2 (AUDIO_OUTPUT_FLAG_PRIMARY)
+  Frames written: 1205568
+  Suspended frames: 0
+  Hal stream dump:
+  Thread throttle time (msecs): 99
+  AudioMixer tracks: 0x00000000
+  Master mono: off
+  No FastMixer
+  Stream volumes in dB: 0:-96, 1:-96, 2:-96, 3:-21, 4:-96, 5:-96, 6:0, 7:-96, 8:-96, 9:-96, 10:-96, 11:-96, 12:0
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+   01-01 00:01:47.985 CFG_EVENT_CREATE_AUDIO_PATCH: old device 0x2 (AUDIO_DEVICE_OUT_SPEAKER) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   01-01 00:01:55.415 AT::add       (0xeffba000)      0     no   1692       9 A  0x000 00000001 00000003  44100  3     0     0     0  00000000  22224       0 f         0        0 EFB54000 00000000
+   12-11 12:51:18.291 AT::remove    (0xeffba000)      0     no   1692       9 T  0x601 00000001 00000003  44100  3     0     0     0  00030629  22224   22224 f      1856        0 EFB54000 00000000
+   12-11 12:51:18.291 removeTrack_l (0xeffba000)      0     no   1692       9 T  0x601 00000001 00000003  44100  3     0     0     0  00030629  22224   22224 f      1856        0 EFB54000 00000000
+   12-11 13:23:01.846 AT::add       (0xeff49600)      0     no   3185      33 A  0x000 00000001 00000001  48000  3     0     0     0  00000000  16144   16144 f         0        0 EFB54000 00000000
+   12-11 13:23:02.815 AT::remove    (0xeff49600)      0     no   3185      33 S  0x600 00000001 00000001  48000  3     0     0     0  0000B18F  16144       0 f         0        0 EFB54000 00000000
+   12-11 13:23:02.839 removeTrack_l (0xeff49600)      0     no   3185      33 T  0x600 00000001 00000001  48000  3     0     0     0  0000B18F  16144       0 f         0        0 EFB54000 00000000
+   12-11 13:23:07.118 AT::add       (0xeff49300)      0     no   3185      49 A  0x000 00000001 00000001  44100  3     0     0     0  00000000  14848    6767 f         0        0 EFB54000 00000000
+   12-11 13:23:14.061 AT::remove    (0xeff49300)      0     no   3185      49 S  0x600 00000001 00000001  44100  3     0     0     0  00049D40  14848       0 f         0        0 EFB54000 00000000
+   12-11 13:23:14.077 removeTrack_l (0xeff49300)      0     no   3185      49 T  0x600 00000001 00000001  44100  3     0     0     0  00049D40  14848       0 f         0        0 EFB54000 00000000
+   12-11 13:24:12.903 AT::add       (0xeff49600)      0     no   3185      57 A  0x000 00000001 00000001  44100  3     0     0     0  00000000  14848   14848 f         0        0 EFB54000 00000000
+   12-11 13:24:13.830 AT::remove    (0xeff49600)      0     no   3185      57 S  0x600 00000001 00000001  44100  3     0     0     0  00009B40  14848       0 f         0        0 EFB54000 00000000
+   12-11 13:24:13.846 removeTrack_l (0xeff49600)      0     no   3185      57 T  0x600 00000001 00000001  44100  3     0     0     0  00009B40  14848       0 f         0        0 EFB54000 00000000
+
+Input thread 0xef403500, name AudioIn_1E, tid 3335, type 3 (RECORD):
+  I/O handle: 30
+  Standby: no
+  Sample rate: 48000 Hz
+  HAL frame count: 640
+  HAL format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  HAL buffer size: 5120 bytes
+  Channel count: 2
+  Channel mask: 0x0000000c (left, right)
+  Processing format: 0x3 (AUDIO_FORMAT_PCM_32_BIT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output device: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0x80000004 (AUDIO_DEVICE_IN_BUILTIN_MIC)
+  Audio source: 6 (voice recognition)
+  AudioStreamIn: 0xeff27ef0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+  Hal stream dump:
+  Fast capture thread: no
+  Fast track available: no
+  FastCapture not initialized
+  1 Tracks of which 1 are active
+    Active Client Session S  Flags   Format Chn mask  SRate   Server FrmCnt
+       yes   3185      25 A  0x100 00000001 00000010  16000 00F153FE    896
+  0 Effect Chains
+  Local log:
+   12-11 13:08:15.160 AT::add       (0xf0a3e840)     no   3185      25 r1 0x000 00000001 00000010  16000 00000000    896
+   12-11 13:08:15.161 CFG_EVENT_CREATE_AUDIO_PATCH: old device 0x80000004 (AUDIO_DEVICE_IN_BUILTIN_MIC) new device 0x80000004 (AUDIO_DEVICE_IN_BUILTIN_MIC)

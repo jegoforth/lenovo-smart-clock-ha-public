@@ -1,0 +1,69 @@
+Number of controls: 67
+ctl	type	num	name                                    	device	value
+0	ENUM	1	Audio_SideGen_Switch                    	0> AFE_SGEN_OFF, AFE_SGEN_I0I1, AFE_SGEN_I2, AFE_SGEN_I3I4, AFE_SGEN_I5I6, AFE_SGEN_I7I8, AFE_SGEN_I9, AFE_SGEN_I10I11, AFE_SGEN_I12I13, AFE_SGEN_I14, AFE_SGEN_I15I16, AFE_SGEN_I17I18, AFE_SGEN_I19I20, AFE_SGEN_I21I22, AFE_SGEN_O0O1, AFE_SGEN_O2, AFE_SGEN_O3, AFE_SGEN_O4, AFE_SGEN_O3O4, AFE_SGEN_O5O6, AFE_SGEN_O7O8, AFE_SGEN_O9O10, AFE_SGEN_O11, AFE_SGEN_O12, AFE_SGEN_O13O14, AFE_SGEN_O15O16, AFE_SGEN_O17O18, AFE_SGEN_O19O20, AFE_SGEN_O21O22, AFE_SGEN_O23O24, 
+1	ENUM	1	Audio_SideGen_SampleRate                	0> AFE_SGEN_8K, AFE_SGEN_11K, AFE_SGEN_12K, AFE_SGEN_16K, AFE_SGEN_22K, AFE_SGEN_24K, AFE_SGEN_32K, AFE_SGEN_44K, AFE_SGEN_48K, 
+2	ENUM	1	AP_Loopback_Select                      	0> AP_LOOPBACK_NONE, AP_LOOPBACK_AMIC_TO_SPK, AP_LOOPBACK_AMIC_TO_HP, AP_LOOPBACK_DMIC_TO_SPK, AP_LOOPBACK_DMIC_TO_HP, AP_LOOPBACK_HEADSET_MIC_TO_SPK, AP_LOOPBACK_HEADSET_MIC_TO_HP, AP_LOOPBACK_DUAL_AMIC_TO_SPK, AP_LOOPBACK_DUAL_AMIC_TO_HP, AP_LOOPBACK_DUAL_DMIC_TO_SPK, AP_LOOPBACK_DUAL_DMIC_TO_HP, 
+3	BOOL	1	HDMI_Force_Clk_Switch                   	0Off
+4	BOOL	1	TDM_Out_Sgen_Switch                     	0Off
+5	BOOL	1	TDM_In_Sgen_Switch                      	0Off
+6	INT	1	Audio Mrgrx Volume                      	065536 (range 0->524288)
+7	BOOL	1	Spdif_In_Detect_Switch                  	0Off
+8	BYTE	24	Spdif_In_Channel_Status_Data            	0ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff, ff
+9	INT	2	Audio Amp Playback Volume               	00, 0 (range 0->7)
+10	INT	1	Voice Amp Playback Volume               	011 (range 0->15)
+11	INT	2	PGA Capture Volume                      	01, 1 (range 0->5)
+12	ENUM	1	Headset_PGAL_GAIN                       	0> -2dB, +0dB, +2dB, +4dB, +6dB, +8dB, +10dB, +12dB, 
+13	ENUM	1	Headset_PGAR_GAIN                       	0> -2dB, +0dB, +2dB, +4dB, +6dB, +8dB, +10dB, +12dB, 
+14	ENUM	1	Lineout_PGA_GAIN                        	0-18dB, -16dB, -14dB, -12dB, -10dB, -8dB, -6dB, -4dB, -2dB, +0dB, +2dB, > +4dB, +6dB, +8dB, +10dB, +12dB, 
+15	ENUM	1	Audio_PGA1_Setting                      	0> -6dB, +0dB, +6dB, +12dB, +18dB, +24dB, 
+16	ENUM	1	Audio_PGA2_Setting                      	0> -6dB, +0dB, +6dB, +12dB, +18dB, +24dB, 
+17	ENUM	1	Codec_Loopback_Select                   	0> CODEC_LOOPBACK_NONE, CODEC_LOOPBACK_AMIC_TO_SPK, CODEC_LOOPBACK_AMIC_TO_HP, CODEC_LOOPBACK_DMIC_TO_SPK, CODEC_LOOPBACK_DMIC_TO_HP, CODEC_LOOPBACK_HEADSET_MIC_TO_SPK, CODEC_LOOPBACK_HEADSET_MIC_TO_HP, 
+18	INT	48	HP DC Offsets                           	055, 55, 55, 55, 55, 55, 55, 55, 10, 7, 10, 16, 21, 30, 39, 49, 65, 62, 66, 71, 77, 85, 94, 104, 48, 48, 48, 48, 48, 48, 48, 48, 35, 40, 44, 51, 52, 57, 64, 69, 83, 88, 93, 100, 101, 106, 112, 118 (range 0->0)
+19	BOOL	1	Uplink LR Swap Switch                   	0Off
+20	INT	2	Dmic Ch Phase                           	00, 0 (range 0->7)
+21	BOOL	1	Dmic Rate Mode                          	0Off
+22	BOOL	1	O00 I05 Switch                          	0Off
+23	BOOL	1	O00 I07 Switch                          	0Off
+24	BOOL	1	O01 I06 Switch                          	0Off
+25	BOOL	1	O01 I08 Switch                          	0Off
+26	BOOL	1	O02 I05 Switch                          	0Off
+27	BOOL	1	O02 I06 Switch                          	0Off
+28	BOOL	1	O02 I07 Switch                          	0Off
+29	BOOL	1	O02 I08 Switch                          	0Off
+30	BOOL	1	O03 I05 Switch                          	0Off
+31	BOOL	1	O03 I07 Switch                          	0Off
+32	BOOL	1	O03 I10 Switch                          	0Off
+33	BOOL	1	O04 I06 Switch                          	0Off
+34	BOOL	1	O04 I08 Switch                          	0Off
+35	BOOL	1	O04 I11 Switch                          	0Off
+36	BOOL	1	O05 I00 Switch                          	0Off
+37	BOOL	1	O05 I03 Switch                          	0Off
+38	BOOL	1	O05 I05 Switch                          	0Off
+39	BOOL	1	O05 I07 Switch                          	0Off
+40	BOOL	1	O05 I15 Switch                          	0Off
+41	BOOL	1	O06 I01 Switch                          	0Off
+42	BOOL	1	O06 I04 Switch                          	0Off
+43	BOOL	1	O06 I06 Switch                          	0Off
+44	BOOL	1	O06 I08 Switch                          	0Off
+45	BOOL	1	O06 I16 Switch                          	0Off
+46	BOOL	1	O09 I00 Switch                          	0Off
+47	BOOL	1	O09 I03 Switch                          	0On
+48	BOOL	1	O10 I01 Switch                          	0Off
+49	BOOL	1	O10 I04 Switch                          	0On
+50	BOOL	1	O11 I02 Switch                          	0Off
+51	BOOL	1	O13 I15 Switch                          	0Off
+52	BOOL	1	O14 I16 Switch                          	0Off
+53	ENUM	1	AIN Mux                                 	0INT ADC, > EXT ADC, 
+54	ENUM	1	DAIBT Mux                               	0PCM, > MRG, 
+55	BOOL	1	I2S O03_O04 Switch                      	0On
+56	BOOL	1	INT ADDA O03_O04 Switch                 	0Off
+57	BOOL	1	MRG BT O02 Switch                       	0On
+58	BOOL	1	PCM0 O02 Switch                         	0Off
+59	ENUM	1	Left PGA Mux                            	0CH0, CH1, > OPEN, 
+60	ENUM	1	Right PGA Mux                           	0CH0, CH1, > OPEN, 
+61	ENUM	1	AIF TX Mux                              	0Analog MIC, > Digital MIC, Aif Rx, 
+62	ENUM	1	HPOUT Mux                               	0> OPEN, AUDIO_AMP, 
+63	ENUM	1	LINEOUT Mux                             	0> OPEN, VOICE_AMP, 
+64	BOOL	1	DMIC Data Gen Switch                    	0Off
+65	BOOL	1	AMIC Data Gen Switch                    	0Off
+66	BOOL	1	SDM Tone Gen Switch                     	0Off

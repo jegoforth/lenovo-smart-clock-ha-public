@@ -1,0 +1,113 @@
+== /proc/asound/card0/pcm0p/sub0
+card: 0
+device: 0
+subdevice: 0
+stream: PLAYBACK
+id: I2S8CH Playback (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+closed
+closed
+== /proc/asound/card0/pcm1c/sub0
+card: 0
+device: 1
+subdevice: 0
+stream: CAPTURE
+id: TDM_Capture (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 0
+access: RW_INTERLEAVED
+format: S32_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 640
+buffer_size: 1280
+state: RUNNING
+owner_pid   : 3336
+trigger_time: 1051.710547061
+tstamp      : 2039.936613504
+delay       : 592
+avail       : 592
+avail_max   : 637
+-----
+hw_ptr      : 47434852
+appl_ptr    : 47434260
+== /proc/asound/card0/pcm2c/sub0
+card: 0
+device: 2
+subdevice: 0
+stream: CAPTURE
+id: MultiMedia1_Capture (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+closed
+closed
+== /proc/asound/card0/pcm3c/sub0
+card: 0
+device: 3
+subdevice: 0
+stream: CAPTURE
+id: DL1_AWB_Record (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+closed
+closed
+== /proc/asound/card0/pcm4p/sub0
+card: 0
+device: 4
+subdevice: 0
+stream: PLAYBACK
+id: MultiMedia1_PLayback (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+closed
+closed
+== /proc/asound/card0/pcm5c/sub0
+card: 0
+device: 5
+subdevice: 0
+stream: CAPTURE
+id: VOIP_Call_BT_Capture (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+closed
+closed
+== /proc/asound/card0/pcm6p/sub0
+card: 0
+device: 6
+subdevice: 0
+stream: PLAYBACK
+id: MultiMedia2_PLayback (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+closed
+closed

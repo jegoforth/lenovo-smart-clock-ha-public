@@ -1,0 +1,19 @@
+ 0 [mtsndcard      ]: mt-snd-card - mt-snd-card
+                      mt-snd-card
+00-00: I2S8CH Playback (*) :  : playback 1
+00-01: TDM_Capture (*) :  : capture 1
+00-02: MultiMedia1_Capture (*) :  : capture 1
+00-03: DL1_AWB_Record (*) :  : capture 1
+00-04: MultiMedia1_PLayback (*) :  : playback 1
+00-05: VOIP_Call_BT_Capture (*) :  : capture 1
+00-06: MultiMedia2_PLayback (*) :  : playback 1
+  1:        : sequencer
+  2: [ 0]   : control
+  3: [ 0- 0]: digital audio playback
+  4: [ 0- 1]: digital audio capture
+  5: [ 0- 2]: digital audio capture
+  6: [ 0- 3]: digital audio capture
+  7: [ 0- 4]: digital audio playback
+  8: [ 0- 5]: digital audio capture
+  9: [ 0- 6]: digital audio playback
+ 33:        : timer

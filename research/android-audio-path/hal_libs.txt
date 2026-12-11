@@ -1,0 +1,4 @@
+android.hardware.audio.effect@2.0-impl.so
+android.hardware.audio@2.0-impl.so
+audio.primary.default.so
+audio.primary.mt8167.so

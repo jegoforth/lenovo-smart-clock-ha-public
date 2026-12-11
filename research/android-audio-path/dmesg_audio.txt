@@ -1,0 +1,17 @@
+[ 1935.674713] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[491311429] TxDelay[192us]
+[ 1954.725020] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[510360069] TxDelay[224us]
+[ 1955.634742] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[511270190] TxDelay[192us]
+[ 1955.954095] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[511590045] TxDelay[192us]
+[ 1969.970731] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[525605840] TxDelay[192us]
+[ 1975.000711] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[530635721] TxDelay[192us]
+[ 1975.920538] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[531555511] TxDelay[224us]
+[ 1990.819683] (1)[216:logd.auditd]type=1400 audit(1796995434.268:877): avc: denied { open } for pid=4227 comm="old_tinymix" path="/dev/snd/controlC0" dev="tmpfs" ino=1527 scontext=u:r:shell:s0 tcontext=u:object_r:audio_device:s0 tclass=chr_file permissive=1
+[ 1990.819802] (1)[216:logd.auditd]type=1400 audit(1796995434.268:877): avc: denied { open } for pid=4227 comm="old_tinymix" path="/dev/snd/controlC0" dev="tmpfs" ino=1527 scontext=u:r:shell:s0 tcontext=u:object_r:audio_device:s0 tclass=chr_file permissive=1
+[ 1990.819821] (1)[216:logd.auditd]type=1400 audit(1796995434.268:878): avc: denied { ioctl } for pid=4227 comm="old_tinymix" path="/dev/snd/controlC0" dev="tmpfs" ino=1527 ioctlcmd=5501 scontext=u:r:shell:s0 tcontext=u:object_r:audio_device:s0 tclass=chr_file permissive=1
+[ 1994.975526] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[550611401] TxDelay[224us]
+[ 1996.195908] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[551830870] TxDelay[224us]
+[ 1998.250074] (0)[216:logd.auditd]type=1400 audit(1796995434.268:878): avc: denied { ioctl } for pid=4227 comm="old_tinymix" path="/dev/snd/controlC0" dev="tmpfs" ino=1527 ioctlcmd=5501 scontext=u:r:shell:s0 tcontext=u:object_r:audio_device:s0 tclass=chr_file permissive=1
+[ 2015.241262] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[570876378] TxDelay[448us]
+[ 2016.162981] (1)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[571798500] TxDelay[224us]
+[ 2035.520684] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[591154291] TxDelay[224us]
+[ 2036.439859] (0)[411:main_thread][wlan][411]nicTxProcessTxDoneEvent:(NIC INFO) ||AMPDU[0] PS[0] IBF[0] EBF[0] TxPwr[16.5dBm] TSF[592072717] TxDelay[224us]

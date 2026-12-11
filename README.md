@@ -80,15 +80,19 @@ fastboot reboot
 
 ### 7. Wi-Fi, adb key and the Cast app
 The unlock wipes `/data`, and the screen can't be set up normally, so first-time setup goes through the USB
-stick. Put a `clockcmd.sh` at the stick's root and plug the stick into the clock. The script runs once as
-root, and its output goes to `clockdiag/cmd_out.txt` on the stick. It needs to:
-- add your Wi-Fi network to `/data/misc/wifi/WifiConfigStore.xml` (owner `system:system`, mode `0600`),
-  then run `setprop ctl.restart zygote` ([docs/16](docs/16-verity-hashtree-v4-v8-network.md)),
-- add your PC's adb public key (`~/.android/adbkey.pub`) to `/data/misc/adb/adb_keys`,
-- run `pm disable com.google.android.apps.mediashell`, because Google's Cast app crash-loops on an unlocked
-  clock.
+stick. The image runs a `clockcmd.sh` from the stick's root once, as root, and saves its output to
+`clockdiag/cmd_out.txt` on the stick. Use [research/usb-stick/clockcmd-example.sh](research/usb-stick/clockcmd-example.sh):
+1. Copy it to a FAT32 stick as `clockcmd.sh`.
+2. Next to it, put `clockwifi.txt` (line 1: Wi-Fi name, line 2: password) and your PC's adb public key
+   as `adbkey.pub` (from `~/.android/adbkey.pub`).
+3. Plug the stick into the clock and wait a few minutes.
 
-Then `adb connect <clock-ip>:5555` from the PC.
+It disables Google's Cast app (it crash-loops on an unlocked clock), trusts your adb key, turns on adb over
+Wi-Fi, and adds your network to Android's saved networks. Then run `adb connect <clock-ip>:5555` from the PC.
+Take the stick out afterwards: it holds your Wi-Fi password.
+
+> On the tested clock these parts were done in separate runs, so the combined script hasn't been tested
+> as a single run yet. Check `cmd_out.txt` if the clock doesn't join your network.
 
 ### 8. Install TECHO5 Panel and add it to Home Assistant
 Download the latest APK from [techo5-panel releases](https://github.com/HuskerMinion/techo5-panel/releases),

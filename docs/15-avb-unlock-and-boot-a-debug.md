@@ -1,0 +1,61 @@
+# 15 — AVB unlock, slot A root attempt, and why boot_a-debug-v2 hangs
+
+**Date:** 2026-12-10 / 11. Steps 1–3 were done in an earlier session and are recorded here from the
+handoff; step 4 onward is offline analysis on the PC (no device writes).
+
+## What happened (from the handoff)
+1. `fastboot oem at-unlock-vboot` with the leaked Android Things "at-vboot" credential
+   (`<unlock tool from XDA thread>` + `<credentials from XDA thread>`) succeeded ~2026-12-10 late evening.
+   `getvar at-vboot-state` → `avb-locked: 0`. **Permanent.**
+2. Flashed `system_a-root-v1.bin` to slot A → hung on Google dots, no adb/Wi-Fi.
+3. Flashed `boot_a-debug-v2.bin` (cmdline fix + serial logging + permissive) → screen dark, no boot.
+   As of 2026-12-11 01:25 UTC the clock is dark and sitting in fastboot (Device Manager shows
+   "Android Bootloader Interface").
+
+## Re-verification of boot_a-debug-v2.bin (offline)
+| image | sha256 | kernel | ramdisk | cmdline |
+|---|---|---|---|---|
+| `boot_a.bin` (stock) | `d86df603…374d` | `6d2ad661…` 7,731,332 B | `2a2acdf7…` 5,089,620 B | `bootopt=64S3,32N2,64N2 buildvariant=user` |
+| `boot_a-root-v1.bin` | `c8f1f843…c024` | same | `42123f02…` 5,089,621 B | same as stock |
+| `boot_a-debug-v2.bin` | `93b189e6…2686` | same | same as root-v1 | see below |
+
+- Header v0, page 2048, addresses unchanged; SHA1 id field valid; kernel byte-identical to stock.
+- Images are trimmed to 12,826,624 B (end of payload); AVB footer dropped (fine, AVB is off).
+- v2 cmdline (202 B):
+  `… skip_initramfs rootwait ro init=/init root=PARTLABEL=system_a androidboot.slot_suffix=_a androidboot.selinux=permissive console=ttyMT0,921600n8 printk.devkmsg=on`
+
+### Bug found: `root=PARTLABEL=` is not supported by this kernel
+The kernel is **Linux 4.4.95+** (`android-build`, 2020-12-13). Its `name_to_dev_t()` only knows
+`/dev/…`, `major:minor`, and `PARTUUID=` — the string `PARTLABEL` does not appear anywhere in the
+decompressed kernel (`PARTUUID=`, `Waiting for root device %s...` and the `dm=` early-mapper do).
+`PARTLABEL=` support for `root=` only arrived in much newer kernels.
+
+With `rootwait`, an unparseable `root=` makes `prepare_namespace()` loop forever printing
+"Waiting for root device PARTLABEL=system_a...". That is a silent, dark-screen hang — exactly what
+was seen. (If LK appends its own `root=` *after* ours, the later one wins and this would be
+harmless; but without UART we can't see the final cmdline, so the bad value has to go either way.)
+
+## Fix built: boot_a-debug-v3.bin (not flashed)
+GPT (`gpt.bin` backup): `system_a` = **p17**, PARTUUID **`9f30c820-f5bc-4c3e-a61d-5adc483114a3`**
+(boot_a p15, vbmeta_a p19, vendor_a p21).
+
+- `root=PARTLABEL=system_a` → `root=PARTUUID=9f30c820-f5bc-4c3e-a61d-5adc483114a3` (229 B cmdline).
+- Only header bytes 0x98–0x124 differ from v2 (126 bytes, all inside the cmdline field). Kernel,
+  ramdisk, SHA1 id unchanged.
+- SHA256 `126c61008a5702d69038060ed6ee64d26f5966e12d82e1c0c0730053b7ff587d`, 12,826,624 B,
+  in `lenovo-smart-clock-backup\boot_a-debug-v3.bin`.
+
+### Proposed device write (needs Eric's OK)
+```
+fastboot flash boot_a boot_a-debug-v3.bin
+fastboot set_active a
+fastboot reboot
+```
+Undo: re-flash `boot_a.bin` (stock) the same way; recovery path via `set_active a` +
+`reboot-bootloader` unchanged.
+
+### What could still stop it (next stage after the root mount)
+- `fstab.mt8167` mounts `vendor`/`oem` with the `avb` flag. If LK no longer passes the
+  `androidboot.vbmeta.*` properties after the AVB unlock, fs_mgr may refuse to mount vendor and
+  init will stop there. That would show as dots, not a dark screen — progress, and the UART
+  console (adapter arrives Sat 2026-12-12) is the right tool to confirm it.

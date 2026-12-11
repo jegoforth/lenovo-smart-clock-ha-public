@@ -1,0 +1,230 @@
+Thu Dec 10 21:17:44 EST 2026
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (32768 KB)                        OKAY [  1.001s]
+Writing 'boot_a'                                   OKAY [  0.875s]
+Finished. Total time: 1.898s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'vbmeta_a' (64 KB)                         OKAY [  0.015s]
+Writing 'vbmeta_a'                                 OKAY [  0.010s]
+Finished. Total time: 0.049s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Invalid sparse file format at header magic
+Sending sparse 'system_a' 1/5 (98300 KB)           OKAY [  2.949s]
+Writing 'system_a'                                 OKAY [  2.772s]
+Sending sparse 'system_a' 2/5 (86980 KB)           OKAY [  2.631s]
+Writing 'system_a'                                 OKAY [  2.525s]
+Sending sparse 'system_a' 3/5 (94716 KB)           OKAY [  2.826s]
+Writing 'system_a'                                 OKAY [  5.106s]
+Sending sparse 'system_a' 4/5 (97364 KB)           OKAY [  2.917s]
+Writing 'system_a'                                 OKAY [  3.027s]
+Sending sparse 'system_a' 5/5 (69932 KB)           OKAY [  2.085s]
+Writing 'system_a'                                 OKAY [  1.908s]
+Finished. Total time: 29.398s
+Setting current slot to 'a'                        OKAY [  0.007s]
+Finished. Total time: 0.010s
+Rebooting into bootloader                          OKAY [  0.003s]
+Finished. Total time: 0.003s
+<serial>	 fastboot
+slot-retry-count:a: 7
+Finished. Total time: 0.003s
+slot-unbootable:a: no
+Finished. Total time: 0.003s
+Thu Dec 10 21:18:38 EST 2026
+Rebooting                                          OKAY [  0.002s]
+Finished. Total time: 0.002s
+t=10s fastboot=[] ping=0
+t=20s fastboot=[] ping=0
+t=30s fastboot=[] ping=0
+t=40s fastboot=[] ping=0
+t=50s fastboot=[] ping=0
+t=60s fastboot=[] ping=0
+t=70s fastboot=[] ping=0
+t=80s fastboot=[] ping=0
+t=90s fastboot=[] ping=0
+t=100s fastboot=[] ping=0
+t=110s fastboot=[] ping=0
+t=120s fastboot=[] ping=0
+t=130s fastboot=[] ping=0
+t=140s fastboot=[] ping=0
+t=150s fastboot=[] ping=0
+t=160s fastboot=[] ping=0
+t=170s fastboot=[] ping=0
+t=180s fastboot=[] ping=0
+21:22:21 fastboot=[] ping137=0 arp=[]
+21:22:36 fastboot=[] ping137=0 arp=[]
+21:22:52 fastboot=[] ping137=0 arp=[]
+21:23:07 fastboot=[] ping137=0 arp=[]
+21:23:23 fastboot=[] ping137=0 arp=[]
+21:23:38 fastboot=[] ping137=0 arp=[]
+21:23:54 fastboot=[] ping137=0 arp=[]
+21:24:09 fastboot=[] ping137=0 arp=[]
+21:24:25 fastboot=[] ping137=0 arp=[]
+21:24:40 fastboot=[] ping137=0 arp=[]
+21:24:56 fastboot=[] ping137=0 arp=[]
+21:25:11 fastboot=[] ping137=0 arp=[]
+21:25:27 fastboot=[] ping137=0 arp=[]
+21:25:42 fastboot=[] ping137=0 arp=[]
+21:25:58 fastboot=[] ping137=0 arp=[]
+21:26:13 fastboot=[] ping137=0 arp=[]
+21:26:29 fastboot=[] ping137=0 arp=[]
+21:26:44 fastboot=[] ping137=0 arp=[]
+21:27:00 fastboot=[] ping137=0 arp=[]
+21:27:15 fastboot=[] ping137=0 arp=[]
+Fri Dec 11 06:36:40 EST 2026
+Sending 'vbmeta_a' (64 KB)                         OKAY [  0.014s]
+Writing 'vbmeta_a'                                 OKAY [  0.014s]
+Finished. Total time: 0.057s
+Invalid sparse file format at header magic
+Sending sparse 'system_a' 1/5 (98300 KB)           OKAY [  2.952s]
+Writing 'system_a'                                 OKAY [  2.878s]
+Sending sparse 'system_a' 2/5 (86980 KB)           OKAY [  2.620s]
+Writing 'system_a'                                 OKAY [  2.484s]
+Sending sparse 'system_a' 3/5 (95036 KB)           OKAY [  2.845s]
+Writing 'system_a'                                 OKAY [  5.004s]
+Sending sparse 'system_a' 4/5 (97328 KB)           OKAY [  2.914s]
+Writing 'system_a'                                 OKAY [  2.949s]
+Sending sparse 'system_a' 5/5 (69932 KB)           OKAY [  2.106s]
+Writing 'system_a'                                 OKAY [  1.846s]
+Finished. Total time: 29.303s
+Setting current slot to 'a'                        OKAY [  0.007s]
+Finished. Total time: 0.010s
+Rebooting into bootloader                          OKAY [  0.003s]
+Finished. Total time: 0.003s
+slot-retry-count:a: 7
+Finished. Total time: 0.003s
+slot-unbootable:a: no
+Finished. Total time: 0.003s
+Fri Dec 11 06:37:30 EST 2026
+Rebooting                                          OKAY [  0.002s]
+Finished. Total time: 0.002s
+t=3s fastboot=[] open=[]
+t=16s fastboot=[] open=[]
+t=29s fastboot=[] open=[]
+t=42s fastboot=[] open=[]
+t=55s fastboot=[] open=[]
+t=68s fastboot=[] open=[]
+t=81s fastboot=[] open=[]
+t=94s fastboot=[] open=[]
+t=107s fastboot=[] open=[]
+t=120s fastboot=[] open=[]
+t=133s fastboot=[] open=[]
+t=146s fastboot=[] open=[]
+t=159s fastboot=[] open=[]
+t=172s fastboot=[] open=[]
+t=185s fastboot=[] open=[]
+t=198s fastboot=[] open=[]
+t=211s fastboot=[] open=[]
+t=224s fastboot=[] open=[]
+t=237s fastboot=[] open=[]
+t=250s fastboot=[] open=[]
+t=263s fastboot=[] open=[]
+t=276s fastboot=[] open=[]
+t=290s fastboot=[] open=[]
+t=303s fastboot=[] open=[]
+t=316s fastboot=[] open=[]
+t=329s fastboot=[] open=[]
+t=342s fastboot=[] open=[]
+t=355s fastboot=[] open=[]
+t=368s fastboot=[] open=[]
+t=381s fastboot=[] open=[]
+t=394s fastboot=[] open=[]
+t=407s fastboot=[] open=[]
+t=420s fastboot=[] open=[]
+t=433s fastboot=[] open=[]
+t=446s fastboot=[] open=[]
+t=459s fastboot=[] open=[]
+t=472s fastboot=[] open=[]
+Fri Dec 11 06:52:28 EST 2026
+Sending 'vbmeta_a' (64 KB)                         OKAY [  0.014s]
+Writing 'vbmeta_a'                                 OKAY [  0.059s]
+Finished. Total time: 0.101s
+Invalid sparse file format at header magic
+Sending sparse 'system_a' 1/5 (98300 KB)           OKAY [  2.973s]
+Writing 'system_a'                                 OKAY [  2.751s]
+Sending sparse 'system_a' 2/5 (86980 KB)           OKAY [  2.660s]
+Writing 'system_a'                                 OKAY [  2.530s]
+Sending sparse 'system_a' 3/5 (95036 KB)           OKAY [  2.860s]
+Writing 'system_a'                                 OKAY [  5.089s]
+Sending sparse 'system_a' 4/5 (97328 KB)           OKAY [  2.936s]
+Writing 'system_a'                                 OKAY [  3.017s]
+Sending sparse 'system_a' 5/5 (69932 KB)           OKAY [  2.096s]
+Writing 'system_a'                                 OKAY [  1.918s]
+Finished. Total time: 29.507s
+Setting current slot to 'a'                        OKAY [  0.007s]
+Finished. Total time: 0.010s
+Rebooting into bootloader                          OKAY [  0.003s]
+Finished. Total time: 0.003s
+slot-retry-count:a: 7
+Finished. Total time: 0.003s
+slot-unbootable:a: no
+Finished. Total time: 0.003s
+Rebooting                                          OKAY [  0.002s]
+Finished. Total time: 0.002s
+Fri Dec 11 06:53:13 EST 2026
+t=3s fastboot=[] open=[]
+t=16s fastboot=[] open=[]
+t=29s fastboot=[] open=[]
+t=42s fastboot=[] open=[]
+t=55s fastboot=[] open=[]
+t=68s fastboot=[] open=[]
+t=81s fastboot=[] open=[]
+t=94s fastboot=[] open=[]
+t=107s fastboot=[] open=[]
+t=120s fastboot=[] open=[]
+t=133s fastboot=[] open=[]
+t=146s fastboot=[] open=[]
+t=159s fastboot=[] open=[]
+t=172s fastboot=[] open=[]
+t=185s fastboot=[] open=[]
+t=198s fastboot=[] open=[]
+t=211s fastboot=[] open=[]
+t=224s fastboot=[] open=[]
+t=237s fastboot=[] open=[]
+t=250s fastboot=[] open=[]
+t=263s fastboot=[] open=[]
+t=277s fastboot=[] open=[]
+t=290s fastboot=[] open=[]
+t=303s fastboot=[] open=[]
+t=316s fastboot=[] open=[]
+t=329s fastboot=[] open=[]
+t=342s fastboot=[] open=[]
+t=355s fastboot=[] open=[]
+t=368s fastboot=[] open=[]
+t=381s fastboot=[] open=[]
+t=394s fastboot=[] open=[]
+t=407s fastboot=[] open=[]
+t=420s fastboot=[] open=[]
+t=433s fastboot=[] open=[]
+t=446s fastboot=[] open=[]
+t=459s fastboot=[] open=[]
+t=472s fastboot=[] open=[]
+Fri Dec 11 07:49:42 EST 2026
+Sending 'vbmeta_a' (64 KB)                         OKAY [  0.014s]
+Writing 'vbmeta_a'                                 OKAY [  0.014s]
+Finished. Total time: 0.051s
+Invalid sparse file format at header magic
+Sending sparse 'system_a' 1/5 (98300 KB)           OKAY [  3.128s]
+Writing 'system_a'                                 OKAY [  2.712s]
+Sending sparse 'system_a' 2/5 (86980 KB)           OKAY [  2.778s]
+Writing 'system_a'                                 OKAY [  2.448s]
+Sending sparse 'system_a' 3/5 (95036 KB)           OKAY [  3.000s]
+Writing 'system_a'                                 OKAY [  5.013s]
+Sending sparse 'system_a' 4/5 (97328 KB)           OKAY [  3.084s]
+Writing 'system_a'                                 OKAY [  2.954s]
+Sending sparse 'system_a' 5/5 (69932 KB)           OKAY [  2.207s]
+Writing 'system_a'                                 OKAY [  1.843s]
+Finished. Total time: 29.855s
+Setting current slot to 'a'                        OKAY [  0.007s]
+Finished. Total time: 0.010s
+Rebooting into bootloader                          OKAY [  0.002s]
+Finished. Total time: 0.003s
+slot-retry-count:a: 7
+Finished. Total time: 0.003s
+slot-unbootable:a: no
+Finished. Total time: 0.003s
+Rebooting                                          OKAY [  0.002s]
+Finished. Total time: 0.002s
+Fri Dec 11 07:50:27 EST 2026

@@ -1,0 +1,14 @@
+boot Fri Jan  1 00:05:57 GMT 2010 enforce=Enforcing
+Fri Jan  1 00:08:59 GMT 2010 manual wifi: ssid= psk_len=0
+no SSID found in /data/misc/wifi/WifiConfigStore.xml
+total 40
+drwxrwx---  5 wifi   wifi   4096 2010-01-01 00:06 .
+drwxrwx--t 40 system misc   4096 2010-01-01 00:13 ..
+-rw-------  1 system system  236 2010-01-01 00:06 WifiConfigStore.xml
+-rw-rw----  1 wifi   wifi     21 2010-01-01 00:14 entropy.bin
+drwxrwx---  2 wifi   wifi   4096 2010-01-01 00:13 hostapd
+-rw-rw----  1 wifi   wifi    305 2010-01-01 00:14 p2p_supplicant.conf
+drwxrwx---  2 wifi   wifi   4096 2010-01-01 00:06 sockets
+-rw-------  1 system system   46 2010-01-01 00:14 softap.conf
+drwxrwx---  2 wifi   wifi   4096 2010-01-01 00:13 wpa_supplicant
+-rw-rw----  1 wifi   wifi    305 2010-01-01 00:14 wpa_supplicant.conf

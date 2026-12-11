@@ -1,0 +1,1000 @@
+[  657.072562] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  657.072573] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  657.072583] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  657.072594] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  657.072604] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  657.072615] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  657.072625] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  657.072636] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  657.072646] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  657.072657] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  657.072667] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  657.072678] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  657.072688] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  657.072705] (3)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  657.072718] (3)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =21
+[  657.072729] (3)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[21] to CMD Q
+[  657.072742] (3)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  657.072751] (3)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  657.072762] (3)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  657.072881] (3)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  657.073015] (3)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  657.073034] (3)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  657.078307] (1)[19477:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  657.078955] (1)[19477:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 4ms
+[  657.079013] (2)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  657.079231] (2)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  657.079281] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =22
+[  657.079293] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[22] to CMD Q
+[  657.079309] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =23
+[  657.079318] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[23] to CMD Q
+[  657.079333] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =24
+[  657.079342] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[24] to CMD Q
+[  657.080706] (2)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  657.102301] -(1)[715:hci_thread]alarmtimer_enqueue: 7 callbacks suppressed
+[  657.102335] -(1)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  657.103199] -(2)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  657.105452] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  657.105547] -(1)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  657.113238] (2)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007718, input size:8
+[  657.116515] (1)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  657.116561] (1)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:866, outputsize:0, ret:-38
+[  657.129464] -(3)[19392:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  657.143734] -(2)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  657.145100] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  657.146814] (2)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[186] LEN[16]
+[  657.146864] (2)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[187] LEN[16]
+[  657.147782] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[21] SET[1] LEN[332]
+[  657.148681] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[22] SET[1] LEN[600]
+[  657.148769] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[23] SET[1] LEN[1320]
+[  657.148827] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[24] SET[1] LEN[560]
+[  657.149402] (1)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  657.158786] (1)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[188] LEN[16]
+[  657.158920] (2)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  657.761188] (3)[19478:app_process32]Dump cpuinfo
+[  658.140467] (3)[19478:main]Dump cpuinfo
+[  659.324938] (0)[18889:kworker/0:1]usb_state<DISCONNECTED>
+[  659.865133] (0)[1:init]init: Untracked pid 19490 exited with status 0
+[  659.920384] (1)[262:kworker/u8:5]binder: undelivered transaction 684647, process died.
+[  659.920412] (1)[262:kworker/u8:5]binder: undelivered transaction 684648, process died.
+[  659.920472] (1)[262:kworker/u8:5]binder: undelivered transaction 684646, process died.
+[  660.070129] (1)[19491:apps.mediashell]Dump cpuinfo
+[  660.175474] (0)[19491:apps.mediashell]Dump cpuinfo
+[  660.215615] (1)[19491:apps.mediashell]Dump cpuinfo
+[  660.215829] (1)[19491:apps.mediashell]Dump cpuinfo
+[  660.230208] (1)[19511:Chrome_IOThread]Dump cpuinfo
+[  660.317005] (1)[119:hang_detect][Hang_Detect] hang_detect thread counts down 2147483647:2147483647, status 0.
+[  660.322717] (1)[19541:Chrome_ProcessL]Dump cpuinfo
+[  660.322873] (1)[19541:Chrome_ProcessL]Dump cpuinfo
+[  660.470035] (0)[19563:ChildProcessMai]Dump cpuinfo
+[  660.572367] (0)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: convert to 32bit userspace compat
+[  660.572400] (0)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: flags 0x0
+[  660.572447] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) request->alpha2=\xc0\xff\xff\xff\x84\xa8\xb0\x08\x80\xff\xff\xff\x80pn\x14\xc0\xff\xff\xff\x9d\x0d, initiator=2, intersect=128
+[  660.572460] (0)[408:main_thread][wlan][408]regd_state_machine:(RLM INFO) regd_state_machine: SET_BY_DRIVER
+[  660.572470] (0)[408:main_thread][wlan][408]rlmDomainStateTransition:(RLM INFO) rlmDomainStateTransition():  trasntion to state = 4 (old = 4)
+[  660.572482] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) Set by user to NEW country code
+[  660.572491] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) g_mtk_regd_control.alpha2 = 0x5355
+[  660.572501] (0)[408:main_thread][wlan][408]mtk_apply_custom_regulatory:(RLM INFO) mtk_apply_custom_regulatory()
+[  660.572527] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][0]: ch1 (freq = 2412) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572538] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][1]: ch2 (freq = 2417) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572549] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][2]: ch3 (freq = 2422) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572560] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][3]: ch4 (freq = 2427) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572571] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][4]: ch5 (freq = 2432) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572582] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][5]: ch6 (freq = 2437) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572593] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][6]: ch7 (freq = 2442) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572604] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][7]: ch8 (freq = 2447) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572615] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][8]: ch9 (freq = 2452) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572625] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][9]: ch10 (freq = 2457) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572636] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][10]: ch11 (freq = 2462) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  660.572646] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][11]: ch12 (freq = 2467) flags=0x981 [ DISABLED ]
+[  660.572657] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][12]: ch13 (freq = 2472) flags=0x181 [ DISABLED ]
+[  660.572667] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][13]: ch14 (freq = 2484) flags=0x1b1 [ DISABLED ]
+[  660.572677] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][0]: ch36 (freq = 5180) flgs=0x0 [ DISABLED ]
+[  660.572688] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][1]: ch40 (freq = 5200) flgs=0x0 [ DISABLED ]
+[  660.572697] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][2]: ch44 (freq = 5220) flgs=0x0 [ DISABLED ]
+[  660.572707] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][3]: ch48 (freq = 5240) flgs=0x0 [ DISABLED ]
+[  660.572718] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][4]: ch52 (freq = 5260) flgs=0x8 [ RADAR ]
+[  660.572729] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][5]: ch56 (freq = 5280) flgs=0x8 [ RADAR ]
+[  660.572739] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][6]: ch60 (freq = 5300) flgs=0x8 [ RADAR ]
+[  660.572749] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][7]: ch64 (freq = 5320) flgs=0x8 [ RADAR ]
+[  660.572760] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][8]: ch100 (freq = 5500) flgs=0x8 [ RADAR ]
+[  660.572770] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][9]: ch104 (freq = 5520) flgs=0x8 [ RADAR ]
+[  660.572781] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][10]: ch108 (freq = 5540) flgs=0x8 [ RADAR ]
+[  660.572791] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][11]: ch112 (freq = 5560) flgs=0x8 [ RADAR ]
+[  660.572802] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  660.572813] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  660.572823] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  660.572834] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  660.572844] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  660.572854] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  660.572865] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  660.572876] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  660.572887] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  660.572897] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  660.572948] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  660.572965] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  660.572976] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  660.572992] (0)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  660.573005] (0)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =25
+[  660.573015] (0)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[25] to CMD Q
+[  660.573028] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  660.573037] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  660.573048] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  660.573063] (3)[19563:ChildProcessMai]Dump cpuinfo
+[  660.573152] (0)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  660.573210] (0)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  660.573223] (0)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  660.574750] (3)[19570:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  660.575208] (3)[19570:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 0ms
+[  660.575343] (1)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  660.575564] (1)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  660.575630] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =26
+[  660.575642] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[26] to CMD Q
+[  660.575659] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =27
+[  660.575668] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[27] to CMD Q
+[  660.575682] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =28
+[  660.575690] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[28] to CMD Q
+[  660.575936] (1)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  660.598679] -(3)[715:hci_thread]alarmtimer_enqueue: 7 callbacks suppressed
+[  660.598713] -(3)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  660.600474] -(2)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  660.603012] -(1)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  660.603126] -(2)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  660.611672] (2)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007720, input size:8
+[  660.616011] (0)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  660.616057] (0)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:870, outputsize:0, ret:-38
+[  660.628346] -(2)[19491:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  660.637125] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  660.637304] (0)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[189] LEN[16]
+[  660.637477] (3)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[25] SET[1] LEN[332]
+[  660.637583] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[26] SET[1] LEN[600]
+[  660.637657] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[27] SET[1] LEN[1320]
+[  660.637714] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[28] SET[1] LEN[560]
+[  660.637842] (0)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  660.639525] (0)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[190] LEN[16]
+[  660.639702] (0)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  660.647681] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  661.259801] (2)[19576:app_process32]Dump cpuinfo
+[  661.640479] (3)[19576:main]Dump cpuinfo
+[  663.369636] (1)[1:init]init: Untracked pid 19589 exited with status 0
+[  663.437961] (0)[6:kworker/u8:0]binder: undelivered transaction 688350, process died.
+[  663.437995] (0)[6:kworker/u8:0]binder: undelivered transaction 688351, process died.
+[  663.438045] (0)[6:kworker/u8:0]binder: undelivered transaction 688349, process died.
+[  663.595058] (1)[19591:apps.mediashell]Dump cpuinfo
+[  663.698774] (1)[19591:apps.mediashell]Dump cpuinfo
+[  663.740163] (2)[19591:apps.mediashell]Dump cpuinfo
+[  663.740379] (2)[19591:apps.mediashell]Dump cpuinfo
+[  663.754400] (1)[19613:Chrome_IOThread]Dump cpuinfo
+[  663.791222] -(0)[250:healthd]alarmtimer_enqueue: 7 callbacks suppressed
+[  663.791253] -(0)[250:healthd]alarmtimer_enqueue, 723790259076
+[  663.792185] (0)[250:healthd]healthd: battery none chg=a
+[  663.861102] (0)[19648:Chrome_ProcessL]Dump cpuinfo
+[  663.861269] (0)[19648:Chrome_ProcessL]Dump cpuinfo
+[  664.008101] (1)[19666:ChildProcessMai]Dump cpuinfo
+[  664.110732] (2)[19666:ChildProcessMai]Dump cpuinfo
+[  664.110734] (3)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: convert to 32bit userspace compat
+[  664.110755] (3)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: flags 0x0
+[  664.110823] (3)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) request->alpha2=\xc0\xff\xff\xff\x84\xa8\xb0\x08\x80\xff\xff\xff\x80pn\x14\xc0\xff\xff\xff\x9d\x0d, initiator=2, intersect=128
+[  664.110836] (3)[408:main_thread][wlan][408]regd_state_machine:(RLM INFO) regd_state_machine: SET_BY_DRIVER
+[  664.110846] (3)[408:main_thread][wlan][408]rlmDomainStateTransition:(RLM INFO) rlmDomainStateTransition():  trasntion to state = 4 (old = 4)
+[  664.110857] (3)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) Set by user to NEW country code
+[  664.110868] (3)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) g_mtk_regd_control.alpha2 = 0x5355
+[  664.110878] (3)[408:main_thread][wlan][408]mtk_apply_custom_regulatory:(RLM INFO) mtk_apply_custom_regulatory()
+[  664.110903] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][0]: ch1 (freq = 2412) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.110914] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][1]: ch2 (freq = 2417) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.110925] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][2]: ch3 (freq = 2422) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.110936] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][3]: ch4 (freq = 2427) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.110947] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][4]: ch5 (freq = 2432) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.110958] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][5]: ch6 (freq = 2437) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.110969] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][6]: ch7 (freq = 2442) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.110979] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][7]: ch8 (freq = 2447) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.110991] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][8]: ch9 (freq = 2452) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.111002] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][9]: ch10 (freq = 2457) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.111013] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][10]: ch11 (freq = 2462) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  664.111023] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][11]: ch12 (freq = 2467) flags=0x981 [ DISABLED ]
+[  664.111034] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][12]: ch13 (freq = 2472) flags=0x181 [ DISABLED ]
+[  664.111045] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][13]: ch14 (freq = 2484) flags=0x1b1 [ DISABLED ]
+[  664.111055] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][0]: ch36 (freq = 5180) flgs=0x0 [ DISABLED ]
+[  664.111065] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][1]: ch40 (freq = 5200) flgs=0x0 [ DISABLED ]
+[  664.111075] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][2]: ch44 (freq = 5220) flgs=0x0 [ DISABLED ]
+[  664.111085] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][3]: ch48 (freq = 5240) flgs=0x0 [ DISABLED ]
+[  664.111096] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][4]: ch52 (freq = 5260) flgs=0x8 [ RADAR ]
+[  664.111106] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][5]: ch56 (freq = 5280) flgs=0x8 [ RADAR ]
+[  664.111117] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][6]: ch60 (freq = 5300) flgs=0x8 [ RADAR ]
+[  664.111127] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][7]: ch64 (freq = 5320) flgs=0x8 [ RADAR ]
+[  664.111137] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][8]: ch100 (freq = 5500) flgs=0x8 [ RADAR ]
+[  664.111148] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][9]: ch104 (freq = 5520) flgs=0x8 [ RADAR ]
+[  664.111158] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][10]: ch108 (freq = 5540) flgs=0x8 [ RADAR ]
+[  664.111169] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][11]: ch112 (freq = 5560) flgs=0x8 [ RADAR ]
+[  664.111179] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  664.111190] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  664.111200] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  664.111211] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  664.111221] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  664.111232] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  664.111242] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  664.111253] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  664.111263] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  664.111274] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  664.111285] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  664.111296] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  664.111306] (3)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  664.111322] (3)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  664.111334] (3)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =29
+[  664.111345] (3)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[29] to CMD Q
+[  664.111358] (3)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  664.111368] (3)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  664.111378] (3)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  664.111501] (3)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  664.111570] (3)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  664.111586] (3)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  664.113240] (1)[19673:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  664.114295] (1)[19673:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 1ms
+[  664.114417] (2)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  664.114637] (2)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  664.114691] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =30
+[  664.114703] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[30] to CMD Q
+[  664.114721] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =31
+[  664.114730] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[31] to CMD Q
+[  664.114743] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =32
+[  664.114751] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[32] to CMD Q
+[  664.114835] (0)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  664.143015] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  664.143905] -(1)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  664.146541] -(2)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  664.146644] -(0)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  664.149725] (3)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007728, input size:8
+[  664.153333] (2)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  664.153373] (2)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:880, outputsize:0, ret:-38
+[  664.165844] -(2)[19591:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  664.177147] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  664.177320] (0)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[191] LEN[16]
+[  664.177367] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[29] SET[1] LEN[332]
+[  664.177425] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[30] SET[1] LEN[600]
+[  664.177524] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[31] SET[1] LEN[1320]
+[  664.177578] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[32] SET[1] LEN[560]
+[  664.177665] (1)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  664.178763] (0)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[192] LEN[16]
+[  664.178902] (1)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  664.332976] (0)[18889:kworker/0:1]usb_state<DISCONNECTED>
+[  664.801966] (1)[19679:app_process32]Dump cpuinfo
+[  665.180810] (3)[19679:main]Dump cpuinfo
+[  665.475353] (2)[220:logd.auditd]type=1400 audit(1262305008.064:2339): avc: denied { open } for pid=19362 comm="getprop" path="/dev/__properties__/u:object_r:net_dns_prop:s0" dev="tmpfs" ino=1617 scontext=u:r:shell:s0 tcontext=u:object_r:net_dns_prop:s0 tclass=file permissive=1
+[  665.475421] (2)[220:logd.auditd]type=1400 audit(1262305019.600:2369): avc: denied { read } for pid=19691 comm="crash_dump32" name="app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  665.476093] (3)[220:logd.auditd]type=1400 audit(1262305019.600:2369): avc: denied { read } for pid=19691 comm="crash_dump32" name="app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  665.476125] (3)[220:logd.auditd]type=1400 audit(1262305019.600:2370): avc: denied { open } for pid=19691 comm="crash_dump32" path="/oem/app/com.google.android.apps.mediashell/app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  665.476589] (3)[220:logd.auditd]type=1400 audit(1262305019.600:2370): avc: denied { open } for pid=19691 comm="crash_dump32" path="/oem/app/com.google.android.apps.mediashell/app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  665.476631] (3)[220:logd.auditd]type=1400 audit(1262305019.600:2371): avc: denied { getattr } for pid=19691 comm="crash_dump32" path="/oem/app/com.google.android.apps.mediashell/app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  666.914634] (2)[1:init]init: Untracked pid 19691 exited with status 0
+[  666.974700] (0)[131:kworker/u8:2]binder: undelivered transaction 692075, process died.
+[  666.974733] (0)[131:kworker/u8:2]binder: undelivered transaction 692076, process died.
+[  666.974744] (0)[131:kworker/u8:2]binder: undelivered transaction 692077, process died.
+[  667.118559] (0)[19693:apps.mediashell]Dump cpuinfo
+[  667.222712] (2)[19693:apps.mediashell]Dump cpuinfo
+[  667.262494] (1)[19693:apps.mediashell]Dump cpuinfo
+[  667.262699] (1)[19693:apps.mediashell]Dump cpuinfo
+[  667.277980] (2)[19714:Chrome_IOThread]Dump cpuinfo
+[  667.381541] (2)[19748:Chrome_ProcessL]Dump cpuinfo
+[  667.381687] (2)[19748:Chrome_ProcessL]Dump cpuinfo
+[  667.529806] (1)[19766:ChildProcessMai]Dump cpuinfo
+[  667.623323] (3)[220:logd.auditd]type=1400 audit(1262305019.600:2371): avc: denied { getattr } for pid=19691 comm="crash_dump32" path="/oem/app/com.google.android.apps.mediashell/app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  667.623362] (3)[220:logd.auditd]type=1400 audit(1262305021.744:2372): avc: denied { getattr } for pid=19693 comm="apps.mediashell" path="/mnt/product/factory/data/locale_list.txt" dev="mmcblk0p25" ino=13 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:factoryfs:s0 tclass=file permissive=1
+[  667.632397] (0)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: convert to 32bit userspace compat
+[  667.632430] (0)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: flags 0x0
+[  667.632471] (1)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) request->alpha2=\xc0\xff\xff\xff\x84\xa8\xb0\x08\x80\xff\xff\xff\x80pn\x14\xc0\xff\xff\xff\x9d\x0d, initiator=2, intersect=128
+[  667.632486] (1)[408:main_thread][wlan][408]regd_state_machine:(RLM INFO) regd_state_machine: SET_BY_DRIVER
+[  667.632497] (1)[408:main_thread][wlan][408]rlmDomainStateTransition:(RLM INFO) rlmDomainStateTransition():  trasntion to state = 4 (old = 4)
+[  667.632508] (1)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) Set by user to NEW country code
+[  667.632518] (1)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) g_mtk_regd_control.alpha2 = 0x5355
+[  667.632528] (1)[408:main_thread][wlan][408]mtk_apply_custom_regulatory:(RLM INFO) mtk_apply_custom_regulatory()
+[  667.632554] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][0]: ch1 (freq = 2412) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632566] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][1]: ch2 (freq = 2417) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632577] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][2]: ch3 (freq = 2422) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632587] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][3]: ch4 (freq = 2427) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632598] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][4]: ch5 (freq = 2432) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632609] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][5]: ch6 (freq = 2437) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632620] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][6]: ch7 (freq = 2442) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632630] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][7]: ch8 (freq = 2447) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632641] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][8]: ch9 (freq = 2452) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632651] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][9]: ch10 (freq = 2457) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632663] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][10]: ch11 (freq = 2462) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  667.632674] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][11]: ch12 (freq = 2467) flags=0x981 [ DISABLED ]
+[  667.632685] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][12]: ch13 (freq = 2472) flags=0x181 [ DISABLED ]
+[  667.632695] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][13]: ch14 (freq = 2484) flags=0x1b1 [ DISABLED ]
+[  667.632706] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][0]: ch36 (freq = 5180) flgs=0x0 [ DISABLED ]
+[  667.632716] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][1]: ch40 (freq = 5200) flgs=0x0 [ DISABLED ]
+[  667.632726] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][2]: ch44 (freq = 5220) flgs=0x0 [ DISABLED ]
+[  667.632737] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][3]: ch48 (freq = 5240) flgs=0x0 [ DISABLED ]
+[  667.632748] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][4]: ch52 (freq = 5260) flgs=0x8 [ RADAR ]
+[  667.632758] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][5]: ch56 (freq = 5280) flgs=0x8 [ RADAR ]
+[  667.632768] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][6]: ch60 (freq = 5300) flgs=0x8 [ RADAR ]
+[  667.632779] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][7]: ch64 (freq = 5320) flgs=0x8 [ RADAR ]
+[  667.632790] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][8]: ch100 (freq = 5500) flgs=0x8 [ RADAR ]
+[  667.632800] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][9]: ch104 (freq = 5520) flgs=0x8 [ RADAR ]
+[  667.632811] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][10]: ch108 (freq = 5540) flgs=0x8 [ RADAR ]
+[  667.632822] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][11]: ch112 (freq = 5560) flgs=0x8 [ RADAR ]
+[  667.632832] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  667.632842] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  667.632852] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  667.632863] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  667.632874] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  667.632883] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  667.632894] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  667.632904] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  667.632965] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  667.632977] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  667.632987] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  667.632997] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  667.633007] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  667.633022] (1)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  667.633035] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =33
+[  667.633045] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[33] to CMD Q
+[  667.633057] (1)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  667.633066] (1)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  667.633077] (1)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  667.633198] (1)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  667.633267] (1)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  667.633283] (1)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  667.634515] (1)[19773:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  667.634893] (1)[19773:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 0ms
+[  667.634954] (2)[19766:ChildProcessMai]Dump cpuinfo
+[  667.635040] (3)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  667.635256] (3)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  667.635305] (3)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =34
+[  667.635317] (3)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[34] to CMD Q
+[  667.635335] (3)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =35
+[  667.635344] (3)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[35] to CMD Q
+[  667.635356] (3)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =36
+[  667.635364] (3)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[36] to CMD Q
+[  667.635439] (0)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  667.662478] -(0)[715:hci_thread]alarmtimer_enqueue: 8 callbacks suppressed
+[  667.662514] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  667.663174] -(1)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  667.665601] -(2)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  667.665701] -(3)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  667.673065] (1)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007730, input size:8
+[  667.678260] (2)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  667.678304] (2)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:885, outputsize:0, ret:-38
+[  667.689849] -(2)[19693:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  667.697099] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  667.697219] (1)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[193] LEN[16]
+[  667.697297] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[33] SET[1] LEN[332]
+[  667.697356] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[34] SET[1] LEN[600]
+[  667.697442] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[35] SET[1] LEN[1320]
+[  667.697491] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[36] SET[1] LEN[560]
+[  667.697579] (2)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  667.699250] (0)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[194] LEN[16]
+[  667.699401] (3)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  667.704193] -(2)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  668.326786] (3)[19779:app_process32]Dump cpuinfo
+[  668.713596] (0)[19779:main]Dump cpuinfo
+[  669.340943] (0)[18889:kworker/0:1]usb_state<DISCONNECTED>
+[  669.848996] (0)[220:logd.auditd]type=1400 audit(1262305021.744:2372): avc: denied { getattr } for pid=19693 comm="apps.mediashell" path="/mnt/product/factory/data/locale_list.txt" dev="mmcblk0p25" ino=13 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:factoryfs:s0 tclass=file permissive=1
+[  669.849036] (0)[220:logd.auditd]type=1400 audit(1262305023.972:2373): avc: denied { write } for pid=226 comm="sh" name="dmesg.txt" dev="mmcblk0p29" ino=131386 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  669.849179] (0)[220:logd.auditd]type=1400 audit(1262305023.972:2373): avc: denied { write } for pid=226 comm="sh" name="dmesg.txt" dev="mmcblk0p29" ino=131386 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  669.849198] (0)[220:logd.auditd]type=1400 audit(1262305023.972:2374): avc: denied { open } for pid=226 comm="sh" path="/data/clockdiag/dmesg.txt" dev="mmcblk0p29" ino=131386 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  669.869332] (2)[19792:dmesg]Dump cpuinfo
+[  669.870083] (0)[220:logd.auditd]type=1400 audit(1262305023.972:2374): avc: denied { open } for pid=226 comm="sh" path="/data/clockdiag/dmesg.txt" dev="mmcblk0p29" ino=131386 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  669.870110] (0)[220:logd.auditd]type=1400 audit(1262305023.996:2375): avc: denied { ioctl } for pid=19792 comm="dmesg" path="/data/clockdiag/dmesg.txt" dev="mmcblk0p29" ino=131386 ioctlcmd=5401 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  669.870571] (0)[220:logd.auditd]type=1400 audit(1262305023.996:2375): avc: denied { ioctl } for pid=19792 comm="dmesg" path="/data/clockdiag/dmesg.txt" dev="mmcblk0p29" ino=131386 ioctlcmd=5401 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  669.870597] (0)[220:logd.auditd]type=1400 audit(1262305023.996:2376): avc: denied { read } for pid=19792 comm="dmesg" name="kmsg" dev="tmpfs" ino=1580 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[  669.870713] (0)[220:logd.auditd]type=1400 audit(1262305023.996:2376): avc: denied { read } for pid=19792 comm="dmesg" name="kmsg" dev="tmpfs" ino=1580 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[  669.870731] (0)[220:logd.auditd]type=1400 audit(1262305023.996:2377): avc: denied { open } for pid=19792 comm="dmesg" path="/dev/kmsg" dev="tmpfs" ino=1580 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[  669.870827] (0)[220:logd.auditd]type=1400 audit(1262305023.996:2377): avc: denied { open } for pid=19792 comm="dmesg" path="/dev/kmsg" dev="tmpfs" ino=1580 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[  669.870844] (0)[220:logd.auditd]type=1400 audit(1262305023.996:2378): avc: denied { syslog_read } for pid=19792 comm="dmesg" scontext=u:r:shell:s0 tcontext=u:r:kernel:s0 tclass=system permissive=1
+[  669.925496] (1)[215:logd.reader]logd: logdr: UID=0 GID=0 PID=19793 n tail=0 logMask=7f pid=0 start=0ns timeout=0ns
+[  670.424022] (2)[1:init]init: Untracked pid 19791 exited with status 0
+[  670.485255] (0)[6:kworker/u8:0]binder: undelivered transaction 695735, process died.
+[  670.485306] (0)[6:kworker/u8:0]binder: undelivered transaction 695736, process died.
+[  670.485412] (0)[6:kworker/u8:0]binder: undelivered transaction 695734, process died.
+[  670.643846] (3)[19795:apps.mediashell]Dump cpuinfo
+[  670.745391] (3)[19795:apps.mediashell]Dump cpuinfo
+[  670.794449] (0)[19795:apps.mediashell]Dump cpuinfo
+[  670.794700] (0)[19795:apps.mediashell]Dump cpuinfo
+[  670.814686] (2)[19816:Chrome_IOThread]Dump cpuinfo
+[  670.951834] (2)[19850:Chrome_ProcessL]Dump cpuinfo
+[  670.952041] (2)[19850:Chrome_ProcessL]Dump cpuinfo
+[  671.103138] (2)[19868:ChildProcessMai]Dump cpuinfo
+[  671.208000] (2)[19868:ChildProcessMai]Dump cpuinfo
+[  671.272069] (2)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: convert to 32bit userspace compat
+[  671.272100] (2)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: flags 0x0
+[  671.272136] (2)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) request->alpha2=\xc0\xff\xff\xff\x84\xa8\xb0\x08\x80\xff\xff\xff\x80pn\x14\xc0\xff\xff\xff\x9d\x0d, initiator=2, intersect=128
+[  671.272150] (2)[408:main_thread][wlan][408]regd_state_machine:(RLM INFO) regd_state_machine: SET_BY_DRIVER
+[  671.272159] (2)[408:main_thread][wlan][408]rlmDomainStateTransition:(RLM INFO) rlmDomainStateTransition():  trasntion to state = 4 (old = 4)
+[  671.272170] (2)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) Set by user to NEW country code
+[  671.272180] (2)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) g_mtk_regd_control.alpha2 = 0x5355
+[  671.272190] (2)[408:main_thread][wlan][408]mtk_apply_custom_regulatory:(RLM INFO) mtk_apply_custom_regulatory()
+[  671.272216] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][0]: ch1 (freq = 2412) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272227] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][1]: ch2 (freq = 2417) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272238] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][2]: ch3 (freq = 2422) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272249] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][3]: ch4 (freq = 2427) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272260] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][4]: ch5 (freq = 2432) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272270] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][5]: ch6 (freq = 2437) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272281] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][6]: ch7 (freq = 2442) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272292] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][7]: ch8 (freq = 2447) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272303] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][8]: ch9 (freq = 2452) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272314] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][9]: ch10 (freq = 2457) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272325] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][10]: ch11 (freq = 2462) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  671.272335] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][11]: ch12 (freq = 2467) flags=0x981 [ DISABLED ]
+[  671.272346] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][12]: ch13 (freq = 2472) flags=0x181 [ DISABLED ]
+[  671.272356] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][13]: ch14 (freq = 2484) flags=0x1b1 [ DISABLED ]
+[  671.272367] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][0]: ch36 (freq = 5180) flgs=0x0 [ DISABLED ]
+[  671.272377] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][1]: ch40 (freq = 5200) flgs=0x0 [ DISABLED ]
+[  671.272388] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][2]: ch44 (freq = 5220) flgs=0x0 [ DISABLED ]
+[  671.272398] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][3]: ch48 (freq = 5240) flgs=0x0 [ DISABLED ]
+[  671.272408] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][4]: ch52 (freq = 5260) flgs=0x8 [ RADAR ]
+[  671.272419] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][5]: ch56 (freq = 5280) flgs=0x8 [ RADAR ]
+[  671.272429] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][6]: ch60 (freq = 5300) flgs=0x8 [ RADAR ]
+[  671.272440] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][7]: ch64 (freq = 5320) flgs=0x8 [ RADAR ]
+[  671.272450] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][8]: ch100 (freq = 5500) flgs=0x8 [ RADAR ]
+[  671.272461] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][9]: ch104 (freq = 5520) flgs=0x8 [ RADAR ]
+[  671.272472] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][10]: ch108 (freq = 5540) flgs=0x8 [ RADAR ]
+[  671.272482] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][11]: ch112 (freq = 5560) flgs=0x8 [ RADAR ]
+[  671.272493] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  671.272502] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  671.272513] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  671.272524] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  671.272534] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  671.272544] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  671.272555] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  671.272566] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  671.272576] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  671.272586] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  671.272596] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  671.272605] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  671.272615] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  671.272629] (2)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  671.272641] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =37
+[  671.272652] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[37] to CMD Q
+[  671.272664] (2)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  671.272672] (2)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  671.272683] (2)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  671.272799] (2)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  671.272891] (2)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  671.272946] (2)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  671.274319] (3)[19880:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  671.274737] (3)[19880:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 0ms
+[  671.274889] (2)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  671.275106] (2)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  671.275156] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =38
+[  671.275167] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[38] to CMD Q
+[  671.275183] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =39
+[  671.275193] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[39] to CMD Q
+[  671.275207] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =40
+[  671.275216] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[40] to CMD Q
+[  671.275277] (0)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  671.296578] -(2)[715:hci_thread]alarmtimer_enqueue: 7 callbacks suppressed
+[  671.296613] -(2)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  671.297561] -(2)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  671.299807] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  671.299985] -(1)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  671.307815] (2)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007738, input size:8
+[  671.312805] (1)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  671.312852] (1)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:889, outputsize:0, ret:-38
+[  671.325540] -(1)[19795:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  671.337537] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  671.337835] (0)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[195] LEN[16]
+[  671.338673] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[37] SET[1] LEN[332]
+[  671.338838] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[38] SET[1] LEN[600]
+[  671.338912] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[39] SET[1] LEN[1320]
+[  671.338970] (2)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[40] SET[1] LEN[560]
+[  671.339104] (2)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[196] LEN[16]
+[  671.339128] (2)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  671.339289] (2)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  671.350481] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  671.991600] (2)[19881:app_process32]Dump cpuinfo
+[  672.388408] (2)[19881:main]Dump cpuinfo
+[  672.470169] (0)[19892:getprop]Dump cpuinfo
+[  672.471054] (1)[220:logd.auditd]type=1400 audit(1262305023.996:2378): avc: denied { syslog_read } for pid=19792 comm="dmesg" scontext=u:r:shell:s0 tcontext=u:r:kernel:s0 tclass=system permissive=1
+[  672.471087] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2379): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:sys_rpmb_ready_prop:s0" dev="tmpfs" ino=1586 scontext=u:r:shell:s0 tcontext=u:object_r:sys_rpmb_ready_prop:s0 tclass=file permissive=1
+[  672.471448] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2379): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:sys_rpmb_ready_prop:s0" dev="tmpfs" ino=1586 scontext=u:r:shell:s0 tcontext=u:object_r:sys_rpmb_ready_prop:s0 tclass=file permissive=1
+[  672.471475] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2380): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:sys_rpmb_ready_prop:s0" dev="tmpfs" ino=1586 scontext=u:r:shell:s0 tcontext=u:object_r:sys_rpmb_ready_prop:s0 tclass=file permissive=1
+[  672.471592] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2380): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:sys_rpmb_ready_prop:s0" dev="tmpfs" ino=1586 scontext=u:r:shell:s0 tcontext=u:object_r:sys_rpmb_ready_prop:s0 tclass=file permissive=1
+[  672.471614] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2381): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:service_nvram_init_prop:s0" dev="tmpfs" ino=1587 scontext=u:r:shell:s0 tcontext=u:object_r:service_nvram_init_prop:s0 tclass=file permissive=1
+[  672.472137] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2381): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:service_nvram_init_prop:s0" dev="tmpfs" ino=1587 scontext=u:r:shell:s0 tcontext=u:object_r:service_nvram_init_prop:s0 tclass=file permissive=1
+[  672.472161] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2382): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:service_nvram_init_prop:s0" dev="tmpfs" ino=1587 scontext=u:r:shell:s0 tcontext=u:object_r:service_nvram_init_prop:s0 tclass=file permissive=1
+[  672.472268] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2382): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:service_nvram_init_prop:s0" dev="tmpfs" ino=1587 scontext=u:r:shell:s0 tcontext=u:object_r:service_nvram_init_prop:s0 tclass=file permissive=1
+[  672.472288] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2383): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:wifi_5g_prop:s0" dev="tmpfs" ino=1588 scontext=u:r:shell:s0 tcontext=u:object_r:wifi_5g_prop:s0 tclass=file permissive=1
+[  672.472385] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2383): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:wifi_5g_prop:s0" dev="tmpfs" ino=1588 scontext=u:r:shell:s0 tcontext=u:object_r:wifi_5g_prop:s0 tclass=file permissive=1
+[  672.472404] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2384): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:wifi_5g_prop:s0" dev="tmpfs" ino=1588 scontext=u:r:shell:s0 tcontext=u:object_r:wifi_5g_prop:s0 tclass=file permissive=1
+[  672.472514] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2384): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:wifi_5g_prop:s0" dev="tmpfs" ino=1588 scontext=u:r:shell:s0 tcontext=u:object_r:wifi_5g_prop:s0 tclass=file permissive=1
+[  672.472534] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2385): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:oem_key1_prop:s0" dev="tmpfs" ino=1589 scontext=u:r:shell:s0 tcontext=u:object_r:oem_key1_prop:s0 tclass=file permissive=1
+[  672.472632] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2385): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:oem_key1_prop:s0" dev="tmpfs" ino=1589 scontext=u:r:shell:s0 tcontext=u:object_r:oem_key1_prop:s0 tclass=file permissive=1
+[  672.472651] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2386): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:oem_key1_prop:s0" dev="tmpfs" ino=1589 scontext=u:r:shell:s0 tcontext=u:object_r:oem_key1_prop:s0 tclass=file permissive=1
+[  672.472756] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2386): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:oem_key1_prop:s0" dev="tmpfs" ino=1589 scontext=u:r:shell:s0 tcontext=u:object_r:oem_key1_prop:s0 tclass=file permissive=1
+[  672.472775] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2387): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:metricsd_prop:s0" dev="tmpfs" ino=1590 scontext=u:r:shell:s0 tcontext=u:object_r:metricsd_prop:s0 tclass=file permissive=1
+[  672.472872] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2387): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:metricsd_prop:s0" dev="tmpfs" ino=1590 scontext=u:r:shell:s0 tcontext=u:object_r:metricsd_prop:s0 tclass=file permissive=1
+[  672.472890] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2388): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:metricsd_prop:s0" dev="tmpfs" ino=1590 scontext=u:r:shell:s0 tcontext=u:object_r:metricsd_prop:s0 tclass=file permissive=1
+[  672.473070] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2388): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:metricsd_prop:s0" dev="tmpfs" ino=1590 scontext=u:r:shell:s0 tcontext=u:object_r:metricsd_prop:s0 tclass=file permissive=1
+[  672.473093] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2389): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:iot_lowpan_prop:s0" dev="tmpfs" ino=1592 scontext=u:r:shell:s0 tcontext=u:object_r:iot_lowpan_prop:s0 tclass=file permissive=1
+[  672.473196] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2389): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:iot_lowpan_prop:s0" dev="tmpfs" ino=1592 scontext=u:r:shell:s0 tcontext=u:object_r:iot_lowpan_prop:s0 tclass=file permissive=1
+[  672.473215] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2390): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:iot_lowpan_prop:s0" dev="tmpfs" ino=1592 scontext=u:r:shell:s0 tcontext=u:object_r:iot_lowpan_prop:s0 tclass=file permissive=1
+[  672.473319] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2390): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:iot_lowpan_prop:s0" dev="tmpfs" ino=1592 scontext=u:r:shell:s0 tcontext=u:object_r:iot_lowpan_prop:s0 tclass=file permissive=1
+[  672.473338] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2391): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:wifi_prop:s0" dev="tmpfs" ino=1594 scontext=u:r:shell:s0 tcontext=u:object_r:wifi_prop:s0 tclass=file permissive=1
+[  672.473435] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2391): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:wifi_prop:s0" dev="tmpfs" ino=1594 scontext=u:r:shell:s0 tcontext=u:object_r:wifi_prop:s0 tclass=file permissive=1
+[  672.473454] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2392): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:wifi_prop:s0" dev="tmpfs" ino=1594 scontext=u:r:shell:s0 tcontext=u:object_r:wifi_prop:s0 tclass=file permissive=1
+[  672.473552] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2392): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:wifi_prop:s0" dev="tmpfs" ino=1594 scontext=u:r:shell:s0 tcontext=u:object_r:wifi_prop:s0 tclass=file permissive=1
+[  672.473571] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2393): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:firstboot_prop:s0" dev="tmpfs" ino=1602 scontext=u:r:shell:s0 tcontext=u:object_r:firstboot_prop:s0 tclass=file permissive=1
+[  672.473666] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2393): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:firstboot_prop:s0" dev="tmpfs" ino=1602 scontext=u:r:shell:s0 tcontext=u:object_r:firstboot_prop:s0 tclass=file permissive=1
+[  672.473685] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2394): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:firstboot_prop:s0" dev="tmpfs" ino=1602 scontext=u:r:shell:s0 tcontext=u:object_r:firstboot_prop:s0 tclass=file permissive=1
+[  672.473788] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2394): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:firstboot_prop:s0" dev="tmpfs" ino=1602 scontext=u:r:shell:s0 tcontext=u:object_r:firstboot_prop:s0 tclass=file permissive=1
+[  672.473803] (0)[19892:getprop]audit: audit_lost=847 audit_rate_limit=20 audit_backlog_limit=64
+[  672.473807] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2395): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:persistent_properties_ready_prop:s0" dev="tmpfs" ino=1603 scontext=u:r:shell:s0 tcontext=u:object_r:persistent_properties_ready_prop:s0 tclass=file permissive=1
+[  672.473825] (0)[19892:getprop]audit: rate limit exceeded
+[  672.473897] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2395): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:persistent_properties_ready_prop:s0" dev="tmpfs" ino=1603 scontext=u:r:shell:s0 tcontext=u:object_r:persistent_properties_ready_prop:s0 tclass=file permissive=1
+[  672.473917] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2396): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:persistent_properties_ready_prop:s0" dev="tmpfs" ino=1603 scontext=u:r:shell:s0 tcontext=u:object_r:persistent_properties_ready_prop:s0 tclass=file permissive=1
+[  672.474020] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2396): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:persistent_properties_ready_prop:s0" dev="tmpfs" ino=1603 scontext=u:r:shell:s0 tcontext=u:object_r:persistent_properties_ready_prop:s0 tclass=file permissive=1
+[  672.474040] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2397): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:boottime_prop:s0" dev="tmpfs" ino=1606 scontext=u:r:shell:s0 tcontext=u:object_r:boottime_prop:s0 tclass=file permissive=1
+[  672.474140] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2397): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:boottime_prop:s0" dev="tmpfs" ino=1606 scontext=u:r:shell:s0 tcontext=u:object_r:boottime_prop:s0 tclass=file permissive=1
+[  672.474159] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2398): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:boottime_prop:s0" dev="tmpfs" ino=1606 scontext=u:r:shell:s0 tcontext=u:object_r:boottime_prop:s0 tclass=file permissive=1
+[  672.474260] (1)[220:logd.auditd]type=1400 audit(1262305026.596:2398): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:boottime_prop:s0" dev="tmpfs" ino=1606 scontext=u:r:shell:s0 tcontext=u:object_r:boottime_prop:s0 tclass=file permissive=1
+[  672.474279] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2399): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:overlay_prop:s0" dev="tmpfs" ino=1608 scontext=u:r:shell:s0 tcontext=u:object_r:overlay_prop:s0 tclass=file permissive=1
+[  672.474375] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2399): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:overlay_prop:s0" dev="tmpfs" ino=1608 scontext=u:r:shell:s0 tcontext=u:object_r:overlay_prop:s0 tclass=file permissive=1
+[  672.474394] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2400): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:overlay_prop:s0" dev="tmpfs" ino=1608 scontext=u:r:shell:s0 tcontext=u:object_r:overlay_prop:s0 tclass=file permissive=1
+[  672.474493] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2400): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:overlay_prop:s0" dev="tmpfs" ino=1608 scontext=u:r:shell:s0 tcontext=u:object_r:overlay_prop:s0 tclass=file permissive=1
+[  672.474512] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2401): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:safemode_prop:s0" dev="tmpfs" ino=1609 scontext=u:r:shell:s0 tcontext=u:object_r:safemode_prop:s0 tclass=file permissive=1
+[  672.474614] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2401): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:safemode_prop:s0" dev="tmpfs" ino=1609 scontext=u:r:shell:s0 tcontext=u:object_r:safemode_prop:s0 tclass=file permissive=1
+[  672.474633] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2402): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:safemode_prop:s0" dev="tmpfs" ino=1609 scontext=u:r:shell:s0 tcontext=u:object_r:safemode_prop:s0 tclass=file permissive=1
+[  672.474732] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2402): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:safemode_prop:s0" dev="tmpfs" ino=1609 scontext=u:r:shell:s0 tcontext=u:object_r:safemode_prop:s0 tclass=file permissive=1
+[  672.474751] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2403): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:netd_stable_secret_prop:s0" dev="tmpfs" ino=1610 scontext=u:r:shell:s0 tcontext=u:object_r:netd_stable_secret_prop:s0 tclass=file permissive=1
+[  672.474849] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2403): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:netd_stable_secret_prop:s0" dev="tmpfs" ino=1610 scontext=u:r:shell:s0 tcontext=u:object_r:netd_stable_secret_prop:s0 tclass=file permissive=1
+[  672.474868] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2404): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:netd_stable_secret_prop:s0" dev="tmpfs" ino=1610 scontext=u:r:shell:s0 tcontext=u:object_r:netd_stable_secret_prop:s0 tclass=file permissive=1
+[  672.474966] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2404): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:netd_stable_secret_prop:s0" dev="tmpfs" ino=1610 scontext=u:r:shell:s0 tcontext=u:object_r:netd_stable_secret_prop:s0 tclass=file permissive=1
+[  672.474988] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2405): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:mmc_prop:s0" dev="tmpfs" ino=1611 scontext=u:r:shell:s0 tcontext=u:object_r:mmc_prop:s0 tclass=file permissive=1
+[  672.475085] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2405): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:mmc_prop:s0" dev="tmpfs" ino=1611 scontext=u:r:shell:s0 tcontext=u:object_r:mmc_prop:s0 tclass=file permissive=1
+[  672.475103] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2406): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:mmc_prop:s0" dev="tmpfs" ino=1611 scontext=u:r:shell:s0 tcontext=u:object_r:mmc_prop:s0 tclass=file permissive=1
+[  672.475200] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2406): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:mmc_prop:s0" dev="tmpfs" ino=1611 scontext=u:r:shell:s0 tcontext=u:object_r:mmc_prop:s0 tclass=file permissive=1
+[  672.475219] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2407): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:net_dns_prop:s0" dev="tmpfs" ino=1617 scontext=u:r:shell:s0 tcontext=u:object_r:net_dns_prop:s0 tclass=file permissive=1
+[  672.475312] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2407): avc: denied { open } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:net_dns_prop:s0" dev="tmpfs" ino=1617 scontext=u:r:shell:s0 tcontext=u:object_r:net_dns_prop:s0 tclass=file permissive=1
+[  672.475331] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2408): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:net_dns_prop:s0" dev="tmpfs" ino=1617 scontext=u:r:shell:s0 tcontext=u:object_r:net_dns_prop:s0 tclass=file permissive=1
+[  672.498044] (1)[19893:ps]Dump cpuinfo
+[  672.635378] (2)[19895:cat]Dump cpuinfo
+[  672.660464] (1)[19896:ls]Dump cpuinfo
+[  672.684003] (1)[19899:ls]Dump cpuinfo
+[  672.705929] (1)[19901:ls]Dump cpuinfo
+[  672.728065] (1)[19902:ls]Dump cpuinfo
+[  672.754588] (2)[19903:chmod]Dump cpuinfo
+[  672.776037] (2)[19904:mkdir]Dump cpuinfo
+[  672.798070] (2)[19905:mount]Dump cpuinfo
+[  672.822135] (1)[19906:mkdir]Dump cpuinfo
+[  672.843601] (1)[19907:cp]Dump cpuinfo
+[  672.944575] (0)[19908:date]Dump cpuinfo
+[  672.969387] (1)[19909:sync]Dump cpuinfo
+[  673.342777] (0)[19910:umount]Dump cpuinfo
+[  673.368533] (1)[19911:date]Dump cpuinfo
+[  673.392520] (0)[19912:sleep]Dump cpuinfo
+[  674.088062] (1)[1:init]init: Untracked pid 19900 exited with status 0
+[  674.141938] (1)[131:kworker/u8:2]binder: undelivered transaction 699434, process died.
+[  674.141968] (1)[131:kworker/u8:2]binder: undelivered transaction 699435, process died.
+[  674.142018] (1)[131:kworker/u8:2]binder: undelivered transaction 699433, process died.
+[  674.281017] (3)[19913:apps.mediashell]Dump cpuinfo
+[  674.349119] (0)[18889:kworker/0:1]usb_state<DISCONNECTED>
+[  674.381754] (1)[19913:apps.mediashell]Dump cpuinfo
+[  674.423614] (2)[19913:apps.mediashell]Dump cpuinfo
+[  674.423842] (2)[19913:apps.mediashell]Dump cpuinfo
+[  674.438475] (0)[19934:Chrome_IOThread]Dump cpuinfo
+[  674.545222] (0)[19968:Chrome_ProcessL]Dump cpuinfo
+[  674.545366] (0)[19968:Chrome_ProcessL]Dump cpuinfo
+[  674.691236] (2)[19987:ChildProcessMai]Dump cpuinfo
+[  674.789702] (1)[220:logd.auditd]type=1400 audit(1262305026.600:2408): avc: denied { getattr } for pid=19892 comm="getprop" path="/dev/__properties__/u:object_r:net_dns_prop:s0" dev="tmpfs" ino=1617 scontext=u:r:shell:s0 tcontext=u:object_r:net_dns_prop:s0 tclass=file permissive=1
+[  674.789737] (1)[220:logd.auditd]type=1400 audit(1262305028.916:2438): avc: denied { getattr } for pid=19913 comm="apps.mediashell" path="/mnt/product/factory/data/locale_list.txt" dev="mmcblk0p25" ino=13 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:factoryfs:s0 tclass=file permissive=1
+[  674.796123] (3)[19987:ChildProcessMai]Dump cpuinfo
+[  674.798893] (1)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: convert to 32bit userspace compat
+[  674.798927] (1)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: flags 0x0
+[  674.798979] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) request->alpha2=\xc0\xff\xff\xff\x84\xa8\xb0\x08\x80\xff\xff\xff\x80pn\x14\xc0\xff\xff\xff\x9d\x0d, initiator=2, intersect=128
+[  674.798995] (0)[408:main_thread][wlan][408]regd_state_machine:(RLM INFO) regd_state_machine: SET_BY_DRIVER
+[  674.799005] (0)[408:main_thread][wlan][408]rlmDomainStateTransition:(RLM INFO) rlmDomainStateTransition():  trasntion to state = 4 (old = 4)
+[  674.799016] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) Set by user to NEW country code
+[  674.799026] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) g_mtk_regd_control.alpha2 = 0x5355
+[  674.799037] (0)[408:main_thread][wlan][408]mtk_apply_custom_regulatory:(RLM INFO) mtk_apply_custom_regulatory()
+[  674.799063] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][0]: ch1 (freq = 2412) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799074] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][1]: ch2 (freq = 2417) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799085] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][2]: ch3 (freq = 2422) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799096] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][3]: ch4 (freq = 2427) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799107] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][4]: ch5 (freq = 2432) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799118] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][5]: ch6 (freq = 2437) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799129] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][6]: ch7 (freq = 2442) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799140] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][7]: ch8 (freq = 2447) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799151] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][8]: ch9 (freq = 2452) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799161] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][9]: ch10 (freq = 2457) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799172] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][10]: ch11 (freq = 2462) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  674.799184] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][11]: ch12 (freq = 2467) flags=0x981 [ DISABLED ]
+[  674.799195] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][12]: ch13 (freq = 2472) flags=0x181 [ DISABLED ]
+[  674.799206] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][13]: ch14 (freq = 2484) flags=0x1b1 [ DISABLED ]
+[  674.799217] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][0]: ch36 (freq = 5180) flgs=0x0 [ DISABLED ]
+[  674.799227] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][1]: ch40 (freq = 5200) flgs=0x0 [ DISABLED ]
+[  674.799237] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][2]: ch44 (freq = 5220) flgs=0x0 [ DISABLED ]
+[  674.799248] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][3]: ch48 (freq = 5240) flgs=0x0 [ DISABLED ]
+[  674.799258] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][4]: ch52 (freq = 5260) flgs=0x8 [ RADAR ]
+[  674.799269] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][5]: ch56 (freq = 5280) flgs=0x8 [ RADAR ]
+[  674.799279] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][6]: ch60 (freq = 5300) flgs=0x8 [ RADAR ]
+[  674.799290] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][7]: ch64 (freq = 5320) flgs=0x8 [ RADAR ]
+[  674.799300] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][8]: ch100 (freq = 5500) flgs=0x8 [ RADAR ]
+[  674.799311] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][9]: ch104 (freq = 5520) flgs=0x8 [ RADAR ]
+[  674.799321] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][10]: ch108 (freq = 5540) flgs=0x8 [ RADAR ]
+[  674.799332] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][11]: ch112 (freq = 5560) flgs=0x8 [ RADAR ]
+[  674.799343] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  674.799353] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  674.799364] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  674.799375] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  674.799385] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  674.799396] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  674.799407] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  674.799418] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  674.799428] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  674.799439] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  674.799450] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  674.799461] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  674.799472] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  674.799488] (0)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  674.799500] (0)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =41
+[  674.799511] (0)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[41] to CMD Q
+[  674.799524] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  674.799534] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  674.799545] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  674.799658] (0)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  674.799762] (0)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  674.799781] (0)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  674.801053] (0)[19994:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  674.801536] (0)[19994:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 0ms
+[  674.801674] (3)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  674.801890] (3)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  674.801941] (3)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =42
+[  674.801952] (3)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[42] to CMD Q
+[  674.801969] (3)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =43
+[  674.801978] (3)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[43] to CMD Q
+[  674.801991] (3)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =44
+[  674.802000] (3)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[44] to CMD Q
+[  674.802055] (1)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  674.832271] -(2)[715:hci_thread]alarmtimer_enqueue: 7 callbacks suppressed
+[  674.832306] -(2)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  674.833312] -(1)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  674.835901] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  674.835996] -(3)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  674.838192] (3)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007740, input size:8
+[  674.843349] (1)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  674.843404] (1)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:893, outputsize:0, ret:-38
+[  674.855268] -(1)[19913:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  674.865133] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  674.865282] (0)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[197] LEN[16]
+[  674.865335] (0)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[198] LEN[16]
+[  674.865428] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[41] SET[1] LEN[332]
+[  674.865488] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[42] SET[1] LEN[600]
+[  674.865586] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[43] SET[1] LEN[1320]
+[  674.865639] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[44] SET[1] LEN[560]
+[  674.865723] (1)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  674.870811] -(2)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  674.880388] (2)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[199] LEN[16]
+[  674.880544] (2)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  675.487161] (1)[20000:app_process32]Dump cpuinfo
+[  675.867468] (3)[20000:main]Dump cpuinfo
+[  676.159123] (0)[220:logd.auditd]type=1400 audit(1262305028.916:2438): avc: denied { getattr } for pid=19913 comm="apps.mediashell" path="/mnt/product/factory/data/locale_list.txt" dev="mmcblk0p25" ino=13 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:factoryfs:s0 tclass=file permissive=1
+[  676.159165] (0)[220:logd.auditd]type=1400 audit(1262305030.284:2439): avc: denied { read } for pid=20013 comm="crash_dump32" name="app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  676.159894] (2)[220:logd.auditd]type=1400 audit(1262305030.284:2439): avc: denied { read } for pid=20013 comm="crash_dump32" name="app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  676.159933] (2)[220:logd.auditd]type=1400 audit(1262305030.284:2440): avc: denied { open } for pid=20013 comm="crash_dump32" path="/oem/app/com.google.android.apps.mediashell/app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  676.160542] (2)[220:logd.auditd]type=1400 audit(1262305030.284:2440): avc: denied { open } for pid=20013 comm="crash_dump32" path="/oem/app/com.google.android.apps.mediashell/app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  676.160565] (2)[220:logd.auditd]type=1400 audit(1262305030.284:2441): avc: denied { getattr } for pid=20013 comm="crash_dump32" path="/oem/app/com.google.android.apps.mediashell/app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  677.601580] (0)[1:init]init: Untracked pid 20013 exited with status 0
+[  677.657072] (1)[184:kworker/u8:3]binder: undelivered transaction 703101, process died.
+[  677.657107] (1)[184:kworker/u8:3]binder: undelivered transaction 703102, process died.
+[  677.657147] (1)[184:kworker/u8:3]binder: undelivered transaction 703100, process died.
+[  677.809354] (1)[20014:apps.mediashell]Dump cpuinfo
+[  677.913120] (1)[20014:apps.mediashell]Dump cpuinfo
+[  677.953134] (1)[20014:apps.mediashell]Dump cpuinfo
+[  677.953343] (1)[20014:apps.mediashell]Dump cpuinfo
+[  677.967147] (2)[20035:Chrome_IOThread]Dump cpuinfo
+[  678.056273] (0)[20066:Chrome_ProcessL]Dump cpuinfo
+[  678.056414] (0)[20066:Chrome_ProcessL]Dump cpuinfo
+[  678.200593] (0)[20087:ChildProcessMai]Dump cpuinfo
+[  678.307114] (1)[20087:ChildProcessMai]Dump cpuinfo
+[  678.339868] (0)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: convert to 32bit userspace compat
+[  678.339903] (0)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: flags 0x0
+[  678.339943] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) request->alpha2=\xc0\xff\xff\xff\x84\xa8\xb0\x08\x80\xff\xff\xff\x80pn\x14\xc0\xff\xff\xff\x9d\x0d, initiator=2, intersect=128
+[  678.339957] (0)[408:main_thread][wlan][408]regd_state_machine:(RLM INFO) regd_state_machine: SET_BY_DRIVER
+[  678.339967] (0)[408:main_thread][wlan][408]rlmDomainStateTransition:(RLM INFO) rlmDomainStateTransition():  trasntion to state = 4 (old = 4)
+[  678.339978] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) Set by user to NEW country code
+[  678.339987] (0)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) g_mtk_regd_control.alpha2 = 0x5355
+[  678.339998] (0)[408:main_thread][wlan][408]mtk_apply_custom_regulatory:(RLM INFO) mtk_apply_custom_regulatory()
+[  678.340022] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][0]: ch1 (freq = 2412) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340034] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][1]: ch2 (freq = 2417) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340045] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][2]: ch3 (freq = 2422) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340055] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][3]: ch4 (freq = 2427) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340066] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][4]: ch5 (freq = 2432) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340077] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][5]: ch6 (freq = 2437) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340088] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][6]: ch7 (freq = 2442) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340098] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][7]: ch8 (freq = 2447) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340109] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][8]: ch9 (freq = 2452) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340120] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][9]: ch10 (freq = 2457) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340131] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][10]: ch11 (freq = 2462) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  678.340142] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][11]: ch12 (freq = 2467) flags=0x981 [ DISABLED ]
+[  678.340153] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][12]: ch13 (freq = 2472) flags=0x181 [ DISABLED ]
+[  678.340163] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][13]: ch14 (freq = 2484) flags=0x1b1 [ DISABLED ]
+[  678.340173] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][0]: ch36 (freq = 5180) flgs=0x0 [ DISABLED ]
+[  678.340184] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][1]: ch40 (freq = 5200) flgs=0x0 [ DISABLED ]
+[  678.340194] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][2]: ch44 (freq = 5220) flgs=0x0 [ DISABLED ]
+[  678.340204] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][3]: ch48 (freq = 5240) flgs=0x0 [ DISABLED ]
+[  678.340215] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][4]: ch52 (freq = 5260) flgs=0x8 [ RADAR ]
+[  678.340225] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][5]: ch56 (freq = 5280) flgs=0x8 [ RADAR ]
+[  678.340236] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][6]: ch60 (freq = 5300) flgs=0x8 [ RADAR ]
+[  678.340246] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][7]: ch64 (freq = 5320) flgs=0x8 [ RADAR ]
+[  678.340257] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][8]: ch100 (freq = 5500) flgs=0x8 [ RADAR ]
+[  678.340267] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][9]: ch104 (freq = 5520) flgs=0x8 [ RADAR ]
+[  678.340278] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][10]: ch108 (freq = 5540) flgs=0x8 [ RADAR ]
+[  678.340288] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][11]: ch112 (freq = 5560) flgs=0x8 [ RADAR ]
+[  678.340299] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  678.340308] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  678.340319] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  678.340329] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  678.340340] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  678.340349] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  678.340360] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  678.340370] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  678.340381] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  678.340391] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  678.340400] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  678.340410] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  678.340420] (0)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  678.340434] (0)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  678.340445] (0)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =45
+[  678.340455] (0)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[45] to CMD Q
+[  678.340467] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  678.340476] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  678.340487] (0)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  678.340598] (0)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  678.340690] (0)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  678.340707] (0)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  678.341819] (1)[20099:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  678.342205] (1)[20099:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 0ms
+[  678.342353] (2)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  678.342573] (2)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  678.342624] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =46
+[  678.342636] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[46] to CMD Q
+[  678.342653] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =47
+[  678.342662] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[47] to CMD Q
+[  678.342675] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =48
+[  678.342683] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[48] to CMD Q
+[  678.342741] (3)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  678.363358] -(3)[715:hci_thread]alarmtimer_enqueue: 7 callbacks suppressed
+[  678.363384] -(3)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  678.364232] -(2)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  678.366927] -(3)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  678.367029] -(1)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  678.374475] (0)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007748, input size:8
+[  678.379361] (2)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  678.379411] (2)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:897, outputsize:0, ret:-38
+[  678.391865] -(3)[20014:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  678.405849] -(1)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  678.406021] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  678.406148] (1)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[200] LEN[16]
+[  678.407750] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[45] SET[1] LEN[332]
+[  678.408663] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[46] SET[1] LEN[600]
+[  678.409209] (0)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[47] SET[1] LEN[1320]
+[  678.409350] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[48] SET[1] LEN[560]
+[  678.409483] (1)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[201] LEN[16]
+[  678.409533] (1)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  678.409694] (2)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  679.027771] (2)[20100:app_process32]Dump cpuinfo
+[  679.357014] (0)[18889:kworker/0:1]usb_state<DISCONNECTED>
+[  679.406969] (3)[20100:main]Dump cpuinfo
+[  681.133085] (0)[1:init]init: Untracked pid 20112 exited with status 0
+[  681.191158] (2)[262:kworker/u8:5]binder: undelivered transaction 706763, process died.
+[  681.191193] (2)[262:kworker/u8:5]binder: undelivered transaction 706764, process died.
+[  681.191232] (2)[262:kworker/u8:5]binder: undelivered transaction 706762, process died.
+[  681.337163] (1)[20113:apps.mediashell]Dump cpuinfo
+[  681.442190] (1)[20113:apps.mediashell]Dump cpuinfo
+[  681.483896] (1)[20113:apps.mediashell]Dump cpuinfo
+[  681.484109] (1)[20113:apps.mediashell]Dump cpuinfo
+[  681.495851] (1)[20134:Chrome_IOThread]Dump cpuinfo
+[  681.599442] (0)[20165:Chrome_ProcessL]Dump cpuinfo
+[  681.599701] (0)[20165:Chrome_ProcessL]Dump cpuinfo
+[  681.748739] (2)[20187:ChildProcessMai]Dump cpuinfo
+[  681.848543] (2)[20187:ChildProcessMai]Dump cpuinfo
+[  681.855548] (0)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: convert to 32bit userspace compat
+[  681.855581] (0)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: flags 0x0
+[  681.855615] (2)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) request->alpha2=\xc0\xff\xff\xff\x84\xa8\xb0\x08\x80\xff\xff\xff\x80pn\x14\xc0\xff\xff\xff\x9d\x0d, initiator=2, intersect=128
+[  681.855630] (2)[408:main_thread][wlan][408]regd_state_machine:(RLM INFO) regd_state_machine: SET_BY_DRIVER
+[  681.855640] (2)[408:main_thread][wlan][408]rlmDomainStateTransition:(RLM INFO) rlmDomainStateTransition():  trasntion to state = 4 (old = 4)
+[  681.855651] (2)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) Set by user to NEW country code
+[  681.855660] (2)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) g_mtk_regd_control.alpha2 = 0x5355
+[  681.855669] (2)[408:main_thread][wlan][408]mtk_apply_custom_regulatory:(RLM INFO) mtk_apply_custom_regulatory()
+[  681.855694] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][0]: ch1 (freq = 2412) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855706] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][1]: ch2 (freq = 2417) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855717] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][2]: ch3 (freq = 2422) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855728] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][3]: ch4 (freq = 2427) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855739] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][4]: ch5 (freq = 2432) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855750] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][5]: ch6 (freq = 2437) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855761] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][6]: ch7 (freq = 2442) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855771] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][7]: ch8 (freq = 2447) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855782] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][8]: ch9 (freq = 2452) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855794] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][9]: ch10 (freq = 2457) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855804] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][10]: ch11 (freq = 2462) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  681.855815] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][11]: ch12 (freq = 2467) flags=0x981 [ DISABLED ]
+[  681.855826] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][12]: ch13 (freq = 2472) flags=0x181 [ DISABLED ]
+[  681.855836] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][13]: ch14 (freq = 2484) flags=0x1b1 [ DISABLED ]
+[  681.855847] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][0]: ch36 (freq = 5180) flgs=0x0 [ DISABLED ]
+[  681.855857] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][1]: ch40 (freq = 5200) flgs=0x0 [ DISABLED ]
+[  681.855867] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][2]: ch44 (freq = 5220) flgs=0x0 [ DISABLED ]
+[  681.855877] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][3]: ch48 (freq = 5240) flgs=0x0 [ DISABLED ]
+[  681.855888] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][4]: ch52 (freq = 5260) flgs=0x8 [ RADAR ]
+[  681.855898] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][5]: ch56 (freq = 5280) flgs=0x8 [ RADAR ]
+[  681.855909] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][6]: ch60 (freq = 5300) flgs=0x8 [ RADAR ]
+[  681.855919] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][7]: ch64 (freq = 5320) flgs=0x8 [ RADAR ]
+[  681.855929] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][8]: ch100 (freq = 5500) flgs=0x8 [ RADAR ]
+[  681.855940] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][9]: ch104 (freq = 5520) flgs=0x8 [ RADAR ]
+[  681.855949] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][10]: ch108 (freq = 5540) flgs=0x8 [ RADAR ]
+[  681.855960] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][11]: ch112 (freq = 5560) flgs=0x8 [ RADAR ]
+[  681.855970] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  681.855980] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  681.855991] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  681.856001] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  681.856012] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  681.856022] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  681.856033] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  681.856043] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  681.856054] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  681.856064] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  681.856075] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  681.856086] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  681.856096] (2)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  681.856112] (2)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  681.856126] (2)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =49
+[  681.856136] (2)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[49] to CMD Q
+[  681.856148] (2)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  681.856157] (2)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  681.856168] (2)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  681.856279] (2)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  681.856347] (2)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  681.856362] (2)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  681.857583] (2)[20194:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  681.857964] (2)[20194:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 0ms
+[  681.858101] (1)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  681.858321] (1)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  681.858371] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =50
+[  681.858383] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[50] to CMD Q
+[  681.858399] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =51
+[  681.858408] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[51] to CMD Q
+[  681.858420] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =52
+[  681.858428] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[52] to CMD Q
+[  681.858483] (2)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  681.881248] -(1)[715:hci_thread]alarmtimer_enqueue: 7 callbacks suppressed
+[  681.881284] -(1)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  681.882086] -(0)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  681.884735] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  681.884820] -(2)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  681.891361] (2)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007750, input size:8
+[  681.896305] (1)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  681.896351] (1)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:901, outputsize:0, ret:-38
+[  681.909100] -(2)[20113:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  681.921110] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  681.921279] (1)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[202] LEN[16]
+[  681.921369] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[49] SET[1] LEN[332]
+[  681.921431] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[50] SET[1] LEN[600]
+[  681.921564] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[51] SET[1] LEN[1320]
+[  681.921619] (1)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[52] SET[1] LEN[560]
+[  681.921964] (1)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  681.922099] (1)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[203] LEN[16]
+[  681.922239] (1)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  681.927413] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  682.549959] (3)[20200:app_process32]Dump cpuinfo
+[  682.928591] (3)[20200:main]Dump cpuinfo
+[  684.364937] (0)[18889:kworker/0:1]usb_state<DISCONNECTED>
+[  684.658986] (2)[1:init]init: Untracked pid 20212 exited with status 0
+[  684.716888] (0)[6:kworker/u8:0]binder: undelivered transaction 710420, process died.
+[  684.716963] (0)[6:kworker/u8:0]binder: undelivered transaction 710421, process died.
+[  684.717012] (0)[6:kworker/u8:0]binder: undelivered transaction 710419, process died.
+[  684.879552] (0)[20213:apps.mediashell]Dump cpuinfo
+[  684.983479] (1)[20213:apps.mediashell]Dump cpuinfo
+[  685.025699] (1)[20213:apps.mediashell]Dump cpuinfo
+[  685.025907] (1)[20213:apps.mediashell]Dump cpuinfo
+[  685.040550] (1)[20233:Chrome_IOThread]Dump cpuinfo
+[  685.150027] (2)[20267:Chrome_ProcessL]Dump cpuinfo
+[  685.150176] (2)[20267:Chrome_ProcessL]Dump cpuinfo
+[  685.305483] (0)[20286:ChildProcessMai]Dump cpuinfo
+[  685.397190] (1)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: convert to 32bit userspace compat
+[  685.397224] (1)[680:wpa_supplicant][wlan][680]convert_compat_fromuser:(REQ INFO) convert_compat_fromuser: flags 0x0
+[  685.397261] (1)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) request->alpha2=\xc0\xff\xff\xff\x84\xa8\xb0\x08\x80\xff\xff\xff\x80pn\x14\xc0\xff\xff\xff\x9d\x0d, initiator=2, intersect=128
+[  685.397274] (1)[408:main_thread][wlan][408]regd_state_machine:(RLM INFO) regd_state_machine: SET_BY_DRIVER
+[  685.397283] (1)[408:main_thread][wlan][408]rlmDomainStateTransition:(RLM INFO) rlmDomainStateTransition():  trasntion to state = 4 (old = 4)
+[  685.397294] (1)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) Set by user to NEW country code
+[  685.397304] (1)[408:main_thread][wlan][408]mtk_reg_notify:(RLM INFO) g_mtk_regd_control.alpha2 = 0x5355
+[  685.397314] (1)[408:main_thread][wlan][408]mtk_apply_custom_regulatory:(RLM INFO) mtk_apply_custom_regulatory()
+[  685.397339] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][0]: ch1 (freq = 2412) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397351] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][1]: ch2 (freq = 2417) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397362] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][2]: ch3 (freq = 2422) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397373] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][3]: ch4 (freq = 2427) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397384] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][4]: ch5 (freq = 2432) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397395] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][5]: ch6 (freq = 2437) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397405] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][6]: ch7 (freq = 2442) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397416] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][7]: ch8 (freq = 2447) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397427] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][8]: ch9 (freq = 2452) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397438] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][9]: ch10 (freq = 2457) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397449] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][10]: ch11 (freq = 2462) flgs=0x180 [ NO_80MHZ NO_160MHZ ]
+[  685.397460] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][11]: ch12 (freq = 2467) flags=0x981 [ DISABLED ]
+[  685.397470] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][12]: ch13 (freq = 2472) flags=0x181 [ DISABLED ]
+[  685.397481] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[0][13]: ch14 (freq = 2484) flags=0x1b1 [ DISABLED ]
+[  685.397491] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][0]: ch36 (freq = 5180) flgs=0x0 [ DISABLED ]
+[  685.397501] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][1]: ch40 (freq = 5200) flgs=0x0 [ DISABLED ]
+[  685.397511] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][2]: ch44 (freq = 5220) flgs=0x0 [ DISABLED ]
+[  685.397521] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][3]: ch48 (freq = 5240) flgs=0x0 [ DISABLED ]
+[  685.397531] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][4]: ch52 (freq = 5260) flgs=0x8 [ RADAR ]
+[  685.397541] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][5]: ch56 (freq = 5280) flgs=0x8 [ RADAR ]
+[  685.397552] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][6]: ch60 (freq = 5300) flgs=0x8 [ RADAR ]
+[  685.397562] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][7]: ch64 (freq = 5320) flgs=0x8 [ RADAR ]
+[  685.397573] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][8]: ch100 (freq = 5500) flgs=0x8 [ RADAR ]
+[  685.397583] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][9]: ch104 (freq = 5520) flgs=0x8 [ RADAR ]
+[  685.397593] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][10]: ch108 (freq = 5540) flgs=0x8 [ RADAR ]
+[  685.397604] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][11]: ch112 (freq = 5560) flgs=0x8 [ RADAR ]
+[  685.397614] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][12]: ch116 (freq = 5580) flgs=0x8 [ RADAR ]
+[  685.397624] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][13]: ch120 (freq = 5600) flgs=0x8 [ RADAR ]
+[  685.397635] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][14]: ch124 (freq = 5620) flgs=0x8 [ RADAR ]
+[  685.397645] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][15]: ch128 (freq = 5640) flgs=0x8 [ RADAR ]
+[  685.397655] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][16]: ch132 (freq = 5660) flgs=0x8 [ RADAR ]
+[  685.397666] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][17]: ch136 (freq = 5680) flgs=0x8 [ RADAR ]
+[  685.397676] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][18]: ch140 (freq = 5700) flgs=0x8 [ RADAR ]
+[  685.397687] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][19]: ch144 (freq = 5720) flgs=0x8 [ RADAR ]
+[  685.397697] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][20]: ch149 (freq = 5745) flgs=0x100 [ NO_160MHZ ]
+[  685.397708] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][21]: ch153 (freq = 5765) flgs=0x100 [ NO_160MHZ ]
+[  685.397718] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][22]: ch157 (freq = 5785) flgs=0x100 [ NO_160MHZ ]
+[  685.397729] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][23]: ch161 (freq = 5805) flgs=0x100 [ NO_160MHZ ]
+[  685.397739] (1)[408:main_thread][wlan][408]rlmDomainParsingChannel:(RLM INFO) channels[1][24]: ch165 (freq = 5825) flgs=0x100 [ NO_160MHZ ]
+[  685.397754] (1)[408:main_thread][wlan][408]rlmDomainSendDomainInfoCmd_V2:(RLM INFO) rlmDomainSendDomainInfoCmd_V2(), buff_valid_size = 0x12c
+[  685.397767] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =53
+[  685.397777] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x0F] SEQ[53] to CMD Q
+[  685.397789] (1)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd()
+[  685.397798] (1)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=14, band=1
+[  685.397809] (1)[408:main_thread][wlan][408]rlmDomainSendPwrLimitCmd_V2:(RLM INFO) rlmDomainSendPwrLimitCmd_V2, active n_channels=45, band=2
+[  685.397906] (1)[408:main_thread][wlan][408]kalReadToFile:(INIT INFO) kalReadToFile() path /oem/firmware/TxPwrLimit_MT76x8.dat
+[  685.397971] (1)[408:main_thread]wlan mmc1:0001:1: Direct firmware load for TxPwrLimit_MT76x8.dat failed with error -2
+[  685.397985] (1)[408:main_thread]wlan mmc1:0001:1: Falling back to user helper
+[  685.399763] (2)[20294:ueventd]ueventd: firmware: loading 'TxPwrLimit_MT76x8.dat' for '/devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat'
+[  685.400199] (2)[20294:ueventd]ueventd: loading /devices/platform/11170000.sdio/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/firmware/TxPwrLimit_MT76x8.dat took 0ms
+[  685.400323] (1)[408:main_thread][wlan][408]kalRequestFirmware:(INIT INFO) kalRequestFirmware(): TxPwrLimit_MT76x8.dat OK
+[  685.400543] (1)[408:main_thread][wlan][408]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified table in TxPwrLimit_MT76x8.dat
+[  685.400592] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =54
+[  685.400603] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[54] to CMD Q
+[  685.400620] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =55
+[  685.400630] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[55] to CMD Q
+[  685.400644] (1)[408:main_thread][wlan][408]wlanSendSetQueryCmd:(REQ TRACE) ucCmdSeqNum =56
+[  685.400653] (1)[408:main_thread][wlan][408]kalEnqueueCommand:(INIT INFO) EN-Q CMD TYPE[1] ID[0x49] SEQ[56] to CMD Q
+[  685.400701] (0)[409:hif_thread][wlan][409]halSetDriverOwn:(INIT INFO) DRIVER OWN
+[  685.408578] (3)[20286:ChildProcessMai]Dump cpuinfo
+[  685.432884] -(1)[715:hci_thread]alarmtimer_enqueue: 7 callbacks suppressed
+[  685.432918] -(1)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  685.434023] -(1)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  685.436452] -(0)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  685.436551] -(1)[718:hci_thread]alarmtimer_enqueue, 913148000000
+[  685.444611] (1)[212:keymaster@3.1-s]MTEE_Keymaster_Serivce enter(24), input:0x20007758, input size:8
+[  685.449719] (0)[212:keymaster@3.1-s][claim_key] The device is unlocked, it's not allowed to perform claim_key
+[  685.449765] (0)[212:keymaster@3.1-s]MTEE_Keymaster_Serivice(24) return handle:905, outputsize:0, ret:-38
+[  685.462497] -(0)[20213:apps.mediashell]Unhandled debug exception: aarch32 BKPT (0xe0000000) at 0x00000000e9578000
+[  685.465077] (3)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x00] SEQ[0] SET[1] LEN[32]
+[  685.465191] (2)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[204] LEN[16]
+[  685.465207] (2)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[205] LEN[16]
+[  685.465261] (3)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x0F] SEQ[53] SET[1] LEN[332]
+[  685.465358] (3)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[54] SET[1] LEN[600]
+[  685.465427] (3)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[55] SET[1] LEN[1320]
+[  685.465476] (3)[409:hif_thread][wlan][409]nicTxCmd:(INIT INFO) TX CMD: ID[0x49] SEQ[56] SET[1] LEN[560]
+[  685.465554] (3)[409:hif_thread][wlan][409]halSetFWOwn:(INIT STATE) FW OWN Skipped due to pending INT
+[  685.479019] -(3)[715:hci_thread]alarmtimer_enqueue, 1073741824000000000
+[  685.480778] (1)[408:main_thread][wlan][408]nicRxProcessEventPacket:(NIC INFO) RX EVENT: ID[0x07] SEQ[206] LEN[16]
+[  685.481742] (2)[409:hif_thread][wlan][409]halSetFWOwn:(INIT INFO) FW OWN
+[  686.100728] (3)[20300:app_process32]Dump cpuinfo
+[  686.480455] (3)[20300:main]Dump cpuinfo
+[  688.200061] (0)[1:init]init: Untracked pid 20311 exited with status 0
+[  688.254072] (0)[6:kworker/u8:0]binder: undelivered transaction 714082, process died.
+[  688.254107] (0)[6:kworker/u8:0]binder: undelivered transaction 714083, process died.
+[  688.254159] (0)[6:kworker/u8:0]binder: undelivered transaction 714080, process died.
+[  688.395400] (1)[220:logd.auditd]type=1400 audit(1262305030.284:2441): avc: denied { getattr } for pid=20013 comm="crash_dump32" path="/oem/app/com.google.android.apps.mediashell/app.apk" dev="mmcblk0p27" ino=71 scontext=u:r:crash_dump:s0:c512,c768 tcontext=u:object_r:oemfs:s0 tclass=file permissive=1
+[  688.395444] (1)[220:logd.auditd]type=1400 audit(1262305042.520:2442): avc: denied { write } for pid=226 comm="sh" name="dmesg.txt" dev="mmcblk0p29" ino=131386 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  688.395595] (1)[220:logd.auditd]type=1400 audit(1262305042.520:2442): avc: denied { write } for pid=226 comm="sh" name="dmesg.txt" dev="mmcblk0p29" ino=131386 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  688.395615] (1)[220:logd.auditd]type=1400 audit(1262305042.520:2443): avc: denied { open } for pid=226 comm="sh" path="/data/clockdiag/dmesg.txt" dev="mmcblk0p29" ino=131386 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  688.399102] (0)[20312:apps.mediashell]Dump cpuinfo
+[  688.416338] (1)[20329:dmesg]Dump cpuinfo
+[  688.420611] (2)[220:logd.auditd]type=1400 audit(1262305042.520:2443): avc: denied { open } for pid=226 comm="sh" path="/data/clockdiag/dmesg.txt" dev="mmcblk0p29" ino=131386 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  688.420643] (2)[220:logd.auditd]type=1400 audit(1262305042.544:2444): avc: denied { ioctl } for pid=20329 comm="dmesg" path="/data/clockdiag/dmesg.txt" dev="mmcblk0p29" ino=131386 ioctlcmd=5401 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  688.421625] (2)[220:logd.auditd]type=1400 audit(1262305042.544:2444): avc: denied { ioctl } for pid=20329 comm="dmesg" path="/data/clockdiag/dmesg.txt" dev="mmcblk0p29" ino=131386 ioctlcmd=5401 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+[  688.421657] (2)[220:logd.auditd]type=1400 audit(1262305042.544:2445): avc: denied { read } for pid=20329 comm="dmesg" name="kmsg" dev="tmpfs" ino=1580 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[  688.421767] (2)[220:logd.auditd]type=1400 audit(1262305042.544:2445): avc: denied { read } for pid=20329 comm="dmesg" name="kmsg" dev="tmpfs" ino=1580 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[  688.421786] (2)[220:logd.auditd]type=1400 audit(1262305042.544:2446): avc: denied { open } for pid=20329 comm="dmesg" path="/dev/kmsg" dev="tmpfs" ino=1580 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[  688.421880] (2)[220:logd.auditd]type=1400 audit(1262305042.544:2446): avc: denied { open } for pid=20329 comm="dmesg" path="/dev/kmsg" dev="tmpfs" ino=1580 scontext=u:r:shell:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[  688.421903] (2)[220:logd.auditd]type=1400 audit(1262305042.544:2447): avc: denied { syslog_read } for pid=20329 comm="dmesg" scontext=u:r:shell:s0 tcontext=u:r:kernel:s0 tclass=system permissive=1

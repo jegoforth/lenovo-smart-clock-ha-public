@@ -1,0 +1,60 @@
+4916-01-01 00:13:23.884 D/rpmb    (  295): AuthRead
+4917-01-01 00:13:23.884 D/rpmb    (  295): EmmcRpmbAuthRead: write_multiple_block, then read_multiple_block
+4918-01-01 00:13:23.884 E/KM_UREE (  212): Excute Command Error: Unknown error.
+4919:01-01 00:13:23.890 W/System.err(13397): java.lang.RuntimeException: Failed to load factory credentials!
+4920-01-01 00:13:23.891 W/System.err(13397): 	at com.google.android.apps.cast.ClientAuthCredsAndroidThingsKeystore.handleCredentialLoadFailure(ClientAuthCredsAndroidThingsKeystore.java:98)
+4921-01-01 00:13:23.891 W/System.err(13397): 	at com.google.android.apps.cast.ClientAuthCredsAndroidThingsKeystore.<init>(ClientAuthCredsAndroidThingsKeystore.java:77)
+4922-01-01 00:13:23.891 W/System.err(13397): 	at com.google.android.apps.mediashell.ClientAuthCredsAndroidThings.initializeClientAuthCreds(ClientAuthCredsAndroidThings.java:21)
+4923-01-01 00:13:23.891 W/System.err(13397): 	at J.N.M9iLjy6T(Native Method)
+4924-01-01 00:13:23.891 W/System.err(13397): 	at org.chromium.base.natives.GEN_JNI.org_chromium_content_browser_BrowserStartupControllerImpl_flushStartupTasks(GEN_JNI.java:849)
+4925-01-01 00:13:23.891 W/System.err(13397): 	at org.chromium.content.browser.BrowserStartupControllerImplJni.flushStartupTasks(BrowserStartupControllerImplJni.java:33)
+4926-01-01 00:13:23.891 W/System.err(13397): 	at org.chromium.content.browser.BrowserStartupControllerImpl.flushStartupTasks(BrowserStartupControllerImpl.java:319)
+4927-01-01 00:13:23.891 W/System.err(13397): 	at org.chromium.content.browser.BrowserStartupControllerImpl.startBrowserProcessesSync(BrowserStartupControllerImpl.java:271)
+4928-01-01 00:13:23.891 W/System.err(13397): 	at org.chromium.chromecast.shell.CastBrowserHelper.initializeBrowser(CastBrowserHelper.java:52)
+4929-01-01 00:13:23.891 W/System.err(13397): 	at com.google.android.apps.cast.manager.CastManagerService.onBind(CastManagerService.java:33)
+4930-01-01 00:13:23.891 W/System.err(13397): 	at android.app.ActivityThread.handleBindService(ActivityThread.java:3366)
+4931-01-01 00:13:23.891 W/System.err(13397): 	at android.app.ActivityThread.-wrap2(Unknown Source:0)
+4932-01-01 00:13:23.891 W/System.err(13397): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1682)
+4933-01-01 00:13:23.891 W/System.err(13397): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+4934-01-01 00:13:23.891 W/System.err(13397): 	at android.os.Looper.loop(Looper.java:164)
+4935-01-01 00:13:23.891 W/System.err(13397): 	at android.app.ActivityThread.main(ActivityThread.java:6494)
+4936-01-01 00:13:23.891 W/System.err(13397): 	at java.lang.reflect.Method.invoke(Native Method)
+4937-01-01 00:13:23.891 W/System.err(13397): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:438)
+4938-01-01 00:13:23.891 W/System.err(13397): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:807)
+4939-01-01 00:13:23.892 W/System.err(13397): Caused by: java.security.KeyStoreException: android.security.KeyStoreException: Invalid argument
+4940-01-01 00:13:23.892 W/System.err(13397): 	at com.google.android.things.credentials.FactoryCredentialsManager.installCredentials(FactoryCredentialsManager.java:223)
+4941-01-01 00:13:23.892 W/System.err(13397): 	at com.google.android.apps.cast.ClientAuthCredsAndroidThingsKeystore.<init>(ClientAuthCredsAndroidThingsKeystore.java:73)
+4942-01-01 00:13:23.892 W/System.err(13397): 	... 17 more
+4943-01-01 00:13:23.892 W/System.err(13397): Caused by: android.security.KeyStoreException: Invalid argument
+4944-01-01 00:13:23.892 W/System.err(13397): 	at android.security.KeyStore.getKeyStoreException(KeyStore.java:707)
+--
+5734-01-01 00:13:27.451 D/BluetoothGattServer(13511): onServerRegistered() - status=0 serverIf=4
+5735-01-01 00:13:27.451 D/rpmb    (  295): EmmcRpmbAuthRead: write_multiple_block, then read_multiple_block
+5736-01-01 00:13:27.452 E/KM_UREE (  212): Excute Command Error: Unknown error.
+5737:01-01 00:13:27.456 W/System.err(13511): java.lang.RuntimeException: Failed to load factory credentials!
+5738-01-01 00:13:27.456 W/System.err(13511): 	at com.google.android.apps.cast.ClientAuthCredsAndroidThingsKeystore.handleCredentialLoadFailure(ClientAuthCredsAndroidThingsKeystore.java:98)
+5739-01-01 00:13:27.456 W/System.err(13511): 	at com.google.android.apps.cast.ClientAuthCredsAndroidThingsKeystore.<init>(ClientAuthCredsAndroidThingsKeystore.java:77)
+5740-01-01 00:13:27.456 W/System.err(13511): 	at com.google.android.apps.mediashell.ClientAuthCredsAndroidThings.initializeClientAuthCreds(ClientAuthCredsAndroidThings.java:21)
+5741-01-01 00:13:27.456 W/System.err(13511): 	at J.N.M9iLjy6T(Native Method)
+5742-01-01 00:13:27.456 W/System.err(13511): 	at org.chromium.base.natives.GEN_JNI.org_chromium_content_browser_BrowserStartupControllerImpl_flushStartupTasks(GEN_JNI.java:849)
+5743-01-01 00:13:27.456 W/System.err(13511): 	at org.chromium.content.browser.BrowserStartupControllerImplJni.flushStartupTasks(BrowserStartupControllerImplJni.java:33)
+5744-01-01 00:13:27.456 W/System.err(13511): 	at org.chromium.content.browser.BrowserStartupControllerImpl.flushStartupTasks(BrowserStartupControllerImpl.java:319)
+5745-01-01 00:13:27.456 W/System.err(13511): 	at org.chromium.content.browser.BrowserStartupControllerImpl.startBrowserProcessesSync(BrowserStartupControllerImpl.java:271)
+5746-01-01 00:13:27.456 W/System.err(13511): 	at org.chromium.chromecast.shell.CastBrowserHelper.initializeBrowser(CastBrowserHelper.java:52)
+5747-01-01 00:13:27.456 W/System.err(13511): 	at com.google.android.apps.cast.manager.CastManagerService.onBind(CastManagerService.java:33)
+5748-01-01 00:13:27.457 W/System.err(13511): 	at android.app.ActivityThread.handleBindService(ActivityThread.java:3366)
+5749-01-01 00:13:27.457 W/System.err(13511): 	at android.app.ActivityThread.-wrap2(Unknown Source:0)
+5750-01-01 00:13:27.457 W/System.err(13511): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1682)
+5751-01-01 00:13:27.457 W/System.err(13511): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+5752-01-01 00:13:27.457 W/System.err(13511): 	at android.os.Looper.loop(Looper.java:164)
+5753-01-01 00:13:27.457 W/System.err(13511): 	at android.app.ActivityThread.main(ActivityThread.java:6494)
+5754-01-01 00:13:27.457 W/System.err(13511): 	at java.lang.reflect.Method.invoke(Native Method)
+5755-01-01 00:13:27.457 W/System.err(13511): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:438)
+5756-01-01 00:13:27.457 W/System.err(13511): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:807)
+5757-01-01 00:13:27.457 W/System.err(13511): Caused by: java.security.KeyStoreException: android.security.KeyStoreException: Invalid argument
+5758-01-01 00:13:27.457 W/System.err(13511): 	at com.google.android.things.credentials.FactoryCredentialsManager.installCredentials(FactoryCredentialsManager.java:223)
+5759-01-01 00:13:27.457 W/System.err(13511): 	at com.google.android.apps.cast.ClientAuthCredsAndroidThingsKeystore.<init>(ClientAuthCredsAndroidThingsKeystore.java:73)
+5760-01-01 00:13:27.457 W/System.err(13511): 	... 17 more
+5761-01-01 00:13:27.457 W/System.err(13511): Caused by: android.security.KeyStoreException: Invalid argument
+5762-01-01 00:13:27.457 W/System.err(13511): 	at android.security.KeyStore.getKeyStoreException(KeyStore.java:707)
+--

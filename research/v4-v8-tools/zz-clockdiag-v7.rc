@@ -1,0 +1,10 @@
+# clockdiag: debug logging + LAN root shell (port 2323) + fallback Wi-Fi bring-up
+service clockdiag /system/bin/sh /system/etc/clockdiag.sh
+    user root
+    group root
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on post-fs-data
+    start clockdiag

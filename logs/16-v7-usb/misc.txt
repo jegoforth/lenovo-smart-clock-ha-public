@@ -1,0 +1,101 @@
+/dev/root / ext4 ro,seclabel,relatime,data=ordered 0 0
+tmpfs /dev tmpfs rw,seclabel,nosuid,relatime,mode=755 0 0
+devpts /dev/pts devpts rw,seclabel,relatime,mode=600 0 0
+proc /proc proc rw,relatime,gid=3009,hidepid=2 0 0
+sysfs /sys sysfs rw,seclabel,relatime 0 0
+selinuxfs /sys/fs/selinux selinuxfs rw,relatime 0 0
+tmpfs /mnt tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,mode=755,gid=1000 0 0
+none /acct cgroup rw,relatime,cpuacct 0 0
+none /dev/memcg cgroup rw,relatime,memory 0 0
+debugfs /sys/kernel/debug debugfs rw,seclabel,relatime,mode=755 0 0
+none /config configfs rw,relatime 0 0
+none /dev/cpuctl cgroup rw,relatime,cpu 0 0
+pstore /sys/fs/pstore pstore rw,seclabel,relatime 0 0
+/dev/block/platform/bootdevice/by-name/vendor_a /vendor ext4 ro,seclabel,relatime,data=ordered 0 0
+/dev/block/platform/bootdevice/by-name/userdata /data ext4 rw,seclabel,nosuid,nodev,noatime,discard,noauto_da_alloc,data=ordered 0 0
+/dev/block/platform/bootdevice/by-name/factory /mnt/product/factory ext4 ro,context=u:object_r:factoryfs:s0,nosuid,nodev,noexec,relatime,block_validity,discard,delalloc,barrier,user_xattr 0 0
+/dev/block/platform/bootdevice/by-name/oem_a /oem ext4 ro,seclabel,nosuid,nodev,relatime,block_validity,delalloc,barrier,user_xattr 0 0
+tmpfs /storage tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,mode=755,gid=1000 0 0
+tracefs /sys/kernel/debug/tracing tracefs rw,seclabel,relatime 0 0
+adb /dev/usb-ffs/adb functionfs rw,relatime 0 0
+/data/media /mnt/runtime/default/emulated sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=1015,multiuser,mask=6,derive_gid 0 0
+/data/media /storage/emulated sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=1015,multiuser,mask=6,derive_gid 0 0
+/data/media /mnt/runtime/read/emulated sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=9997,multiuser,mask=23,derive_gid 0 0
+/data/media /mnt/runtime/write/emulated sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=9997,multiuser,mask=7,derive_gid 0 0
+/dev/block/vold/public:8,1 /mnt/media_rw/5578-C318 vfat rw,dirsync,nosuid,nodev,noexec,noatime,uid=1023,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0
+/mnt/media_rw/5578-C318 /mnt/runtime/default/5578-C318 sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=1015,mask=6 0 0
+/mnt/media_rw/5578-C318 /storage/5578-C318 sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=1015,mask=6 0 0
+/mnt/media_rw/5578-C318 /mnt/runtime/read/5578-C318 sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=9997,mask=18 0 0
+/mnt/media_rw/5578-C318 /mnt/runtime/write/5578-C318 sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=9997,mask=18 0 0
+
+total 40
+drwxrwx---  5 wifi   wifi   4096 2010-01-01 00:06 .
+drwxrwx--t 40 system misc   4096 2010-01-01 00:13 ..
+-rw-------  1 system system  236 2010-01-01 00:06 WifiConfigStore.xml
+-rw-rw----  1 wifi   wifi     21 2010-01-01 00:14 entropy.bin
+drwxrwx---  2 wifi   wifi   4096 2010-01-01 00:13 hostapd
+-rw-rw----  1 wifi   wifi    305 2010-01-01 00:14 p2p_supplicant.conf
+drwxrwx---  2 wifi   wifi   4096 2010-01-01 00:06 sockets
+-rw-------  1 system system   46 2010-01-01 00:14 softap.conf
+drwxrwx---  2 wifi   wifi   4096 2010-01-01 00:13 wpa_supplicant
+-rw-rw----  1 wifi   wifi    305 2010-01-01 00:14 wpa_supplicant.conf
+
+ifb0
+ifb1
+ip6tnl0
+lo
+sit0
+tunl0
+wlan0
+ls: /dev/wmtWifi: No such file or directory
+
+total 0
+drwxr-xr-x  4 root root        980 2010-01-01 00:14 .
+drwxr-xr-x 17 root root       1960 2010-01-01 00:05 ..
+brw-------  1 root root   253,   0 2010-01-01 00:05 dm-0
+brw-------  1 root root     7,   0 2010-01-01 00:05 loop0
+brw-------  1 root root     7,   1 2010-01-01 00:05 loop1
+brw-------  1 root root     7,   2 2010-01-01 00:05 loop2
+brw-------  1 root root     7,   3 2010-01-01 00:05 loop3
+brw-------  1 root root     7,   4 2010-01-01 00:05 loop4
+brw-------  1 root root     7,   5 2010-01-01 00:05 loop5
+brw-------  1 root root     7,   6 2010-01-01 00:05 loop6
+brw-------  1 root root     7,   7 2010-01-01 00:05 loop7
+brw-------  1 root root   179,   0 2010-01-01 00:05 mmcblk0
+brw-------  1 root root   179,  32 2010-01-01 00:05 mmcblk0boot0
+brw-------  1 root root   179,  64 2010-01-01 00:05 mmcblk0boot1
+brw-------  1 root root   179,   1 2010-01-01 00:05 mmcblk0p1
+brw-------  1 root root   179,  10 2010-01-01 00:05 mmcblk0p10
+brw-------  1 root root   179,  11 2010-01-01 00:05 mmcblk0p11
+brw-------  1 root root   179,  12 2010-01-01 00:05 mmcblk0p12
+brw-------  1 root root   179,  13 2010-01-01 00:05 mmcblk0p13
+brw-------  1 root root   179,  14 2010-01-01 00:05 mmcblk0p14
+brw-------  1 root root   179,  15 2010-01-01 00:05 mmcblk0p15
+brw-------  1 root root   179,  16 2010-01-01 00:05 mmcblk0p16
+brw-------  1 root root   179,  17 2010-01-01 00:05 mmcblk0p17
+brw-------  1 root root   179,  18 2010-01-01 00:05 mmcblk0p18
+brw-------  1 root root   179,  19 2010-01-01 00:05 mmcblk0p19
+brw-------  1 root root   179,   2 2010-01-01 00:05 mmcblk0p2
+brw-------  1 root root   179,  20 2010-01-01 00:05 mmcblk0p20
+brw-------  1 root root   179,  21 2010-01-01 00:05 mmcblk0p21
+brw-------  1 root root   179,  22 2010-01-01 00:05 mmcblk0p22
+brw-------  1 root root   179,  23 2010-01-01 00:05 mmcblk0p23
+brw-------  1 root root   179,  24 2010-01-01 00:05 mmcblk0p24
+brw-------  1 root root   179,  25 2010-01-01 00:05 mmcblk0p25
+brw-------  1 root root   179,  26 2010-01-01 00:05 mmcblk0p26
+brw-------  1 root root   179,  27 2010-01-01 00:05 mmcblk0p27
+brw-------  1 root root   179,  28 2010-01-01 00:05 mmcblk0p28
+brw-------  1 root root   179,  29 2010-01-01 00:05 mmcblk0p29
+brw-------  1 root root   179,   3 2010-01-01 00:06 mmcblk0p3
+brw-------  1 root root   179,   4 2010-01-01 00:05 mmcblk0p4
+brw-------  1 root root   179,   5 2010-01-01 00:05 mmcblk0p5
+brw-------  1 root root   179,   6 2010-01-01 00:05 mmcblk0p6
+brw-------  1 root root   179,   7 2010-01-01 00:05 mmcblk0p7
+brw-------  1 root root   179,   8 2010-01-01 00:05 mmcblk0p8
+brw-------  1 root root   179,   9 2010-01-01 00:05 mmcblk0p9
+brw-rw----  1 root system 179,  96 2010-01-01 00:05 mmcblk0rpmb
+drwxr-xr-x  3 root root         80 2010-01-01 00:05 platform
+brw-------  1 root root     8,   0 2010-01-01 00:14 sda
+brw-------  1 root root     8,   1 2010-01-01 00:14 sda1
+drwx------  2 root root         80 2010-01-01 00:14 vold
+brw-------  1 root root   254,   0 2010-01-01 00:05 zram0

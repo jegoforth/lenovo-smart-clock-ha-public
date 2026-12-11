@@ -4,7 +4,11 @@ Goal: repurpose a **Lenovo Smart Clock (1st gen, CD-24501F)** as a local Home As
 voice satellite / display. The approach follows [techo5](https://github.com/HuskerMinion/techo5)
 and [techo5-dot](https://github.com/HuskerMinion/techo5-dot), which did the same for Echo devices.
 
-**Status: research / identification. Nothing has been flashed.**
+**Status (2026-12-11): working HA voice satellite on modified Android.** AVB is permanently unlocked;
+slot A runs a modified Android 8.1 system (rebuilt dm-verity hashtree, permissive SELinux, adb over
+Wi-Fi) with the [Ava](https://github.com/brownard/Ava) ESPHome-protocol satellite app, added to Home
+Assistant and confirmed working (wake word, mics, speaker, TTS). This is an interim stepping stone:
+the goal remains a TECHO5-style native Linux build (Alpine + native satellite daemon).
 
 ## Hardware
 
@@ -32,9 +36,17 @@ and [techo5-dot](https://github.com/HuskerMinion/techo5-dot), which did the same
 | 11 | 2026-12-09 | USB port drives VBUS in host mode (the back-feed) + slot B unbootable = AVB failure; unified DTB-peripheral + vbmeta-disable plan | [docs/11-usb-mode-and-slotb.md](docs/11-usb-mode-and-slotb.md) |
 | 10 | 2026-12-09 | Recovery-ADB test blocked: slot B marked unbootable (fell back to A); **USB VBUS back-feed hazard** w/ adapter+A-to-A cable | [docs/10-recovery-adb.md](docs/10-recovery-adb.md) |
 | 9 | 2026-12-09 | Phase 1 plan: recovery-mode adb shell over USB (stock kernel); test image built, not flashed | [docs/09-phase1-plan.md](docs/09-phase1-plan.md) |
+| 13 | 2026-12-10 | No-UART options; ADB over Wi-Fi recommended | [docs/13-no-uart-options.md](docs/13-no-uart-options.md) |
+| 14 | 2026-12-10 | net-adb v1/v2 flashed; adbd TCP not up | [docs/14-netadb-flash-v1-v2-and-v3-plan.md](docs/14-netadb-flash-v1-v2-and-v3-plan.md) |
+| 15 | 2026-12-10/11 | AVB at-vboot unlock (permanent); debug-v2 hang = unsupported `root=PARTLABEL`; v3 fixes it | [docs/15-avb-unlock-and-boot-a-debug.md](docs/15-avb-unlock-and-boot-a-debug.md) |
+| 16 | 2026-12-11 | Real blocker: dm-verity hashtree; rebuilt it (v4–v8); full Android boot, Wi-Fi, root + adb; hardware survey | [docs/16-verity-hashtree-v4-v8-network.md](docs/16-verity-hashtree-v4-v8-network.md) |
+| 17 | 2026-12-11 | Ava v0.6.2 installed, added to HA as ESPHome satellite; voice pipeline confirmed end to end | (this README; audio-path capture in docs/17, TECHO5 port plan in docs/18 — in progress) |
 
 ## Safety rules for this project
 
 - Back up everything that can be read before writing anything.
 - Read-only queries first (`fastboot getvar`, `adb shell getprop`).
 - Never `oem unlock`, `flash` or `erase` without a written plan and a working backup.
+
+- Any edit to `system_a` needs the dm-verity hashtree rebuilt and the new root hash put in `vbmeta_a` (see docs/16).
+- Never have wall power and the A-to-A USB cable connected while Linux/Android is running (VBUS back-feed).

@@ -66,6 +66,15 @@ Undo: re-flash `boot_a.bin` (stock) the same way; recovery path via `set_active 
 - `fastboot flash boot_a boot_a-debug-v3.bin` → OKAY (12,526 KB; the "super" probe error is harmless).
 - `fastboot set_active a` → OKAY; `fastboot reboot` → OKAY.
 - ~3 min later: `adb devices` empty; clock is **back in fastboot** (different from v2's dark hang).
-- Open question: the reboot was done with only the USB-A cable attached. Per the hardware notes, USB
-  alone doesn't fully power the clock on some paths, so LK may fall back to fastboot for that reason
-  rather than because of the image. Next test is a wall-power-only boot (USB unplugged).
+- Clock was on wall power throughout (USB does not power it), so power is not the cause.
+- Read-only getvar afterwards: `slot-retry-count:a 0`, `slot-unbootable:a yes`, `slot-successful:a no`.
+
+### Interpretation
+v2 hung forever in the kernel (`rootwait` on an unparseable root), which never burns retries.
+v3 burned all of slot A's retries, so each attempt **booted and then rebooted**: the kernel got past
+the root mount and something later reset it. On Android 8.1 a fatal `init` error reboots into the
+bootloader, which fits. Most likely suspects, in order:
+1. fstab mounts `/` , `/vendor`, `/oem` with the `avb` flag. With AVB unlocked, LK probably no longer
+   passes `androidboot.vbmeta.*`, so fs_mgr's AVB setup fails and init aborts.
+2. Something in the `system_a-root-v1` modifications (sepolicy/props) failing in init.
+Not a signature refusal: the image was accepted and retries were consumed.

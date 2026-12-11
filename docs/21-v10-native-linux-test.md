@@ -68,3 +68,9 @@ stick or the network:
 `system_a-v11-linuxtest.bin` sha256 `9f08aecdb40cf73ae4cf1a1137b223e38937f5755cf5f38317b47ec596e922d1`
 (verity root `7fba6d3428b5e3b1def434034b2267a1d256c295`), `vbmeta_a-v11.bin` sha256
 `357d15af47fa08bc702e1979c041bff903994a8cab95d2f246434a62396b1ce8`.
+
+Checked before flashing v11: userdata is **not** encrypted on this clock. The fstab line is
+`encryptable=<metadata>` (optional full-disk encryption, never turned on), not `fileencryption=`,
+and Android reports `ro.crypto.state=unencrypted` with `ro.crypto.type` empty. So
+`/data/misc/wifi/WifiConfigStore.xml` is plain text on disk. v11 mounts userdata with `ro,noload`,
+so there is no journal replay and no write even after a power cut.

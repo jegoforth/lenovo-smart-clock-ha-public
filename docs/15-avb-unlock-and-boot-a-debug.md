@@ -59,3 +59,13 @@ Undo: re-flash `boot_a.bin` (stock) the same way; recovery path via `set_active 
   `androidboot.vbmeta.*` properties after the AVB unlock, fs_mgr may refuse to mount vendor and
   init will stop there. That would show as dots, not a dark screen — progress, and the UART
   console (adapter arrives Sat 2026-12-12) is the right tool to confirm it.
+
+## Flash of debug-v3 (2026-12-11 ~01:28 UTC, Eric approved in thread)
+- Pre-checks: v3 SHA256 matched; one device `<serial>`; current-slot `a`; `avb-locked: 0`,
+  `bootloader-locked: 1` (Android Things lock flag; v2 also flashed fine with it set).
+- `fastboot flash boot_a boot_a-debug-v3.bin` → OKAY (12,526 KB; the "super" probe error is harmless).
+- `fastboot set_active a` → OKAY; `fastboot reboot` → OKAY.
+- ~3 min later: `adb devices` empty; clock is **back in fastboot** (different from v2's dark hang).
+- Open question: the reboot was done with only the USB-A cable attached. Per the hardware notes, USB
+  alone doesn't fully power the clock on some paths, so LK may fall back to fastboot for that reason
+  rather than because of the image. Next test is a wall-power-only boot (USB unplugged).

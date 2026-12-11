@@ -42,3 +42,29 @@ Images (not in the repo): `system_a-v10-linuxtest.bin` sha256
 
 Each Linux boot uses one of slot A's 7 boot attempts (nothing marks it successful); flashing back
 resets them with `set_active a` + `reboot-bootloader`.
+
+## Result (2026-12-11, 17:22–17:33 UTC)
+- Flashed, booted twice (the second time with the USB stick already in). No Lenovo logo was seen on
+  the second boot, the clock never joined Wi-Fi (router and LAN scan agree), the stick's activity
+  light never lit and the stick has no `linuxtest/` folder.
+- Back in fastboot, slot A had **5** of 7 tries left: only the two power-ons were counted. This
+  kernel reboots at once on a panic (`CONFIG_PANIC_TIMEOUT=-1`), so a failed `/init` would have
+  boot-looped and used up the tries. The kernel most likely ran v10's `/init`, which then never saw
+  the USB stick. Without the stick it had no Wi-Fi credentials, so no network either.
+- Also missed: the Wi-Fi driver loads `TxPwrLimit_MT76x8.dat` (vendor `/firmware`), not in v10.
+- Restored v9b (slot A back to 7 tries): Panel, HA pairing and the custom wake word returned at 17:34.
+
+## v11 (built, not flashed)
+[research/v11/init](../research/v11/init) fixes the above and makes progress visible without the
+stick or the network:
+1. the screen backlight flashes 3 times as soon as `/init` runs;
+2. one chime (2 s, 1 kHz, quiet) through the speaker using the route from docs/17;
+3. Wi-Fi credentials come from Android's own saved networks: userdata is mounted read-only with
+   `noload` (no journal replay, nothing written). The stick is optional, with a 20 s wait;
+4. all vendor firmware (including `TxPwrLimit_MT76x8.dat`);
+5. two chimes when wlan0 gets an address; SSH (key only) as before; every step also goes to the
+   kernel log.
+
+`system_a-v11-linuxtest.bin` sha256 `9f08aecdb40cf73ae4cf1a1137b223e38937f5755cf5f38317b47ec596e922d1`
+(verity root `7fba6d3428b5e3b1def434034b2267a1d256c295`), `vbmeta_a-v11.bin` sha256
+`357d15af47fa08bc702e1979c041bff903994a8cab95d2f246434a62396b1ce8`.

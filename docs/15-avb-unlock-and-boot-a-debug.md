@@ -4,8 +4,9 @@
 handoff; step 4 onward is offline analysis on the PC (no device writes).
 
 ## What happened (from the handoff)
-1. `fastboot oem at-unlock-vboot` with the leaked Android Things "at-vboot" credential
-   (`<unlock tool from XDA thread>` + `<credentials from XDA thread>`) succeeded ~2026-12-10 late evening.
+1. AVB ("at-vboot") unlock done with the method and files from the XDA thread
+   [Lenovo Smart Clock (Bootloader/AVB unlock, Firmware, Region Changer, Kernel Source)](https://xdaforums.com/t/lenovo-smart-clock-bootloader-avb-unlock-firmware-region-changer-kernel-source.4130295/).
+   This repo does not include those files; follow the thread for this step. Succeeded ~2026-12-10 late evening.
    `getvar at-vboot-state` → `avb-locked: 0`. **Permanent.**
 2. Flashed `system_a-root-v1.bin` to slot A → hung on Google dots, no adb/Wi-Fi.
 3. Flashed `boot_a-debug-v2.bin` (cmdline fix + serial logging + permissive) → screen dark, no boot.

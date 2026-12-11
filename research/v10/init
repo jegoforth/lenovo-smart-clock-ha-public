@@ -1,0 +1,71 @@
+#!/bin/busybox sh
+# v10 Linux test /init for the Lenovo Smart Clock (gen 1), run by the stock 4.4.95 kernel from system_a.
+# Brings up Wi-Fi with the vendor MT7668 module, starts SSH (key only) and writes logs to the USB stick.
+# Nothing on the eMMC is written: root is read-only (dm-verity), everything else is tmpfs.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+mount -t tmpfs -o mode=0755 dev /dev
+mkdir -p /dev/pts /dev/shm; mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /tmp; mount -t tmpfs tmpfs /var
+mkdir -p /var/log /var/run /var/empty /run/dropbear /mnt/usb /vendor
+mount -t debugfs debugfs /sys/kernel/debug 2>/dev/null
+echo /sbin/mdev > /proc/sys/kernel/hotplug     # also answers firmware requests from the driver
+mdev -s
+L=/run/log.txt
+log() { echo "$(cut -d' ' -f1 /proc/uptime) $*" >> $L; }
+log "v10 init start, kernel $(uname -r)"
+hostname clock-linux
+
+# The USB stick (logs and Wi-Fi credentials). Give USB storage up to 60 s to appear.
+U=""
+for i in $(seq 1 60); do
+  for d in /dev/sda1 /dev/sdb1 /dev/sda /dev/sdb; do
+    [ -b $d ] && mount -t vfat -o rw,noatime $d /mnt/usb 2>>$L && { U=/mnt/usb/linuxtest; break 2; }
+  done
+  sleep 1; mdev -s
+done
+if [ -n "$U" ]; then mkdir -p $U; log "usb stick mounted"; else log "no usb stick"; fi
+save() {
+  [ -n "$U" ] || return
+  cp $L $U/log.txt; dmesg > $U/dmesg.txt; ps > $U/ps.txt 2>&1
+  { ip addr; ip route; iw dev 2>&1; iw dev wlan0 link 2>&1; cat /proc/net/wireless; } > $U/net.txt 2>&1
+  { lsmod; cat /proc/meminfo; cat /proc/cpuinfo; ls -la /dev; ls /sys/class/net; } > $U/sys.txt 2>&1
+  sync
+}
+
+# Firmware for the MT7668 is baked into /lib/firmware; also mount vendor_a read-only for anything else.
+for p in /sys/class/block/*; do
+  grep -q '^PARTNAME=vendor_a$' $p/uevent 2>/dev/null && mount -t ext4 -o ro /dev/$(basename $p) /vendor 2>>$L && log "vendor_a mounted"
+done
+
+# Wi-Fi: the same module Android's wmt_loader inserts (no parameters).
+M=/lib/modules/4.4.95+
+insmod $M/wlan_drv_gen4_mt7668.ko >> $L 2>&1; log "insmod wlan: $?"
+for i in $(seq 1 30); do [ -d /sys/class/net/wlan0 ] && break; sleep 1; done
+log "wlan0 present: $([ -d /sys/class/net/wlan0 ] && echo yes || echo no)"
+ip link set lo up
+ip link set wlan0 up >> $L 2>&1
+if [ -n "$U" ] && [ -f /mnt/usb/clockwifi.txt ]; then
+  SSID=$(sed -n 1p /mnt/usb/clockwifi.txt | tr -d '\r'); PSK=$(sed -n 2p /mnt/usb/clockwifi.txt | tr -d '\r')
+  { echo "ctrl_interface=/run/wpa"; echo "network={"; echo "  ssid=\"$SSID\""; echo "  psk=\"$PSK\""; echo "}"; } > /run/wpa.conf
+  chmod 600 /run/wpa.conf; unset PSK
+  log "wifi credentials read (network name and password not logged)"
+  wpa_supplicant -B -i wlan0 -D nl80211 -c /run/wpa.conf -f /run/wpa.log >> $L 2>&1; log "wpa_supplicant: $?"
+  udhcpc -i wlan0 -b -t 30 -s /usr/share/udhcpc/default.script >> $L 2>&1
+else
+  log "no clockwifi.txt on the stick, Wi-Fi not configured"
+fi
+
+# SSH, key only (the PC's key is in /root/.ssh/authorized_keys). Host key is new each boot.
+dropbear -R -s -g -p 22 >> $L 2>&1; log "dropbear: $?"
+
+# Keep logging. init must never exit.
+n=0
+while true; do
+  n=$((n+1))
+  [ -f /run/wpa.log ] && cp /run/wpa.log $U/wpa.log 2>/dev/null
+  save
+  [ $n -eq 1 ] && log "first log saved"
+  sleep 20
+done

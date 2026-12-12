@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-B="/mnt/c/Users/<user>/Claude projects/lenovo-smart-clock-backup"; O=/root/v4; W=/mnt/c/Users/<user>/AppData/Local/Temp/claude/s/715181691742/scratchpad/v4
+B="${BACKUP:-/path/to/backup}"; O=/root/v4; W=${SCRATCH:-/path/to/scratch}/v4
 cp "$B/system_a-v8-diag.bin" $O/sys8.img
 cp $W/clockdiag-v9b.sh $O/clockdiag8.sh
 cd $O

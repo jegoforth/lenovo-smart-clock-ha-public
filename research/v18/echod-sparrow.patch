@@ -1,0 +1,722 @@
+From 36e68b25f7798401b02a38b02fe5ea82368bd048 Mon Sep 17 00:00:00 2001
+From: clock <clock@localhost>
+Date: Fri, 11 Dec 2026 16:38:29 -0500
+Subject: [PATCH 1/2] echod: Lenovo Smart Clock (sparrow) build, -tags
+ dot,donut,sparrow
+
+---
+ .../internal/feature/portal/here_dot_test.go  |   2 +-
+ .../hardware/buttons/codes_cupcake_test.go    |   2 +-
+ .../hardware/mic/athena_native_test.go        |   2 +-
+ echod/internal/hardware/mic/device_donut.go   |   2 +-
+ echod/internal/hardware/mic/device_sparrow.go |  90 ++++++++
+ .../hardware/mic/near_levels_dot_test.go      |   2 +-
+ .../hardware/mic/near_levels_other_test.go    |   2 +-
+ .../mic/reference_follows_donut_test.go       |   2 +-
+ .../mic/reference_follows_dot_test.go         |   2 +-
+ .../mic/reference_follows_paired_test.go      |   2 +-
+ echod/internal/hardware/mic/replay_test.go    |   2 +-
+ .../internal/hardware/mic/replay_wake_test.go |   2 +-
+ .../hardware/privacy/platform_donut_test.go   |   2 +-
+ .../hardware/speaker/gain_dot_test.go         |   2 +-
+ .../hardware/speaker/idleafter_dot_test.go    |   2 +-
+ .../hardware/speaker/idleafter_other_test.go  |   2 +-
+ .../hardware/speaker/paths_cupcake_test.go    |   2 +-
+ .../internal/hardware/speaker/paths_donut.go  |   2 +-
+ .../hardware/speaker/paths_donut_test.go      |   2 +-
+ .../hardware/speaker/paths_dot_test.go        |   2 +-
+ .../hardware/speaker/paths_radar_dot_test.go  |   2 +-
+ .../hardware/speaker/paths_sparrow.go         | 200 ++++++++++++++++++
+ .../hardware/speaker/untuned_other_test.go    |   2 +-
+ .../speaker/untuned_radar_dot_test.go         |   2 +-
+ echod/internal/layout/board_dot.go            |   2 +-
+ echod/internal/layout/board_notsparrow.go     |   6 +
+ echod/internal/layout/board_sparrow.go        |  21 ++
+ echod/internal/layout/device_dot.go           |   5 +-
+ echod/internal/layout/mac_idme.go             |  11 +-
+ echod/internal/update/arch_donut.go           |   2 +-
+ echod/internal/update/arch_sparrow.go         |   9 +
+ 31 files changed, 364 insertions(+), 26 deletions(-)
+ create mode 100644 echod/internal/hardware/mic/device_sparrow.go
+ create mode 100644 echod/internal/hardware/speaker/paths_sparrow.go
+ create mode 100644 echod/internal/layout/board_notsparrow.go
+ create mode 100644 echod/internal/layout/board_sparrow.go
+ create mode 100644 echod/internal/update/arch_sparrow.go
+
+diff --git a/echod/internal/feature/portal/here_dot_test.go b/echod/internal/feature/portal/here_dot_test.go
+index 7ecef21..eabe2e5 100644
+--- a/echod/internal/feature/portal/here_dot_test.go
++++ b/echod/internal/feature/portal/here_dot_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut && !cannoli
++//go:build (dot && !donut && !cannoli) && !sparrow
+ 
+ package portal
+ 
+diff --git a/echod/internal/hardware/buttons/codes_cupcake_test.go b/echod/internal/hardware/buttons/codes_cupcake_test.go
+index e0f3dc2..afc646f 100644
+--- a/echod/internal/hardware/buttons/codes_cupcake_test.go
++++ b/echod/internal/hardware/buttons/codes_cupcake_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot
++//go:build (dot) && !sparrow
+ 
+ package buttons
+ 
+diff --git a/echod/internal/hardware/mic/athena_native_test.go b/echod/internal/hardware/mic/athena_native_test.go
+index fb80794..4acf648 100644
+--- a/echod/internal/hardware/mic/athena_native_test.go
++++ b/echod/internal/hardware/mic/athena_native_test.go
+@@ -1,4 +1,4 @@
+-//go:build (!dot && !spot && !panel) || donut || cannoli
++//go:build ((!dot && !spot && !panel) || donut || cannoli) && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/mic/device_donut.go b/echod/internal/hardware/mic/device_donut.go
+index 07a7f85..b54fe14 100644
+--- a/echod/internal/hardware/mic/device_donut.go
++++ b/echod/internal/hardware/mic/device_donut.go
+@@ -1,4 +1,4 @@
+-//go:build dot && donut
++//go:build dot && donut && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/mic/device_sparrow.go b/echod/internal/hardware/mic/device_sparrow.go
+new file mode 100644
+index 0000000..a60b1b8
+--- /dev/null
++++ b/echod/internal/hardware/mic/device_sparrow.go
+@@ -0,0 +1,90 @@
++//go:build dot && donut && sparrow
++
++package mic
++
++import (
++	"github.com/HuskerMinion/techo5/echod/internal/lib/alsa"
++)
++
++// The Lenovo Smart Clock (sparrow) capture path: two microphones into a TI TLV320 ADC (I2C bus 1, 0x1b,
++// set up with its reset on GPIO 411 and Lenovo's init table by the image's boot script, not by the
++// kernel), on TDM into the MT8167's AFE, TDM_Capture (hw:0,1). It opens at 48 kHz, S32_LE, two
++// channels (read on the clock, 2026-12-11: both live, floor about -84 dBFS). The playback reference
++// is DL1_AWB_Record (hw:0,3) where it opens, the software reference otherwise.
++const (
++	Channels      = 4
++	CaptureDevice = sparrowMicDevice
++
++	Mics     = 2
++	RefFirst = 2
++	Refs     = 2
++
++	maxMics = 2
++
++	CenterMic = 0
++
++	CancelOnMix = false
++
++	sparrowMicDevice = 1
++	sparrowRefDevice = 3
++	sparrowMicRate   = 48000
++)
++
++// boardReferenceFollows reports whether a silent reference means a silent speaker here
++// (Source.ReferenceFollowsSpeaker): only while the reference is the card's DL1_AWB_Record, the AFE's own
++// copy of what DL1 plays (pairedHardRef). Where that device did not open, the software reference stands
++// in, or nothing does, and a silent one says nothing about the speaker. Not on the Echo Input either:
++// it has no speaker, and what its line out feeds across the room is as the headphone jack is elsewhere.
++func boardReferenceFollows() bool { return pairedHardRef.Load() }
++
++// adcs is empty: the converter has no mixer controls; its gain is its init table's.
++var adcs []string
++
++// donutRefControls are the AFE interconnect from DL1's two channels into AWB's (O05/O06 from I05/I06),
++// the path DL1_AWB_Record records; Fire OS's mixer_paths.xml sets the same at start. Nothing plays on
++// DL2, so its (I07/I08) are let go.
++var donutRefControls = []athenaControl{
++	{"O05 I05 Switch", 1},
++	{"O06 I06 Switch", 1},
++	{"O05 I07 Switch", 0},
++	{"O06 I08 Switch", 0},
++}
++
++var donutKernel = athenaKernel{
++	micDevice:   sparrowMicDevice,
++	micChannels: 2,
++	micFull:     1 << 31,
++	refDevice:   sparrowRefDevice,
++	refName:     "DL1_AWB_Record",
++	refControls: donutRefControls,
++	controls:    nil,
++	softRef:     true,
++	micRates:    []int{sparrowMicRate},
++	refRate:     sparrowMicRate,
++	// 80 ms rings: athena's 30 ms overran here at start and after a reply (unit 1, 2026-10-23). Small
++	// at 16 kHz either way (20 KB and 5 KB), and capture has none of DL1's SRAM trouble.
++	micPeriods: 8,
++	refPeriods: 8,
++}
++
++// boardKernel is the Dot 3's capture, which athenaRunning hands the paired capture.
++var boardKernel = &donutKernel
++
++// MediaService is the init service that holds the capture device on Fire OS.
++const MediaService = "media"
++
++// VendorBeamformer is off: the coefficient sets the daemon reads (lib/subband) are the Dot 2's seven
++// microphones'.
++const VendorBeamformer = false
++
++// vendorBeamformerSkipped is false: this board was never offered it.
++const vendorBeamformerSkipped = false
++
++// resetsOnMute is false until the mute latch has been tried with the capture open.
++func resetsOnMute() bool { return false }
++
++// openDevice is the paired capture: the microphones and the playback reference made into one frame.
++func openDevice() (capture, error) { return openAthena() }
++
++// setBoardGain is false: the gain is the converters' own PGA controls (applyGain).
++func setBoardGain(*alsa.Mixer, int) bool { return false }
+diff --git a/echod/internal/hardware/mic/near_levels_dot_test.go b/echod/internal/hardware/mic/near_levels_dot_test.go
+index 1155240..26b5b5d 100644
+--- a/echod/internal/hardware/mic/near_levels_dot_test.go
++++ b/echod/internal/hardware/mic/near_levels_dot_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut && !cannoli
++//go:build (dot && !donut && !cannoli) && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/mic/near_levels_other_test.go b/echod/internal/hardware/mic/near_levels_other_test.go
+index e489916..6ba5fc3 100644
+--- a/echod/internal/hardware/mic/near_levels_other_test.go
++++ b/echod/internal/hardware/mic/near_levels_other_test.go
+@@ -1,4 +1,4 @@
+-//go:build !dot || donut || cannoli
++//go:build (!dot || donut || cannoli) && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/mic/reference_follows_donut_test.go b/echod/internal/hardware/mic/reference_follows_donut_test.go
+index 4be1338..e6e5ede 100644
+--- a/echod/internal/hardware/mic/reference_follows_donut_test.go
++++ b/echod/internal/hardware/mic/reference_follows_donut_test.go
+@@ -1,4 +1,4 @@
+-//go:build donut || cannoli
++//go:build (donut || cannoli) && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/mic/reference_follows_dot_test.go b/echod/internal/hardware/mic/reference_follows_dot_test.go
+index 81617cb..9eccac8 100644
+--- a/echod/internal/hardware/mic/reference_follows_dot_test.go
++++ b/echod/internal/hardware/mic/reference_follows_dot_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut && !cannoli
++//go:build (dot && !donut && !cannoli) && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/mic/reference_follows_paired_test.go b/echod/internal/hardware/mic/reference_follows_paired_test.go
+index 065ce80..5c3c9ed 100644
+--- a/echod/internal/hardware/mic/reference_follows_paired_test.go
++++ b/echod/internal/hardware/mic/reference_follows_paired_test.go
+@@ -1,4 +1,4 @@
+-//go:build (!dot && !spot && !panel) || donut || cannoli
++//go:build ((!dot && !spot && !panel) || donut || cannoli) && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/mic/replay_test.go b/echod/internal/hardware/mic/replay_test.go
+index 3d829ed..1d44764 100644
+--- a/echod/internal/hardware/mic/replay_test.go
++++ b/echod/internal/hardware/mic/replay_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut
++//go:build (dot && !donut) && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/mic/replay_wake_test.go b/echod/internal/hardware/mic/replay_wake_test.go
+index 3387da8..5f8801e 100644
+--- a/echod/internal/hardware/mic/replay_wake_test.go
++++ b/echod/internal/hardware/mic/replay_wake_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut
++//go:build (dot && !donut) && !sparrow
+ 
+ package mic
+ 
+diff --git a/echod/internal/hardware/privacy/platform_donut_test.go b/echod/internal/hardware/privacy/platform_donut_test.go
+index 89a882c..c9790ba 100644
+--- a/echod/internal/hardware/privacy/platform_donut_test.go
++++ b/echod/internal/hardware/privacy/platform_donut_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && (donut || cannoli)
++//go:build (dot && (donut || cannoli)) && !sparrow
+ 
+ package privacy
+ 
+diff --git a/echod/internal/hardware/speaker/gain_dot_test.go b/echod/internal/hardware/speaker/gain_dot_test.go
+index 8489191..e046cc8 100644
+--- a/echod/internal/hardware/speaker/gain_dot_test.go
++++ b/echod/internal/hardware/speaker/gain_dot_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut && !cannoli
++//go:build (dot && !donut && !cannoli) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/idleafter_dot_test.go b/echod/internal/hardware/speaker/idleafter_dot_test.go
+index 1b925e6..98d7361 100644
+--- a/echod/internal/hardware/speaker/idleafter_dot_test.go
++++ b/echod/internal/hardware/speaker/idleafter_dot_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut && !cannoli
++//go:build (dot && !donut && !cannoli) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/idleafter_other_test.go b/echod/internal/hardware/speaker/idleafter_other_test.go
+index e60cbbd..7a745da 100644
+--- a/echod/internal/hardware/speaker/idleafter_other_test.go
++++ b/echod/internal/hardware/speaker/idleafter_other_test.go
+@@ -1,4 +1,4 @@
+-//go:build !dot || donut || cannoli
++//go:build (!dot || donut || cannoli) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/paths_cupcake_test.go b/echod/internal/hardware/speaker/paths_cupcake_test.go
+index 1e59804..b7c69a0 100644
+--- a/echod/internal/hardware/speaker/paths_cupcake_test.go
++++ b/echod/internal/hardware/speaker/paths_cupcake_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && donut
++//go:build (dot && donut) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/paths_donut.go b/echod/internal/hardware/speaker/paths_donut.go
+index b2c1b05..c33a5ce 100644
+--- a/echod/internal/hardware/speaker/paths_donut.go
++++ b/echod/internal/hardware/speaker/paths_donut.go
+@@ -1,4 +1,4 @@
+-//go:build dot && donut
++//go:build dot && donut && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/paths_donut_test.go b/echod/internal/hardware/speaker/paths_donut_test.go
+index 58957d5..17eb429 100644
+--- a/echod/internal/hardware/speaker/paths_donut_test.go
++++ b/echod/internal/hardware/speaker/paths_donut_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && donut
++//go:build (dot && donut) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/paths_dot_test.go b/echod/internal/hardware/speaker/paths_dot_test.go
+index beff317..0817810 100644
+--- a/echod/internal/hardware/speaker/paths_dot_test.go
++++ b/echod/internal/hardware/speaker/paths_dot_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut && !cannoli
++//go:build (dot && !donut && !cannoli) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/paths_radar_dot_test.go b/echod/internal/hardware/speaker/paths_radar_dot_test.go
+index c96479e..da887d5 100644
+--- a/echod/internal/hardware/speaker/paths_radar_dot_test.go
++++ b/echod/internal/hardware/speaker/paths_radar_dot_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut && !cannoli
++//go:build (dot && !donut && !cannoli) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/paths_sparrow.go b/echod/internal/hardware/speaker/paths_sparrow.go
+new file mode 100644
+index 0000000..5e464e2
+--- /dev/null
++++ b/echod/internal/hardware/speaker/paths_sparrow.go
+@@ -0,0 +1,200 @@
++//go:build dot && donut && sparrow
++
++package speaker
++
++import (
++	"math"
++	"time"
++
++	"github.com/HuskerMinion/techo5/echod/internal/config"
++	"github.com/HuskerMinion/techo5/echod/internal/lib/asp"
++)
++
++// Output is one of the device's audio outputs.
++type Output string
++
++const (
++	OutputSpeaker   Output = "speaker"
++	OutputHeadphone Output = "headphone"
++	// OutputBoth is the speaker and the jack at once, which this board does not do (HasBoth).
++	OutputBoth Output = "both"
++)
++
++// The Lenovo Smart Clock (sparrow) plays DL1 (I05/I06) into the AFE's O03/O04 and over I2S to a TI
++// TAS5805M. Nothing in the kernel drives the amplifier: Lenovo's Android Things app sets it up over I2C
++// (bus 2, 0x2c), and so does the image's boot script before echod starts (research/v17 in the clock's
++// notes). Android's mixer_paths_0.xml defaults are written by that script too; these are the routes
++// the stream needs.
++var initSequence = []kctl{
++	{name: "O03 I05 Switch", level: 1},
++	{name: "O04 I06 Switch", level: 1},
++	{name: "O03 I07 Switch", level: 0},
++	{name: "O04 I08 Switch", level: 0},
++}
++
++var pathSequence = map[Output][]kctl{OutputSpeaker: {}, OutputHeadphone: {}}
++
++// headphoneOff takes the jack's path down when it is left.
++var headphoneOff = []kctl{
++	{name: "HPOUT Mux", value: "OPEN"},
++}
++
++// gainOnPath is false: the amplifier's level is its own DSP's, set once by its init table.
++var gainOnPath = false
++
++// withSpeakerGain is seq unchanged: there is no amplifier level control on this card.
++func withSpeakerGain(seq []kctl, _ Output, _ int) []kctl { return seq }
++
++// speakerGainControls is nothing for the same reason.
++func speakerGainControls(int) []kctl { return nil }
++
++// jackState is the kernel's headphone jack switch: 1 while something is plugged in.
++const jackState = "/sys/class/switch/h2w/state"
++
++// jackPoll is how often the jack switch is sampled.
++const jackPoll = 500 * time.Millisecond
++
++// DetectOutput is always the speaker: the clock has no jack.
++func DetectOutput() Output { return OutputSpeaker }
++
++// VolumeSteps is the number of volume steps; the range is config's.
++const VolumeSteps = config.VolumeSteps
++
++// volumeCurves are the board's volume curves: index is the volume step, value is attenuation in dB.
++//
++// The speaker's low end is its own. The Dot 2's curve, which it started with, has its first step at
++// -33 dB, and through the Dot 3's TAS2770 that was still far from quiet (the user, 2026-10-25, on
++// dot-v1.0.33). So the first step is -55 dB, and the low steps come up 3 to 4 dB at a time to meet the
++// Dot 2's curve at step 12; from there up it is the Dot 2's, smoothed where that one repeats a value.
++// This is the curve the speaker plays by untuned. With the tuning, the unit's own music volume table
++// goes in front of it instead (firstCurves), which also starts at -55 dB.
++//
++// The Echo Input's line out takes the jack's curve for both: it is the same codec output, and a line
++// out drives a speaker that has its own volume, not a speaker of the Echo's own.
++var volumeCurves = dotCurves
++
++// dotCurves are the Echo Dot 3's curves.
++var dotCurves = map[Output][VolumeSteps + 1]float64{
++	OutputSpeaker: {
++		-90, -55, -51, -47, -43, -39, -35, -31, -27, -23,
++		-20, -17, -14, -12, -10, -9, -8, -7, -6, -5,
++		-4.5, -4, -3.5, -3, -2.5, -2, -1.5, -1, -0.5, -0.25, 0,
++	},
++	OutputHeadphone: {
++		-100, -39, -38, -36, -34, -33, -31, -29, -27, -26,
++		-25, -24, -23, -21, -20, -19, -18, -17, -15, -14,
++		-13, -12, -11, -9, -8, -7, -6, -4, -3, -2, 0,
++	},
++}
++
++// mute is the attenuation the curves use for step 0.
++const mute = -90
++
++// gainForStep converts a volume step to a linear gain using the output's curve.
++func gainForStep(out Output, step int) float32 {
++	curve, ok := volumeCurves[out]
++	if !ok {
++		curve = volumeCurves[OutputSpeaker]
++	}
++	step = max(0, min(step, VolumeSteps))
++
++	db := curve[step]
++	if db <= mute {
++		return 0
++	}
++	return float32(math.Pow(10, db/20))
++}
++
++// The playback ring: over 36 KB, always, and inside the quiet margin. The MT8516 AFE driver puts a DL1
++// ring of 36 KB or less in its internal SRAM (mt8167-afe-pcm.c, max_sram_size), mapped as device
++// memory, and zeroing it at the start of the stream (a memset that uses DC ZVA) takes an alignment
++// fault and panics the kernel: a 4096-frame 16-bit ring (16 KB) did exactly that on unit 1, 2026-10-23,
++// three times. The ring also has to stay under HardwareTail (150 ms), and at 48 kHz 16-bit both cannot
++// hold. Both formats below make six periods of 1024 frames at Rate, 128 ms and 48 KB: the speaker's at
++// 96 kHz 16-bit, the jack's at 48 kHz in 32-bit containers.
++const (
++	period  = 1024
++	periods = 6
++)
++
++// DRAMHold is unused here.
++const DRAMHold = ""
++
++// startFull is off: no restart storm has been seen on this board.
++const startFull = false
++
++// softRef is on: the capture uses the card's DL1_AWB_Record where it opens, and otherwise asks for
++// the software reference (echoref.InUse), which this player then feeds.
++const softRef = true
++
++// One format: 48 kHz in 32-bit containers (S24_LE), DL1 alone over I2S. Six periods of 1024 frames
++// are 48 KB, over the AFE's 36 KB SRAM limit, so the ring is in DRAM (see period above); the
++// TAS5805M's init table is the one Lenovo plays 48 kHz through.
++var speakerFormat = cardFormat{rate: Rate, bits: 32, open: []kctl{
++	{name: "O03 I05 Switch", level: 1},
++	{name: "O04 I06 Switch", level: 1},
++	{name: "INT ADDA O03_O04 Switch", level: 0},
++	{name: "I2S O03_O04 Switch", level: 1},
++}}
++
++func formatFor(Output) cardFormat { return speakerFormat }
++
++// MediaService is the init service that owns Android's audio HAL on Fire OS.
++const MediaService = "media"
++
++// AmpSwitch is empty: the TAS2770 has no gate of its own on this card; its digital volume carries the
++// speaker's on and off (pathSequence).
++const AmpSwitch = ""
++
++// MuteSwitch is empty: no separate amplifier mute.
++const MuteSwitch = ""
++
++// idleGate is none: nothing on this card to put to sleep (idle.go).
++var idleGate *ampGate
++
++// mayHaveTAS5805M is false: the TAS5805M here has no kernel driver and no mixer controls to find.
++const mayHaveTAS5805M = false
++
++// OutputBoost is make-up gain on the output.
++const OutputBoost = 1.0
++
++// DriverTuning is off: there is no Fire OS tuning on the clock; the amplifier's DSP carries Lenovo's.
++var DriverTuning = false
++
++// tuningSet is asp.Donut, by name: its directory looks like the Dot 2's to asp.SetFor.
++var tuningSet = &asp.Donut
++
++// firstCurves puts the volume in front of the tuning, where Fire OS has it: the unit's own music volume
++// table, which its AFE.cfg gives the vendor's chain ("music_volTab", read by ownVolumeTable). This copy
++// of unit 1's table is for a unit whose AFE.cfg has none: 0 dB at the top step, so full volume is
++// Fire OS's own, and the tuning's compressor and limiters see the level they were set for.
++var firstCurves = map[string][VolumeSteps + 1]float64{"donut": donutMusicTable}
++
++// donutMusicTable is the Dot 3's music_volTab (AFE.cfg, unit 1, 2026-10-23), with mute for its -200.
++var donutMusicTable = [VolumeSteps + 1]float64{
++	-90, -55, -50, -46, -43, -40, -38, -35, -32, -31,
++	-28, -25, -24, -22, -21, -20, -18, -16, -13, -13,
++	-12, -11, -10, -9, -8, -6, -5, -4, -2, -1, 0,
++}
++
++// builtinMusicRows is empty: no tuning set here chooses its filters by a built-in VolumeCurves.xml row
++// (vendor_volume.go).
++var builtinMusicRows = map[string][VolumeSteps + 1]int{}
++
++// HasJack is whether the device has a headphone jack beside its speaker, and so the Audio output
++// choice: the Dot 3 has one, on the SoC codec. The Echo Input's line out is its only output, so there
++// is nothing to choose (boardPaths).
++var HasJack = false
++
++// HasBoth is whether the speaker and the jack can play at once: not tried, so not offered.
++const HasBoth = false
++
++// PlaybackDevice is MultiMedia1_PLayback, the clock's DL1 (hw:0,4).
++const (
++	PlaybackDevice = 4
++	hwTrimDB       = -10.0
++)
++
++// ownVolumeTable is whether the unit's AFE.cfg volume table is used in place of firstCurves: on the
++// Dot 3, whose AFE.cfg gives its chain one ("music_volTab", as the 2nd gen Shows' do, paths_cronos.go).
++func ownVolumeTable() bool { return false }
+diff --git a/echod/internal/hardware/speaker/untuned_other_test.go b/echod/internal/hardware/speaker/untuned_other_test.go
+index 829c087..2450820 100644
+--- a/echod/internal/hardware/speaker/untuned_other_test.go
++++ b/echod/internal/hardware/speaker/untuned_other_test.go
+@@ -1,4 +1,4 @@
+-//go:build !dot || donut
++//go:build (!dot || donut) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/hardware/speaker/untuned_radar_dot_test.go b/echod/internal/hardware/speaker/untuned_radar_dot_test.go
+index 75bfdfd..6ad880e 100644
+--- a/echod/internal/hardware/speaker/untuned_radar_dot_test.go
++++ b/echod/internal/hardware/speaker/untuned_radar_dot_test.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !donut && !cannoli
++//go:build (dot && !donut && !cannoli) && !sparrow
+ 
+ package speaker
+ 
+diff --git a/echod/internal/layout/board_dot.go b/echod/internal/layout/board_dot.go
+index 2bca5e2..69a106a 100644
+--- a/echod/internal/layout/board_dot.go
++++ b/echod/internal/layout/board_dot.go
+@@ -1,4 +1,4 @@
+-//go:build dot && !cannoli
++//go:build dot && !cannoli && !sparrow
+ 
+ package layout
+ 
+diff --git a/echod/internal/layout/board_notsparrow.go b/echod/internal/layout/board_notsparrow.go
+new file mode 100644
+index 0000000..9c2a14f
+--- /dev/null
++++ b/echod/internal/layout/board_notsparrow.go
+@@ -0,0 +1,6 @@
++//go:build !sparrow
++
++package layout
++
++// Sparrow is whether this is the Lenovo Smart Clock, which has a build of its own (board_sparrow.go).
++func Sparrow() bool { return false }
+diff --git a/echod/internal/layout/board_sparrow.go b/echod/internal/layout/board_sparrow.go
+new file mode 100644
+index 0000000..db22560
+--- /dev/null
++++ b/echod/internal/layout/board_sparrow.go
+@@ -0,0 +1,21 @@
++//go:build dot && donut && sparrow
++
++package layout
++
++// buildBoard is the Lenovo Smart Clock (1st gen, Android Things codename "sparrow") whatever the unit
++// says: its build runs on nothing else. It is built on the Echo Dot 3rd gen's (-tags dot,donut,sparrow):
++// an MT8167, the MT8516's sibling, with the same AFE, the same TDM capture and DL1 playback on the same
++// card layout, on Lenovo's 4.4 kernel. What differs (two microphones, a TAS5805M amplifier that user
++// space sets up, no LED ring) is in files of its own.
++func buildBoard() (board, model, name string) {
++	return boardSparrow, "Lenovo Smart Clock (sparrow)", "Smart Clock"
++}
++
++// Cannoli is never on this build.
++func Cannoli() bool { return false }
++
++// Brownie is never on this build.
++func Brownie() bool { return false }
++
++// Sparrow is whether this is the Lenovo Smart Clock: always, on its own build.
++func Sparrow() bool { return true }
+diff --git a/echod/internal/layout/device_dot.go b/echod/internal/layout/device_dot.go
+index 404c9f4..eaf51c6 100644
+--- a/echod/internal/layout/device_dot.go
++++ b/echod/internal/layout/device_dot.go
+@@ -85,6 +85,9 @@ const (
+ 	radarTypeID   = "A7WXQPH584YP"
+ 	donutTypeID   = "A32DOYMUN6DTXA"
+ 	cupcakeTypeID = "A1JJ0KFC4ZPNJ3"
++
++	// boardSparrow is the Lenovo Smart Clock, on its own build (board_sparrow.go).
++	boardSparrow = "sparrow"
+ )
+ 
+ // Radar is whether this is the Echo 2nd gen.
+@@ -92,7 +95,7 @@ func Radar() bool { return Board == boardRadar }
+ 
+ // Donut is whether this is the Echo Dot 3rd gen's platform (MT8516): the Echo Dot 3rd gen itself, or the
+ // Echo Input, which is the same board without a speaker. Cupcake tells the two apart.
+-func Donut() bool { return Board == boardDonut || Board == boardCupcake }
++func Donut() bool { return Board == boardDonut || Board == boardCupcake || Board == boardSparrow }
+ 
+ // Cupcake is whether this is the Echo Input: the Dot 3's board with a line out in place of the speaker,
+ // one LED in place of the ring and no volume keys.
+diff --git a/echod/internal/layout/mac_idme.go b/echod/internal/layout/mac_idme.go
+index e3df0a0..1e8b361 100644
+--- a/echod/internal/layout/mac_idme.go
++++ b/echod/internal/layout/mac_idme.go
+@@ -6,4 +6,13 @@ import "os"
+ 
+ // readMAC is the address idme recorded at the factory: /proc/idme on Amazon's kernels, idme's area on
+ // the eMMC on TECHO5's mainline ones (readIDME).
+-func readMAC() ([]byte, error) { return readIDME("mac_addr", os.ReadFile) }
++func readMAC() ([]byte, error) {
++	mac, err := readIDME("mac_addr", os.ReadFile)
++	if err != nil && Sparrow() {
++		// No idme on the Lenovo Smart Clock: the Wi-Fi chip's own address, as it is.
++		if b, werr := os.ReadFile("/sys/class/net/wlan0/address"); werr == nil {
++			return b, nil
++		}
++	}
++	return mac, err
++}
+diff --git a/echod/internal/update/arch_donut.go b/echod/internal/update/arch_donut.go
+index 3666c52..689ef73 100644
+--- a/echod/internal/update/arch_donut.go
++++ b/echod/internal/update/arch_donut.go
+@@ -1,4 +1,4 @@
+-//go:build dot && donut
++//go:build dot && donut && !sparrow
+ 
+ package update
+ 
+diff --git a/echod/internal/update/arch_sparrow.go b/echod/internal/update/arch_sparrow.go
+new file mode 100644
+index 0000000..cad1b2a
+--- /dev/null
++++ b/echod/internal/update/arch_sparrow.go
+@@ -0,0 +1,9 @@
++//go:build dot && donut && sparrow
++
++package update
++
++// archSuffix marks the Lenovo Smart Clock's builds. No release carries them, so the updater offers this
++// device nothing rather than the Echo Dot 3's daemon.
++const archSuffix = "-sparrow"
++
++func rootfsArch() string { return arch }
+-- 
+2.53.0
+
+
+From b97cf16bd4480488f299a685ebeb8558ed73cc42 Mon Sep 17 00:00:00 2001
+From: clock <clock@localhost>
+Date: Fri, 11 Dec 2026 16:58:02 -0500
+Subject: [PATCH 2/2] echod: sparrow: only the stop word turns a reply down
+
+---
+ echod/internal/feature/detect/nearmiss.go | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/echod/internal/feature/detect/nearmiss.go b/echod/internal/feature/detect/nearmiss.go
+index f7f850b..76cce01 100644
+--- a/echod/internal/feature/detect/nearmiss.go
++++ b/echod/internal/feature/detect/nearmiss.go
+@@ -1,6 +1,7 @@
+ package detect
+ 
+ import (
++	"github.com/HuskerMinion/techo5/echod/internal/layout"
+ 	"log/slog"
+ 	"sync"
+ 	"time"
+@@ -114,7 +115,9 @@ func (d *ducker) heard(slot int, peak float64) {
+ 	}
+ 	// A reply is the same: "stop" or "Alexa, stop" said over the device's own voice, and a long answer
+ 	// from a language model is the thing most worth stopping (#901).
+-	if (slot == StopSlot || isWakeSlot(slot)) && d.replying() {
++	// On the Lenovo Smart Clock the canceller leaves enough of the reply that the reply itself scores as
++	// a near miss of the wake word, so only the stop word turns a reply down there.
++	if (slot == StopSlot || (isWakeSlot(slot) && !layout.Sparrow())) && d.replying() {
+ 		d.quietReply(slot, peak)
+ 	}
+ 	// The command words are listened for only while music plays, and their near misses are mostly the
+-- 
+2.53.0
+

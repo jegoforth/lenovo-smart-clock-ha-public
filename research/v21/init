@@ -1,0 +1,167 @@
+#!/bin/busybox sh
+# v21 Linux /init: TECHO5 echod as a voice satellite for the Lenovo Smart Clock (gen 1), run by the stock 4.4.95 kernel from system_a.
+# Changes from v10: visible/audible progress signals, Wi-Fi credentials read from Android's own saved
+# networks on userdata (mounted read-only, no journal replay) so the USB stick is optional, all vendor
+# firmware included, every step also written to the kernel log (kept in RAM across a warm reboot).
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+BL=/sys/class/leds/lcd-backlight/brightness
+k() { echo "v21: $*" > /dev/kmsg 2>/dev/null; echo "$(cut -d' ' -f1 /proc/uptime) $*" >> /run/log.txt 2>/dev/null; }
+blink() { for i in $(seq 1 $1); do echo 0 > $BL; sleep 0.3; echo 255 > $BL; sleep 0.3; done; }
+# Signal 1: the backlight pulses slowly (1 s off, 1 s on) for as long as this script runs.
+( while [ ! -f /tmp/stop-pulse ]; do echo 0 > $BL; for c in red green blue; do echo 0 > /sys/class/leds/$c/brightness; done; sleep 1;
+    echo 255 > $BL; for c in red green blue; do echo 255 > /sys/class/leds/$c/brightness; done; sleep 1; done; echo 255 > $BL ) 2>>/run/led.log &
+mount -t tmpfs -o mode=0755 dev /dev
+mkdir -p /dev/pts /dev/shm; mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /run; mount -t tmpfs tmpfs /tmp; mount -t tmpfs tmpfs /var
+mkdir -p /var/log /var/run /var/empty /run/dropbear /run/usb /run/data
+echo /sbin/mdev > /proc/sys/kernel/hotplug
+mdev -s
+k "init running, kernel $(uname -r)"
+hostname clock-linux
+
+# Speaker: the route Android's audio HAL uses (docs/17), then a 2 s quiet 1 kHz tone.
+mixinit() {
+  sed -n '/<path /q; s/.*<ctl name="\([^"]*\)" value="\([^"]*\)".*/\1|\2/p' /vendor/etc/mixer_paths_0.xml |
+    while IFS='|' read -r n v; do tinymix set "$n" "$v" >> /run/mix.log 2>&1 || echo "tinymix failed: $n=$v" >> /run/mix.log; done
+  tinymix set 'O03 I05 Switch' 1 >> /run/mix.log 2>&1; tinymix set 'O04 I06 Switch' 1 >> /run/mix.log 2>&1
+  tinymix contents > /run/mix-after.txt 2>&1
+}
+chime() { tinyplay /usr/share/v11/tone.wav -D 0 -d 4 >> /run/log.txt 2>&1; k "tinyplay hw:0,4: $?"; }
+chime0() { tinyplay /usr/share/v11/tone.wav -D 0 -d 0 >> /run/log.txt 2>&1; k "tinyplay hw:0,0: $?"; }
+
+# Partitions by name.
+part() { for p in /sys/class/block/*; do grep -q "^PARTNAME=$1\$" $p/uevent 2>/dev/null && echo /dev/$(basename $p); done; }
+V=$(part vendor_a); [ -n "$V" ] && { mount -t ext4 -o ro $V /vendor >> /run/log.txt 2>&1 && k "vendor_a mounted" || k "vendor_a mount failed ($V)"; }
+# Userdata: read-write, for echod's own folder (techo5-linux) only; Android's files are only read
+# (Wi-Fi credentials, the Panel's wake word models). Falls back to read-only and a tmpfs /data.
+UD=$(part userdata)
+if [ -n "$UD" ] && mount -t ext4 -o noatime,commit=60 $UD /run/data >> /run/log.txt 2>&1; then
+  mkdir -p /run/data/techo5-linux && mount --bind /run/data/techo5-linux /data && k "userdata rw, /data = techo5-linux"
+else
+  [ -n "$UD" ] && mount -t ext4 -o ro,noload $UD /run/data >> /run/log.txt 2>&1 && k "userdata read-only"
+  mount -t tmpfs -o mode=0755 tmpfs /data; k "/data is tmpfs"
+fi
+
+[ -f /vendor/etc/mixer_paths_0.xml ] && mixinit; k "mixer init done"
+# Speaker amp: TI TAS5805M on I2C bus 2, address 0x2c, set up the way Lenovo's OEM app does it
+# (Lenovo.enableAmplifier): I2S clocks running (silence playing), Hi-Z state, 500 ms, the full init
+# table (DSP coefficients included, ends in play state). Tables extracted from the app: /usr/share/v17.
+T=/usr/share/v17
+tinyplay $T/silence.wav -D 0 -d 4 >/dev/null 2>&1 & SP=$!
+sleep 1
+i2cseq 2 0x2c $T/amp_hiz.bin >> /run/log.txt 2>&1; sleep 0.5
+i2cseq 2 0x2c $T/amp_init.bin >> /run/log.txt 2>&1; k "amp init: $?"
+kill $SP 2>/dev/null; wait $SP 2>/dev/null
+# Mic ADC (TLV320, I2C bus 1, 0x1b): reset pulse on GPIO24 (gpio 411), then its init table.
+echo 411 > /sys/class/gpio/export 2>/dev/null; echo high > /sys/class/gpio/gpio411/direction
+echo in > /sys/class/gpio/gpio411/direction; sleep 0.02; echo high > /sys/class/gpio/gpio411/direction
+i2cseq 1 0x1b $T/mic_init.bin >> /run/log.txt 2>&1; k "mic adc init: $?"
+# One quiet chime: amp and mics set up.
+chime
+
+# USB: the MediaTek OTG driver only starts watching the ID pin (host mode for a stick) once a USB
+# gadget is bound to its UDC, which Android's init does at boot. Bind a minimal MIDI gadget.
+mount -t configfs none /sys/kernel/config 2>>/run/log.txt
+G=/sys/kernel/config/usb_gadget/g1
+if mkdir -p $G 2>>/run/log.txt; then
+  echo 0x0E8D > $G/idVendor; echo 0x201C > $G/idProduct
+  mkdir -p $G/strings/0x409 $G/configs/b.1/strings/0x409 $G/functions/midi.gs5
+  echo clock-linux > $G/strings/0x409/product; echo midi > $G/configs/b.1/strings/0x409/configuration
+  ln -s $G/functions/midi.gs5 $G/configs/b.1/f1 2>>/run/log.txt
+  echo musb-hdrc > $G/UDC 2>>/run/log.txt; k "gadget bound: $(cat $G/UDC 2>/dev/null)"
+fi
+
+# USB stick, optional now: wait up to 20 s.
+U=""
+k "usb: mt_usb cmode=$(cat /sys/devices/platform/soc/mt_usb/cmode 2>/dev/null)"
+for i in $(seq 1 20); do
+  for d in /dev/sda1 /dev/sdb1 /dev/sda /dev/sdb; do
+    [ -b $d ] && mount -t vfat -o rw,noatime $d /run/usb 2>>/run/log.txt && { U=/run/usb/linuxtest; break 2; }
+  done
+  sleep 1; mdev -s
+done
+if [ -n "$U" ]; then mkdir -p $U; k "usb stick mounted"; else k "no usb stick"; fi
+
+# Wi-Fi credentials: from the stick if it is there, else from Android's saved networks.
+SSID=""; PSK=""
+if [ -n "$U" ] && [ -f /run/usb/clockwifi.txt ]; then
+  SSID=$(sed -n 1p /run/usb/clockwifi.txt | tr -d '\r'); PSK=$(sed -n 2p /run/usb/clockwifi.txt | tr -d '\r'); k "wifi from stick"
+elif [ -f /run/data/misc/wifi/WifiConfigStore.xml ]; then
+  X=/run/data/misc/wifi/WifiConfigStore.xml
+  dec() { sed -e 's/&quot;/"/g' -e "s/&apos;/'/g" -e 's/&lt;/</g' -e 's/&gt;/>/g' -e 's/&amp;/\&/g'; }
+  SSID=$(grep -m1 'name="SSID"' $X | sed -e 's/.*name="SSID">//' -e 's/<\/string>.*//' | dec | sed -e 's/^"//' -e 's/"$//')
+  PSK=$(grep -m1 'name="PreSharedKey"' $X | sed -e 's/.*name="PreSharedKey">//' -e 's/<\/string>.*//' | dec | sed -e 's/^"//' -e 's/"$//')
+  k "wifi from Android's saved networks"
+fi
+k "data: $(ls /run/data 2>&1 | head -c 200 | tr '\n' ' ')"; k "wifi dir: $(ls -la /run/data/misc/wifi 2>&1 | head -c 400 | tr '\n' ' ')"; k "SSID lines: $(grep -c 'name="SSID"' /run/data/misc/wifi/WifiConfigStore.xml 2>&1)"
+k "wifi network name length ${#SSID}, password length ${#PSK} (values not logged)"
+
+# Wi-Fi: the same module Android's wmt_loader inserts (no parameters).
+insmod /lib/modules/4.4.95+/wlan_drv_gen4_mt7668.ko >> /run/log.txt 2>&1; k "insmod wlan: $?"
+for i in $(seq 1 30); do [ -d /sys/class/net/wlan0 ] && break; sleep 1; done
+k "wlan0 present: $([ -d /sys/class/net/wlan0 ] && echo yes || echo no)"
+ip link set lo up; ip link set wlan0 up >> /run/log.txt 2>&1
+# Wi-Fi country, as Android sets it (the vendor driver takes it through its proc node), for 5 GHz.
+echo "COUNTRY US" > /proc/net/wlan/driver 2>> /run/log.txt; k "wifi country: $?"
+if [ -n "$SSID" ]; then
+  { echo "ctrl_interface=/run/wpa"; echo "country=US"; echo "network={"; echo "  ssid=\"$SSID\""; [ -n "$PSK" ] && echo "  psk=\"$PSK\"" || echo "  key_mgmt=NONE"; echo "}"; } > /run/wpa.conf
+  chmod 600 /run/wpa.conf; unset PSK
+  wpa_supplicant -i wlan0 -D nl80211 -c /run/wpa.conf -d > /run/wpa.log 2>&1 &
+  k "wpa_supplicant started"
+  udhcpc -i wlan0 -b -t 5 -T 3 -A 5 -S -s /usr/share/udhcpc/sparrow.script >> /run/log.txt 2>&1 &
+fi
+dropbear -R -s -g -p 22 >> /run/log.txt 2>&1; k "dropbear: $?"
+
+# At 60 s without a DHCP address, fall back to the static address Android's diag script uses, so SSH
+# may still work. At 240 s, unless someone has logged in over SSH (touch /tmp/stay), write what we know
+# to the kernel log (kept in RAM across a warm reboot, readable from Android as /proc/last_kmsg) and
+# reboot into fastboot, so the next step needs no Vol+ and the log survives.
+(
+  while [ $(cut -d. -f1 /proc/uptime) -lt 60 ]; do sleep 5; done
+  if ! ip -4 addr show wlan0 2>/dev/null | grep -q "inet "; then
+    k "no DHCP address at 60 s, static fallback"
+    ip addr add <clock-ip>/24 dev wlan0; ip route add default via <gateway-ip>; echo nameserver <gateway-ip> > /run/resolv.conf
+    ping -c 3 -W 2 <gateway-ip> >> /run/log.txt 2>&1; k "ping gateway: $?"
+  fi
+  while [ $(cut -d. -f1 /proc/uptime) -lt 240 ]; do sleep 5; done
+  if false; then
+    k "240 s, no SSH login: dumping state and rebooting to fastboot"
+    { echo "--- wpa"; tail -25 /run/wpa.log; echo "--- ip"; ip -4 addr show wlan0; iw dev wlan0 link 2>&1;
+      echo "--- ps"; ps | grep -v " \[";
+      echo "--- usb"; ls /dev/sd* 2>&1; ls /sys/bus/usb/devices | tr '\n' ' '; echo; cat /sys/kernel/config/usb_gadget/g1/UDC;
+      echo "--- mix"; tail -8 /run/mix.log; grep -iE "O03 I05|O04 I06|I2S O03" /run/mix-after.txt;
+      echo "--- dmesg"; dmesg | grep -viE "bad syscall|^ *x[0-9]|Code:|Hardware name|task:|pc :|lr :|sp :|pstate|CPU: |v19" | grep -iE "usb|musb|vbus|iddig|wlan|wifi|asoc|snd|dl1|ext4|mount|gadget" | tail -50;
+      echo "--- led"; cat /run/led.log | head -3;
+      echo "--- log"; cat /run/log.txt; } 2>&1 |
+      while read -r line; do echo "v21| $line" > /dev/kmsg; done
+    sync; [ -n "$U" ] && { cp /run/log.txt $U/log.txt; cp /run/wpa.log $U/wpa.log 2>/dev/null; dmesg > $U/dmesg.txt; sync; umount /run/usb; }
+    sleep 2; touch /tmp/stop-pulse; rebootto bootloader
+  fi
+) &
+
+# Signal 3: two chimes when wlan0 has an IPv4 address.
+got=0; n=0
+while true; do
+  n=$((n+1))
+  if [ $got -eq 0 ] && ip -4 addr show wlan0 2>/dev/null | grep -q "inet "; then
+    got=1; k "wlan0 address: $(ip -4 addr show wlan0 | grep inet | head -1)"
+    # TECHO5's daemon: models from the Panel's files the first time, then kept in techo5-linux.
+    # v21 runs the Show build (screen), whose state is /data/misc/techo5: the screenless build's pairing
+    # and settings (/data/misc/echolocal) are carried over the first time, and left where they were.
+    mkdir -p /data/misc/techo5 /data/techo5-linux
+    [ -f /data/misc/techo5/psk ] || { [ -f /data/misc/echolocal/psk ] && cp -a /data/misc/echolocal/. /data/misc/techo5/ && k "state carried over from echolocal"; }
+    mkdir -p /data/misc/techo5/models
+    [ -n "$(ls /data/misc/techo5/models 2>/dev/null)" ] || cp /run/data/data/app.techo5.panel/files/models/* /data/misc/techo5/models/ 2>/dev/null
+    ( cd /run; while :; do /usr/local/bin/echod run --config /etc/echod.yaml >> /run/echod.log 2>&1; k "echod exited $?"; sleep 2; done ) &
+    k "echod started"
+  fi
+  if [ -n "$U" ]; then
+    cp /run/log.txt $U/log.txt; dmesg > $U/dmesg.txt; [ -f /run/wpa.log ] && cp /run/wpa.log $U/wpa.log; cp /run/mix.log /run/mix-after.txt $U/ 2>/dev/null
+    { ip addr; ip route; iw dev wlan0 link 2>&1; lsmod; ps; } > $U/state.txt 2>&1; sync
+  fi
+  # keep echod's log (RAM) under 4 MB
+  [ $(wc -c < /run/echod.log 2>/dev/null || echo 0) -gt 4000000 ] && { tail -c 1000000 /run/echod.log > /run/echod.log.1; mv /run/echod.log.1 /run/echod.log; }
+  sleep 15
+done

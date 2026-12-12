@@ -24,7 +24,7 @@ swipe), and shows "Hey Elspeth" replies on screen; voice and volume as on v20.
 
 ## Known gaps
 - ~~Volume buttons and the mic switch~~: done in v22 (below).
-- No light sensor; the CPU temperature sensor echod reads is the wrong zone.
+- No light sensor; the CPU temperature sensor echod reads is the wrong zone. *Both corrected in docs/32: the light sensor is an LTR-578ALS on I2C0, now read by echod, and the CPU reading was right (it is shown in °F).*
 - ~~5 GHz Wi-Fi~~: done in v25 (docs/31).
 - ~~Echo cancellation is the software reference only~~: WebRTC canceller in v24 (docs/30).
 - ~~Screen dark until Wi-Fi~~: fixed in v22/v23 (below).

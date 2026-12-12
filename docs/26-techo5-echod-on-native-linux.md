@@ -37,6 +37,6 @@ The amplifier and the mic ADC are still set up by the image's `/init` (docs/24, 
 ## Still to do
 - Image: start echod at boot under a restart loop (it exits to restart itself, e.g. on a time zone
   change), resolv.conf in `/run`, persistent state in a small file on userdata, a quieter boot test.
-- echod reads a wrong CPU temperature sensor (reports 123 °C; `mtktscpu` says ~46 °C).
+- echod reads a wrong CPU temperature sensor (reports 123 °C; `mtktscpu` says ~46 °C). *Corrected in docs/32: the 123 was °F (Home Assistant shows US units), about 50 °C, and it is `mtktscpu`; the reading was right.*
 - The hardware echo reference (hw:0,3), buttons, the mute switch.
 - The screen, backlight and touch: nothing drives them yet.

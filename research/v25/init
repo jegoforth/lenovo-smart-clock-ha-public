@@ -138,10 +138,12 @@ dropbear -R -s -g -p 22 >> /run/log.txt 2>&1; k "dropbear: $?"
 # reboot into fastboot, so the next step needs no Vol+ and the log survives.
 (
   while [ $(cut -d. -f1 /proc/uptime) -lt 60 ]; do sleep 5; done
-  if ! ip -4 addr show wlan0 2>/dev/null | grep -q "inet "; then
+  # Set these to a free address on your network and your router to use the fallback; empty skips it.
+  STATIC_IP=""; STATIC_GW=""
+  if [ -n "$STATIC_IP" ] && ! ip -4 addr show wlan0 2>/dev/null | grep -q "inet "; then
     k "no DHCP address at 60 s, static fallback"
-    ip addr add <clock-ip>/24 dev wlan0; ip route add default via <gateway-ip>; echo nameserver <gateway-ip> > /run/resolv.conf
-    ping -c 3 -W 2 <gateway-ip> >> /run/log.txt 2>&1; k "ping gateway: $?"
+    ip addr add $STATIC_IP/24 dev wlan0; ip route add default via $STATIC_GW; echo nameserver $STATIC_GW > /run/resolv.conf
+    ping -c 3 -W 2 $STATIC_GW >> /run/log.txt 2>&1; k "ping gateway: $?"
   fi
   while [ $(cut -d. -f1 /proc/uptime) -lt 240 ]; do sleep 5; done
   if false; then

@@ -183,6 +183,10 @@ else is configured like any TECHO5 device: see TECHO5's [setup guide](https://gi
 | Wi-Fi / BT | MediaTek MT7668 (SDIO), Lenovo's vendor driver ([docs/31](docs/31-wifi-5ghz.md)) |
 | Stock OS | Android Things 8.1 + Google Assistant (discontinued) |
 
+## Help wanted: a second tester
+TECHO5 update slots for the clock (automatic updates with rollback) work on one clock and need a second
+tester with their own 1st gen clock before they go upstream: [docs/34](docs/34-second-tester.md).
+
 ## Documentation
 `docs/` has the engineering notes behind each step, in the order the work was done, including the dead
 ends. `research/` has the firmware analysis, each test image's build and boot scripts (`v9` to `v25`) and
